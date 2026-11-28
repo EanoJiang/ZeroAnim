@@ -26,6 +26,18 @@ public:
     UFUNCTION(BlueprintPure, Category = "Plum Pole")
     UBoxComponent* GetProtectBounds() const { return ProtectBounds.Get(); }
 
+#pragma region 蓝图扩展事件：防跳落保护区回调
+    /** 当跳桩角色进入防误跳保护区时触发 */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Plum Pole|Events")
+    void OnTraverserEnteredProtectVolume(AActor* Traverser);
+    virtual void OnTraverserEnteredProtectVolume_Implementation(AActor* Traverser);
+
+    /** 当跳桩角色离开防误跳保护区时触发 */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Plum Pole|Events")
+    void OnTraverserExitedProtectVolume(AActor* Traverser);
+    virtual void OnTraverserExitedProtectVolume_Implementation(AActor* Traverser);
+#pragma endregion
+
 protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;

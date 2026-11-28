@@ -109,6 +109,7 @@ void APlumPoleProtectVolume::RegisterActorOverlap(AActor* OtherActor)
         {
             ActiveOverlaps.Add(Traversal);
             Traversal->AddJumpOutProtectOverlap(this);
+            OnTraverserEnteredProtectVolume(OtherActor);
         }
     }
 }
@@ -124,6 +125,15 @@ void APlumPoleProtectVolume::UnregisterActorOverlap(AActor* OtherActor)
         if (ActiveOverlaps.Remove(Traversal) > 0)
         {
             Traversal->RemoveJumpOutProtectOverlap(this);
+            OnTraverserExitedProtectVolume(OtherActor);
         }
     }
+}
+
+void APlumPoleProtectVolume::OnTraverserEnteredProtectVolume_Implementation(AActor* Traverser)
+{
+}
+
+void APlumPoleProtectVolume::OnTraverserExitedProtectVolume_Implementation(AActor* Traverser)
+{
 }

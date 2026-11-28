@@ -530,6 +530,39 @@ void UPlumPoleTraversalComponent::EndPlay(const EEndPlayReason::Type EndPlayReas
     Super::EndPlay(EndPlayReason);
 }
 
+void UPlumPoleTraversalComponent::CacheFrameMoveInput()
+{
+    if (!IsValid(Character))
+    {
+        return;
+    }
+    CurrentFrameMoveInput = Character->GetPendingMovementInputVector();
+    if (CurrentFrameMoveInput.IsNearlyZero(ZeroDirTolerance))
+    {
+        CurrentFrameMoveInput = Character->GetLastMovementInputVector();
+    }
+}
+
+void UPlumPoleTraversalComponent::StepTimeline(float DeltaTime)
+{
+    if (!IsValid(Character) || !IsValid(CharacterMovement))
+    {
+        return;
+    }
+    if (bPoleAbilityActive && ActiveTimeline != EPlumPoleTimeline::None)
+    {
+        AdvanceActiveTimeline(DeltaTime);
+    }
+}
+
+void UPlumPoleTraversalComponent::ConsumeFrameInputCaches()
+{
+    // Consume 1-shot per-tick directional caches so they remain live regardless of PC vs Component tick order
+    // without leaking stale input onto subsequent frames after release.
+    bHasPendingMove2D = false;
+    bHasPendingExplicitInput = false;
+}
+
 void UPlumPoleTraversalComponent::TickComponent(
     float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
@@ -539,21 +572,20 @@ void UPlumPoleTraversalComponent::TickComponent(
         return;
     }
 
-    CurrentFrameMoveInput = Character->GetPendingMovementInputVector();
-    if (CurrentFrameMoveInput.IsNearlyZero(ZeroDirTolerance))
+    // Exact PBZ tick slot (after CharacterMovement, before SkeletalMesh):
+    // Hand off to APlumPoleCharacter::OnPlumPoleTick so BP_SoulThirdPerson orchestrates UpdatePlumPoleSystem cleanly.
+    if (bDrivenByCharacterTick)
     {
-        CurrentFrameMoveInput = Character->GetLastMovementInputVector();
+        if (APlumPoleCharacter* PoleChar = Cast<APlumPoleCharacter>(Character))
+        {
+            PoleChar->OnPlumPoleTick(DeltaTime);
+            return;
+        }
     }
 
-    if (bPoleAbilityActive && ActiveTimeline != EPlumPoleTimeline::None)
-    {
-        AdvanceActiveTimeline(DeltaTime);
-    }
-
-    // Consume 1-shot per-tick directional caches so they remain live regardless of PC vs Component tick order
-    // without leaking stale input onto subsequent frames after release.
-    bHasPendingMove2D = false;
-    bHasPendingExplicitInput = false;
+    CacheFrameMoveInput();
+    StepTimeline(DeltaTime);
+    ConsumeFrameInputCaches();
 }
 
 void UPlumPoleTraversalComponent::AddJumpOutProtectOverlap(const AActor* Volume)
@@ -863,15 +895,17 @@ bool UPlumPoleTraversalComponent::TryPoleFlip()
     return OnDash(FVector::ZeroVector);
 }
 
-bool UPlumPoleTraversalComponent::TryGroundEntry()
+bool UPlumPoleTraversalComponent::CanEnterPoleFromGround() const
 {
-    if (bPoleAbilityActive || !IsValid(Character) || !IsValid(CharacterMovement) || !CharacterMovement->IsMovingOnGround())
-    {
-        return false;
-    }
+    return !bPoleAbilityActive
+        && IsValid(Character)
+        && IsValid(CharacterMovement)
+        && CharacterMovement->IsMovingOnGround();
+}
 
-    APlumPoleActor* TargetPole = FindEnterablePole();
-    if (!TargetPole)
+bool UPlumPoleTraversalComponent::ExecuteGroundEntryToPole(APlumPoleActor* TargetPole)
+{
+    if (!CanEnterPoleFromGround() || !IsValid(TargetPole))
     {
         return false;
     }
@@ -885,20 +919,37 @@ bool UPlumPoleTraversalComponent::TryGroundEntry()
     return true;
 }
 
-bool UPlumPoleTraversalComponent::TryActiveJumpOff()
+bool UPlumPoleTraversalComponent::TryGroundEntry()
 {
-    // PBZ GA_StandingOnPole IA_Jump: CurrentStandingPole.AllowJumpOut && !LionDancingPoleProtect && CanMove() -> JumpOff(-1.0)
+    if (!CanEnterPoleFromGround())
+    {
+        return false;
+    }
+
+    APlumPoleActor* TargetPole = FindEnterablePole();
+    return TargetPole ? ExecuteGroundEntryToPole(TargetPole) : false;
+}
+
+bool UPlumPoleTraversalComponent::CanActiveJumpOffPole() const
+{
+    // PBZ GA_StandingOnPole IA_Jump: CurrentStandingPole.AllowJumpOut && !LionDancingPoleProtect && CanMove()
     if (!bPoleAbilityActive || !CanMove() || IsInJumpOutProtectVolume())
     {
         return false;
     }
 
     APlumPoleActor* StandingPole = CurrentStandingPole.Get();
-    if (!IsValid(StandingPole) || !StandingPole->CanAllowJumpOut())
+    return IsValid(StandingPole) && StandingPole->CanAllowJumpOut();
+}
+
+bool UPlumPoleTraversalComponent::ExecuteActiveJumpOff()
+{
+    if (!CanActiveJumpOffPole())
     {
         return false;
     }
 
+    APlumPoleActor* StandingPole = CurrentStandingPole.Get();
     bDynamicTargetRefreshActive = false;
     bBufferedDash = false;
     StartTimeline(EPlumPoleTimeline::JumpOff, -1.0f, EPlumPoleTraversalState::Dismounting,
@@ -906,13 +957,15 @@ bool UPlumPoleTraversalComponent::TryActiveJumpOff()
     return true;
 }
 
-bool UPlumPoleTraversalComponent::OnMove2D(FVector2D InputAxis2D)
+bool UPlumPoleTraversalComponent::TryActiveJumpOff()
 {
-    if (!IsValid(Character))
-    {
-        return false;
-    }
-    if (InputAxis2D.IsNearlyZero(ZeroDirTolerance))
+    return ExecuteActiveJumpOff();
+}
+
+bool UPlumPoleTraversalComponent::CacheMoveInput2D(FVector2D InputAxis2D, FVector& OutWorldDirection)
+{
+    OutWorldDirection = FVector::ZeroVector;
+    if (!IsValid(Character) || InputAxis2D.IsNearlyZero(ZeroDirTolerance))
     {
         return false;
     }
@@ -924,21 +977,81 @@ bool UPlumPoleTraversalComponent::OnMove2D(FVector2D InputAxis2D)
     Move2DInputFrame = GFrameCounter;
     Move2DWorldDirection = WorldDir;
     bHasPendingMove2D = true;
+    OutWorldDirection = WorldDir;
+    return true;
+}
 
+bool UPlumPoleTraversalComponent::TryCancelExitTimelineByMoveInput()
+{
     if (!bPoleAbilityActive)
     {
         return false;
     }
 
-    // Check CancelByMoveInput immediately on exit timelines as well.
     const FPlumPoleTimelineSpec& Spec = GetTimelineSpec(ActiveTimeline);
     if (Spec.CancelByMoveStart >= 0.0f && ActiveAnimTime >= Spec.CancelByMoveStart && ActiveAnimTime <= Spec.CancelByMoveEnd)
     {
         EndPoleAbility(/*bInterruptedByMove=*/true);
         return true;
     }
+    return false;
+}
+
+bool UPlumPoleTraversalComponent::OnMove2D(FVector2D InputAxis2D)
+{
+    FVector WorldDir;
+    if (!CacheMoveInput2D(InputAxis2D, WorldDir) || !bPoleAbilityActive)
+    {
+        return false;
+    }
+
+    // Check CancelByMoveInput immediately on exit timelines as well.
+    if (TryCancelExitTimelineByMoveInput())
+    {
+        return true;
+    }
 
     return OnMove(WorldDir);
+}
+
+APlumPoleActor* UPlumPoleTraversalComponent::SelectNearPoleTarget(FVector InputWorldDir) const
+{
+    if (!bPoleAbilityActive || !IsValid(Character) || !IsValid(CharacterMovement)
+        || InputWorldDir.IsNearlyZero(ZeroDirTolerance) || !CanMove())
+    {
+        return nullptr;
+    }
+
+    // Determine effective standing pole (when chaining at Combo, ActiveTaskTargetPole is the pole we are launching from).
+    APlumPoleActor* IgnorePole = (ActiveTaskTargetPole.IsValid() && ActionPhase == EPlumPoleActionPhase::Combo)
+        ? ActiveTaskTargetPole.Get()
+        : CurrentStandingPole.Get();
+
+    TArray<APlumPoleActor*> Candidates;
+    GatherCandidatePoles(/*bIncludeExitPoles=*/true, Candidates);
+
+    return SelectPoleActor(
+        Character->GetActorLocation(),
+        InputWorldDir,
+        SelectorViewAngle,
+        NearHopMaxRange,
+        /*bUse2dDistance=*/true,
+        /*bPreferFarthest=*/false,
+        Candidates,
+        IgnorePole);
+}
+
+bool UPlumPoleTraversalComponent::ExecuteNearPoleHop(APlumPoleActor* NearPole)
+{
+    if (!bPoleAbilityActive || !IsValid(NearPole) || !CanMove())
+    {
+        return false;
+    }
+
+    const bool bChaining = IsPlayingJumpOrDashTimeline();
+    const EPlumPoleTimeline NextTimeline = LeftOrRight() ? EPlumPoleTimeline::Jump_L : EPlumPoleTimeline::Jump_R;
+    const float RequestedStart = bChaining ? 0.32f : -1.0f;
+    return MoveToPole(NearPole, NextTimeline, RequestedStart);
 }
 
 bool UPlumPoleTraversalComponent::OnMove(FVector InputWorldDir)
@@ -952,34 +1065,79 @@ bool UPlumPoleTraversalComponent::OnMove(FVector InputWorldDir)
         return false;
     }
 
-    // Determine effective standing pole (when chaining at Combo, ActiveTaskTargetPole is the pole we are launching from).
-    APlumPoleActor* IgnorePole = (ActiveTaskTargetPole.IsValid() && ActionPhase == EPlumPoleActionPhase::Combo)
+    if (APlumPoleActor* NearPole = SelectNearPoleTarget(InputWorldDir))
+    {
+        return ExecuteNearPoleHop(NearPole);
+    }
+
+    // PBZ OnMove@855->1531->1715: no candidate within 350 cm -> fall back to OnDash(InputWorldDir)!
+    return OnDash(InputWorldDir);
+}
+
+bool UPlumPoleTraversalComponent::CanExecuteDashOrPreJump() const
+{
+    return bPoleAbilityActive && IsValid(Character) && IsValid(CharacterMovement) && (HasPreJumpTag() || CanDash());
+}
+
+bool UPlumPoleTraversalComponent::TryBufferDashDuringAct()
+{
+    // PBZ OnDash@1220-1400: only OnDash writes Buffered during Action.Phase.Act!
+    if (bPoleAbilityActive && !IsExitTimeline() && HasActPhase())
+    {
+        bBufferedDash = true;
+        return true;
+    }
+    return false;
+}
+
+FVector UPlumPoleTraversalComponent::ResolveDashDirection(FVector PreferredDirection) const
+{
+    if (!IsValid(Character) || !IsValid(CharacterMovement))
+    {
+        return FVector::ZeroVector;
+    }
+    return GetDashDirection(PreferredDirection);
+}
+
+APlumPoleActor* UPlumPoleTraversalComponent::SelectFarPoleTarget(FVector DashWorldDir) const
+{
+    if (!CanExecuteDashOrPreJump())
+    {
+        return nullptr;
+    }
+
+    const bool bInPreJump = HasPreJumpTag();
+    APlumPoleActor* IgnorePole = (!bInPreJump && ActiveTaskTargetPole.IsValid() && ActionPhase == EPlumPoleActionPhase::Combo)
         ? ActiveTaskTargetPole.Get()
         : CurrentStandingPole.Get();
 
     TArray<APlumPoleActor*> Candidates;
     GatherCandidatePoles(/*bIncludeExitPoles=*/true, Candidates);
 
-    APlumPoleActor* NearPole = SelectPoleActor(
+    return SelectPoleActor(
         Character->GetActorLocation(),
-        InputWorldDir,
+        DashWorldDir,
         SelectorViewAngle,
-        NearHopMaxRange,
+        FarDashMaxRange,
         /*bUse2dDistance=*/true,
-        /*bPreferFarthest=*/false,
+        /*bPreferFarthest=*/true,
         Candidates,
         IgnorePole);
+}
 
-    if (NearPole)
+bool UPlumPoleTraversalComponent::ExecuteFarPoleDash(APlumPoleActor* FarPole)
+{
+    if (!CanExecuteDashOrPreJump() || !IsValid(FarPole))
     {
-        const bool bChaining = IsPlayingJumpOrDashTimeline();
-        const EPlumPoleTimeline NextTimeline = LeftOrRight() ? EPlumPoleTimeline::Jump_L : EPlumPoleTimeline::Jump_R;
-        const float RequestedStart = bChaining ? 0.32f : -1.0f;
-        return MoveToPole(NearPole, NextTimeline, RequestedStart);
+        return false;
     }
 
-    // PBZ OnMove@855->1531->1715: no candidate within 350 cm -> fall back to OnDash(InputWorldDir)!
-    return OnDash(InputWorldDir);
+    // PBZ OnDash@1098-1141: PreJump cancellation is committed transactionally inside MoveToPole
+    // AFTER confirming the new target succeeds so a failed TryReserve leaves the existing task intact.
+    const bool bInPreJump = HasPreJumpTag();
+    const bool bChaining = IsPlayingJumpOrDashTimeline();
+    const float RequestedStart = bChaining ? 0.20f : -1.0f;
+    return MoveToPole(FarPole, EPlumPoleTimeline::Dash, RequestedStart, /*bFromGroundEntry=*/false, bInPreJump);
 }
 
 bool UPlumPoleTraversalComponent::OnDash(FVector PreferredDirection)
@@ -989,46 +1147,14 @@ bool UPlumPoleTraversalComponent::OnDash(FVector PreferredDirection)
         return false;
     }
 
-    const bool bInPreJump = HasPreJumpTag();
-    if (!bInPreJump && !CanDash())
+    if (!CanExecuteDashOrPreJump())
     {
-        // PBZ OnDash@1220-1400: only OnDash writes Buffered during Action.Phase.Act!
-        if (!IsExitTimeline() && HasActPhase())
-        {
-            bBufferedDash = true;
-            return true;
-        }
-        return false;
+        return TryBufferDashDuringAct();
     }
 
-    const FVector DashDir = GetDashDirection(PreferredDirection);
-    APlumPoleActor* IgnorePole = (!bInPreJump && ActiveTaskTargetPole.IsValid() && ActionPhase == EPlumPoleActionPhase::Combo)
-        ? ActiveTaskTargetPole.Get()
-        : CurrentStandingPole.Get();
-
-    TArray<APlumPoleActor*> Candidates;
-    GatherCandidatePoles(/*bIncludeExitPoles=*/true, Candidates);
-
-    APlumPoleActor* FarPole = SelectPoleActor(
-        Character->GetActorLocation(),
-        DashDir,
-        SelectorViewAngle,
-        FarDashMaxRange,
-        /*bUse2dDistance=*/true,
-        /*bPreferFarthest=*/true,
-        Candidates,
-        IgnorePole);
-
-    if (!FarPole)
-    {
-        return false;
-    }
-
-    // PBZ OnDash@1098-1141: PreJump cancellation is committed transactionally inside MoveToPole
-    // AFTER confirming the new target succeeds so a failed TryReserve leaves the existing task intact.
-    const bool bChaining = IsPlayingJumpOrDashTimeline();
-    const float RequestedStart = bChaining ? 0.20f : -1.0f;
-    return MoveToPole(FarPole, EPlumPoleTimeline::Dash, RequestedStart, /*bFromGroundEntry=*/false, bInPreJump);
+    const FVector DashDir = ResolveDashDirection(PreferredDirection);
+    APlumPoleActor* FarPole = SelectFarPoleTarget(DashDir);
+    return FarPole ? ExecuteFarPoleDash(FarPole) : false;
 }
 
 void UPlumPoleTraversalComponent::ActivatePoleAbility()

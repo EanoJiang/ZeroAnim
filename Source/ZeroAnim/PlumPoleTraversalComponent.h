@@ -3,6 +3,7 @@
 #include "AlphaBlend.h"
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "PlumPoleTypes.h"
 #include "PlumPoleTraversalComponent.generated.h"
 
 class ACharacter;
@@ -10,77 +11,12 @@ class APlumPoleActor;
 class UAnimSequence;
 class UCharacterMovementComponent;
 
-UENUM(BlueprintType)
-enum class EPlumPoleTraversalState : uint8
-{
-    Grounded,
-    Entering,
-    Perched,
-    Hopping,
-    Dismounting
-};
-
-UENUM(BlueprintType)
-enum class EPlumPoleTimeCurve : uint8
-{
-    Linear,
-    NearHop,
-    ForwardFlip,
-    JumpOff
-};
-
-/** Exact PBZ GA_StandingOnPole exploration timelines. */
-UENUM(BlueprintType)
-enum class EPlumPoleTimeline : uint8
-{
-    None,
-    Dash,
-    Jump_L,
-    Jump_R,
-    Idle_L,
-    Idle_R,
-    JumpToPlatform_L,
-    JumpToPlatform_R,
-    JumpOff
-};
-
-/** Exact PBZ CharacterState.Action.Phase.* states. */
-UENUM(BlueprintType)
-enum class EPlumPoleActionPhase : uint8
-{
-    None,
-    Act,
-    Combo,
-    Cancel
-};
-
 /** Evaluate PBZ's exact static FRichCurve "Rate" at the given source animation time (seconds). */
 ZEROANIM_API float EvaluatePlumPoleRateCurve(EPlumPoleTimeline Timeline, float SourceTimeSeconds);
 
 /** Legacy helper mapping normalized progress [0, 1] into clip seconds via PBZ's FRichCurve Rate curves. */
 ZEROANIM_API float EvaluatePlumPoleTimeCurve(
     EPlumPoleTimeCurve Curve, float StartSeconds, float EndSeconds, float NormalizedProgress);
-
-USTRUCT(BlueprintType)
-struct FPlumPoleTraversalTiming
-{
-    GENERATED_BODY()
-
-    FPlumPoleTraversalTiming() = default;
-    FPlumPoleTraversalTiming(float Takeoff, float Contact, float Chain)
-        : TakeoffProgress(Takeoff), ContactProgress(Contact), ChainProgress(Chain)
-    {
-    }
-
-    UPROPERTY(EditAnywhere, Category = "Timing", meta = (ClampMin = "0", ClampMax = "1"))
-    float TakeoffProgress = 0.0f;
-
-    UPROPERTY(EditAnywhere, Category = "Timing", meta = (ClampMin = "0", ClampMax = "1"))
-    float ContactProgress = 1.0f;
-
-    UPROPERTY(EditAnywhere, Category = "Timing", meta = (ClampMin = "0", ClampMax = "1"))
-    float ChainProgress = 1.0f;
-};
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(
     FPlumPoleTraversalStateChanged,
@@ -136,6 +72,76 @@ public:
     /** PBZ active IA_Jump on pole: requires CurrentStandingPole->AllowJumpOut && !Protect && CanMove(). */
     UFUNCTION(BlueprintCallable, Category = "Plum Pole")
     bool TryActiveJumpOff();
+
+#pragma region 内部逻辑节点：C++ 与蓝图协作原子步骤
+    /** 每帧步骤 0：缓存本帧来自 CMC 的移动输入向量 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    void CacheFrameMoveInput();
+
+    /** 每帧步骤 1：推进当前活跃的 PBZ 时间轴（含 RK2 变速、子步事件拆分、SkewWarp/JumpOff 与音效） */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    void StepTimeline(float DeltaTime);
+
+    /** 每帧步骤 4：清理单帧方向输入缓存（避免松键后跨帧残留） */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    void ConsumeFrameInputCaches();
+
+    /** 条件判定：当前是否满足从地面起跳上桩的前置条件 */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    bool CanEnterPoleFromGround() const;
+
+    /** 执行动作：激活跳桩能力并以 Dash 时间轴跃向指定目标桩 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool ExecuteGroundEntryToPole(APlumPoleActor* TargetPole);
+
+    /** 条件判定：桩上按跳跃键是否允许触发主动 JumpOff（受 AllowJumpOut、保护区与 CanMove 约束） */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    bool CanActiveJumpOffPole() const;
+
+    /** 执行动作：在桩上触发主动后翻跳下（JumpOff） */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool ExecuteActiveJumpOff();
+
+    /** 输入转换：将 2D 轴向输入按 ControlRotation 转为世界方向并写入本帧缓存 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool CacheMoveInput2D(FVector2D InputAxis2D, FVector& OutWorldDirection);
+
+    /** 落地打断：若正处于下桩时间轴的 CancelByMoveInput 窗口，立即结束跳桩交还地面控制 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool TryCancelExitTimelineByMoveInput();
+
+    /** 近跳选桩：按 350cm / 90° 扇形 / 2D 最近规则筛选候选桩（含出口桩） */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    APlumPoleActor* SelectNearPoleTarget(FVector InputWorldDir) const;
+
+    /** 执行动作：根据 LeftOrRight 交替选择 Jump_L/Jump_R（连跳 0.32s 起播）跃向近距目标桩 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool ExecuteNearPoleHop(APlumPoleActor* NearPole);
+
+    /** 条件判定：当前是否允许立即执行远跨翻跃（处于 PreJump 前摇可取消期或满足 CanDash） */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    bool CanExecuteDashOrPreJump() const;
+
+    /** 预输入缓冲：若处于非退出时间轴的 Act 阶段，记录 bBufferedDash 供 Combo 首帧自动消费 */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool TryBufferDashDuringAct();
+
+    /** 方向决策：按 PreferredDirection -> LastInputVector -> ControlRotation 优先级解析远跨方向 */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    FVector ResolveDashDirection(FVector PreferredDirection) const;
+
+    /** 远跨选桩：按 500cm / 90° 扇形 / 2D 最远规则筛选候选桩（含出口桩） */
+    UFUNCTION(BlueprintPure, Category = "Plum Pole|Step")
+    APlumPoleActor* SelectFarPoleTarget(FVector DashWorldDir) const;
+
+    /** 执行动作：执行远跨 Dash（含 PreJump 事务取消与连跳 0.20s 起播偏移） */
+    UFUNCTION(BlueprintCallable, Category = "Plum Pole|Step")
+    bool ExecuteFarPoleDash(APlumPoleActor* FarPole);
+
+    /** 是否由 APlumPoleCharacter / 蓝图 Event Tick 统一驱动组件步进（避免重复 Tick） */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Plum Pole|Orchestration")
+    bool bDrivenByCharacterTick = true;
+#pragma endregion
 
     /** Optional world-space input from a custom movement action. Pass zero to clear it. */
     UFUNCTION(BlueprintCallable, Category = "Plum Pole")

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "PlumPoleTypes.h"
 #include "Styling/SlateBrush.h"
 #include "PlumPoleInteractPromptWidget.generated.h"
 
@@ -10,25 +11,6 @@ class SInvalidationPanel;
 class SOverlay;
 class SWidget;
 class UTexture2D;
-
-/** Exact 5-state PBZ W_InteractionUI state machine. */
-UENUM(BlueprintType)
-enum class EPlumPoleInteractUIState : uint8
-{
-    None,
-    Virtual,
-    VirtualScreen,
-    InputAction,
-    InputActionScreen
-};
-
-/** Gamepad face-button icon style (Xbox A vs PlayStation Cross). */
-UENUM(BlueprintType)
-enum class EPlumPoleGamepadIconStyle : uint8
-{
-    Xbox,
-    PlayStation
-};
 
 /**
  * 1:1 PBZ W_InteractionUI_SpecialMove / W_InteractionUI recreation:

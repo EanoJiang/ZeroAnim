@@ -152,6 +152,7 @@ void APlumPoleActor::SetActivated(bool bInActivated)
 {
     bActivated = bInActivated;
     ApplyPoleConfiguration();
+    OnPoleActivatedStateChanged(bActivated);
 }
 
 FVector APlumPoleActor::GetLandingLocation() const
@@ -180,7 +181,12 @@ bool APlumPoleActor::TryReserve(AActor* Traverser)
     {
         return false;
     }
+    const bool bWasDifferent = (Occupant.Get() != Traverser);
     Occupant = Traverser;
+    if (bWasDifferent)
+    {
+        OnPoleReserved(Traverser);
+    }
     return true;
 }
 
@@ -188,11 +194,30 @@ void APlumPoleActor::Release(AActor* Traverser)
 {
     if (Occupant.Get() == Traverser)
     {
+        AActor* PrevOccupant = Occupant.Get();
         Occupant.Reset();
+        OnPoleReleased(PrevOccupant);
     }
 }
 
 void APlumPoleActor::ForceRelease()
 {
+    AActor* PrevOccupant = Occupant.Get();
     Occupant.Reset();
+    if (PrevOccupant)
+    {
+        OnPoleReleased(PrevOccupant);
+    }
+}
+
+void APlumPoleActor::OnPoleReserved_Implementation(AActor* Traverser)
+{
+}
+
+void APlumPoleActor::OnPoleReleased_Implementation(AActor* PreviousTraverser)
+{
+}
+
+void APlumPoleActor::OnPoleActivatedStateChanged_Implementation(bool bNewActivated)
+{
 }

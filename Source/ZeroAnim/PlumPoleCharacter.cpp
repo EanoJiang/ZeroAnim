@@ -8,6 +8,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/WidgetComponent.h"
 #include "Engine/LocalPlayer.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "InputAction.h"
@@ -106,35 +107,685 @@ APlumPoleCharacter::APlumPoleCharacter()
     ExitPoleLeft = JumpToPlatformLClip.Object;
 }
 
-bool APlumPoleCharacter::IsPoleAbilityActive() const
+void APlumPoleCharacter::BeginPlay()
 {
-    return PlumPoleTraversal && PlumPoleTraversal->IsPoleAbilityActive();
+    Super::BeginPlay();
+
+    // Enforce exact PBZ Tick order without cycles: CharacterMovement -> PlumPoleTraversal (fires OnPlumPoleTick -> BP UpdatePlumPoleSystem) -> Mesh(ABP)
+    if (USkeletalMeshComponent* MeshComp = GetMesh())
+    {
+        if (PlumPoleTraversal)
+        {
+            MeshComp->AddTickPrerequisiteComponent(PlumPoleTraversal);
+        }
+    }
+
+    if (PlumPoleTraversal)
+    {
+        PlumPoleTraversal->OnTimelineChanged.AddDynamic(this, &APlumPoleCharacter::OnTimelineChanged);
+        PlumPoleTraversal->OnCameraAdditiveChanged.AddDynamic(this, &APlumPoleCharacter::OnCameraAdditiveChanged);
+    }
+
+    ResolveActiveCameraComponents();
+    SyncPlumPoleStateMirror();
+
+    if (APlayerController* PC = Cast<APlayerController>(GetController()))
+    {
+        if (PC->IsLocalPlayerController())
+        {
+            RegisterInputDeviceDetector();
+        }
+    }
+
+    if (InteractPromptComponent)
+    {
+        InteractPromptComponent->SetWidgetSpace(EWidgetSpace::Screen);
+        InteractPromptComponent->SetDrawAtDesiredSize(true);
+        InteractPromptComponent->SetDrawSize(FVector2D(100.0f, 100.0f));
+        InteractPromptComponent->SetPivot(FVector2D(0.5f, 0.5f));
+        if (APlayerController* PC = Cast<APlayerController>(GetController()))
+        {
+            if (ULocalPlayer* LP = PC->GetLocalPlayer())
+            {
+                InteractPromptComponent->SetOwnerPlayer(LP);
+            }
+        }
+        UClass* WidgetCls = InteractPromptWidgetClass
+            ? InteractPromptWidgetClass.Get()
+            : UPlumPoleInteractPromptWidget::StaticClass();
+        InteractPromptComponent->SetWidgetClass(WidgetCls);
+        InteractPromptComponent->InitWidget();
+        if (UPlumPoleInteractPromptWidget* Prompt = Cast<UPlumPoleInteractPromptWidget>(InteractPromptComponent->GetUserWidgetObject()))
+        {
+            Prompt->SetUsingGamepad(bUsingGamepad);
+            Prompt->SetGamepadIconStyle(InteractPromptGamepadStyle);
+            Prompt->SetInCombat(bInteractPromptInCombat);
+            Prompt->SetPromptAlpha(1.0f);
+            Prompt->ClearWidget();
+        }
+        CurrentPromptUIState = EPlumPoleInteractUIState::None;
+        PromptAlpha = 0.0f;
+        InteractPromptComponent->SetVisibility(false);
+    }
 }
 
-UAnimSequence* APlumPoleCharacter::GetSequenceForTimeline(EPlumPoleTimeline Timeline) const
+void APlumPoleCharacter::Tick(float DeltaSeconds)
 {
-    switch (Timeline)
+    Super::Tick(DeltaSeconds);
+}
+
+void APlumPoleCharacter::Jump()
+{
+    HandlePlumPoleJump_Native();
+}
+
+void APlumPoleCharacter::OnPlumPoleTick_Implementation(float DeltaSeconds)
+{
+    UpdatePlumPoleSystem_Native(DeltaSeconds);
+}
+
+#pragma region 顶层整合节点实现
+
+void APlumPoleCharacter::UpdatePlumPoleSystem_Native(float DeltaSeconds)
+{
+    CachePlumPoleFrameState(DeltaSeconds);       // then_0：缓存本帧 DeltaTime 与移动输入
+    StepPlumPoleTraversal(DeltaSeconds);         // then_1：推进跳桩时间轴、SkewWarp 位移与音效
+    UpdatePlumPoleCameraBlend(DeltaSeconds);     // then_2：更新 0.5s 桩上相机增量叠加
+    UpdatePlumPoleInteractPrompt(DeltaSeconds);  // then_3：更新双区交互提示与离屏方向箭头
+    ConsumePlumPoleFrameInputs();                // then_4：清理单帧方向输入缓存
+}
+
+bool APlumPoleCharacter::HandlePlumPoleJump_Native()
+{
+    if (IsPoleAbilityActive())
     {
-    case EPlumPoleTimeline::Dash:
-        return DashSequence ? DashSequence.Get() : EnterPole.Get();
-    case EPlumPoleTimeline::Jump_L:
-        return JumpLSequence ? JumpLSequence.Get() : HopFromLeft.Get();
-    case EPlumPoleTimeline::Jump_R:
-        return JumpRSequence ? JumpRSequence.Get() : HopFromRight.Get();
-    case EPlumPoleTimeline::Idle_L:
-        return IdleLSequence ? IdleLSequence.Get() : PerchLeft.Get();
-    case EPlumPoleTimeline::Idle_R:
-        return IdleRSequence ? IdleRSequence.Get() : PerchRight.Get();
-    case EPlumPoleTimeline::JumpToPlatform_L:
-        return JumpToPlatformLSequence ? JumpToPlatformLSequence.Get() : ExitPoleLeft.Get();
-    case EPlumPoleTimeline::JumpToPlatform_R:
-        return JumpToPlatformRSequence ? JumpToPlatformRSequence.Get() : ExitPole.Get();
-    case EPlumPoleTimeline::JumpOff:
-        return JumpOffSequence ? JumpOffSequence.Get() : ExitPole.Get();
-    case EPlumPoleTimeline::None:
-    default:
-        return nullptr;
+        if (CanActiveJumpOffPlumPole())
+        {
+            ExecutePlumPoleActiveJumpOff();
+        }
+        return true;
     }
+
+    if (CanEnterPlumPoleFromGround())
+    {
+        if (APlumPoleActor* TargetPole = FindGroundEntryPoleTarget())
+        {
+            if (ExecutePlumPoleGroundEntry(TargetPole))
+            {
+                return true;
+            }
+        }
+    }
+
+    ExecuteStandardGroundJump();
+    return false;
+}
+
+bool APlumPoleCharacter::HandlePlumPoleMove_Native(FVector2D InputAxis2D)
+{
+    FVector WorldDir;
+    if (!CachePlumPoleMoveInput2D(InputAxis2D, WorldDir) || !IsPoleAbilityActive())
+    {
+        return false;
+    }
+
+    if (TryCancelPoleExitByMoveInput())
+    {
+        return true;
+    }
+
+    if (!CanPerformPlumPoleMove())
+    {
+        return false;
+    }
+
+    if (APlumPoleActor* NearPole = SelectNearPlumPoleTarget(WorldDir))
+    {
+        return ExecuteNearPlumPoleHop(NearPole);
+    }
+
+    // 350cm 近跳未命中 -> 自动回退 500cm 最远跨桩
+    return HandlePlumPoleDash_Native(WorldDir);
+}
+
+bool APlumPoleCharacter::HandlePlumPoleDash_Native(FVector PreferredDirection)
+{
+    if (!IsPoleAbilityActive())
+    {
+        return false;
+    }
+
+    if (!CanPerformPlumPoleDashOrPreJump())
+    {
+        return TryBufferPlumPoleDashDuringAct();
+    }
+
+    const FVector DashDir = ResolvePlumPoleDashDirection(PreferredDirection);
+    APlumPoleActor* FarPole = SelectFarPlumPoleTarget(DashDir);
+    return FarPole ? ExecuteFarPlumPoleDash(FarPole) : false;
+}
+
+#pragma endregion
+
+#pragma region 内部逻辑节点：每帧更新步骤
+
+void APlumPoleCharacter::CachePlumPoleFrameState(float DeltaSeconds)
+{
+    TickDeltaTime = DeltaSeconds;
+    ++BlueprintPlumPoleTickCount;
+
+    if (PlumPoleTraversal)
+    {
+        PlumPoleTraversal->CacheFrameMoveInput();
+    }
+}
+
+void APlumPoleCharacter::StepPlumPoleTraversal(float DeltaSeconds)
+{
+    if (PlumPoleTraversal)
+    {
+        PlumPoleTraversal->StepTimeline(DeltaSeconds);
+    }
+    SyncPlumPoleStateMirror();
+}
+
+void APlumPoleCharacter::UpdatePlumPoleCameraBlend(float DeltaSeconds)
+{
+    if (!bUsePlumPoleCameraBlend)
+    {
+        return;
+    }
+
+    const bool bNeedResolve = !IsValid(CachedCameraBoom) || !CachedCameraBoom->IsRegistered()
+        || CachedCameraBoom->GetAttachParent() == nullptr || !CachedCameraBoom->IsActive();
+    if (bNeedResolve)
+    {
+        ResolveActiveCameraComponents();
+    }
+
+    if (AppliedCameraSpringArm.Get() != CachedCameraBoom.Get())
+    {
+        const bool bDesiredPoleCamera = PlumPoleTraversal && PlumPoleTraversal->IsCameraAdditiveDesired();
+        ReconcileCameraSpringArmOwner(CachedCameraBoom.Get());
+        if (CachedCameraBoom && bDesiredPoleCamera)
+        {
+            CameraBlendStartArm = 0.0f;
+            CameraBlendTargetArm = PoleAdditiveArmLength;
+            CameraBlendStartSocket = FVector::ZeroVector;
+            CameraBlendTargetSocket = PoleAdditiveSocketOffset;
+            CameraBlendElapsed = 0.0f;
+            bCameraBlending = true;
+        }
+    }
+
+    if (!bCameraBlending || !CachedCameraBoom)
+    {
+        return;
+    }
+
+    // Exact finite-duration 0.5 s PBZ additive blend for StandingOnPoleDistance (+300 cm)
+    // and StandingOnPoleSocketOffset (0, +100, 0) on top of the character's normal ground camera.
+    const float Duration = FMath::Max(PoleCameraBlendDuration, KINDA_SMALL_NUMBER);
+    CameraBlendElapsed = FMath::Min(CameraBlendElapsed + DeltaSeconds, Duration);
+    const float RawAlpha = FMath::Clamp(CameraBlendElapsed / Duration, 0.0f, 1.0f);
+    const float SmoothAlpha = FMath::SmoothStep(0.0f, 1.0f, RawAlpha);
+
+    const float NextAdditiveArm = FMath::Lerp(CameraBlendStartArm, CameraBlendTargetArm, SmoothAlpha);
+    const FVector NextAdditiveSocket = FMath::Lerp(CameraBlendStartSocket, CameraBlendTargetSocket, SmoothAlpha);
+
+    AppliedCameraSpringArm = CachedCameraBoom;
+    CachedCameraBoom->TargetArmLength += (NextAdditiveArm - AppliedAdditiveArmLength);
+    CachedCameraBoom->SocketOffset += (NextAdditiveSocket - AppliedAdditiveSocketOffset);
+    AppliedAdditiveArmLength = NextAdditiveArm;
+    AppliedAdditiveSocketOffset = NextAdditiveSocket;
+
+    if (CameraBlendElapsed >= Duration)
+    {
+        bCameraBlending = false;
+    }
+}
+
+void APlumPoleCharacter::UpdatePlumPoleInteractPrompt(float DeltaSeconds)
+{
+    if (!EnsureInteractPromptWidgetReady())
+    {
+        return;
+    }
+
+    const FPlumPolePromptQueryResult QueryResult = QueryPoleInteractPromptTarget();
+    ApplyPoleInteractPromptResult(QueryResult, DeltaSeconds);
+}
+
+void APlumPoleCharacter::ConsumePlumPoleFrameInputs()
+{
+    if (PlumPoleTraversal)
+    {
+        PlumPoleTraversal->ConsumeFrameInputCaches();
+    }
+}
+
+void APlumPoleCharacter::SyncPlumPoleStateMirror()
+{
+    if (!PlumPoleTraversal)
+    {
+        bIsPoleAbilityActive = false;
+        CurrentTraversalState = EPlumPoleTraversalState::Grounded;
+        CurrentActiveTimeline = EPlumPoleTimeline::None;
+        CurrentActionPhase = EPlumPoleActionPhase::None;
+        ActiveTimelineTime = 0.0f;
+        ActiveTimelineRate = 1.0f;
+        CurrentStandingPoleRef = nullptr;
+        CurrentTargetPoleRef = nullptr;
+        return;
+    }
+
+    bIsPoleAbilityActive = PlumPoleTraversal->IsPoleAbilityActive();
+    CurrentTraversalState = PlumPoleTraversal->GetTraversalState();
+    CurrentActiveTimeline = PlumPoleTraversal->GetActiveTimeline();
+    CurrentActionPhase = PlumPoleTraversal->GetActiveActionPhase();
+    ActiveTimelineTime = PlumPoleTraversal->GetActiveAnimTime();
+    ActiveTimelineRate = PlumPoleTraversal->GetActiveRate();
+    CurrentStandingPoleRef = PlumPoleTraversal->GetCurrentPole();
+    CurrentTargetPoleRef = PlumPoleTraversal->GetTargetPole();
+}
+
+#pragma endregion
+
+#pragma region 内部逻辑节点：跳跃与上桩与跳下
+
+bool APlumPoleCharacter::CanEnterPlumPoleFromGround() const
+{
+    return PlumPoleTraversal && PlumPoleTraversal->CanEnterPoleFromGround();
+}
+
+APlumPoleActor* APlumPoleCharacter::FindGroundEntryPoleTarget() const
+{
+    return PlumPoleTraversal ? PlumPoleTraversal->FindEnterablePole() : nullptr;
+}
+
+bool APlumPoleCharacter::ExecutePlumPoleGroundEntry(APlumPoleActor* TargetPole)
+{
+    const bool bEntered = PlumPoleTraversal && PlumPoleTraversal->ExecuteGroundEntryToPole(TargetPole);
+    SyncPlumPoleStateMirror();
+    return bEntered;
+}
+
+bool APlumPoleCharacter::CanActiveJumpOffPlumPole() const
+{
+    return PlumPoleTraversal && PlumPoleTraversal->CanActiveJumpOffPole();
+}
+
+bool APlumPoleCharacter::ExecutePlumPoleActiveJumpOff()
+{
+    const bool bJumpedOff = PlumPoleTraversal && PlumPoleTraversal->ExecuteActiveJumpOff();
+    SyncPlumPoleStateMirror();
+    return bJumpedOff;
+}
+
+void APlumPoleCharacter::ExecuteStandardGroundJump()
+{
+    Super::Jump();
+}
+
+#pragma endregion
+
+#pragma region 内部逻辑节点：移动近跳与远跨翻桩
+
+bool APlumPoleCharacter::CachePlumPoleMoveInput2D(FVector2D InputAxis2D, FVector& OutWorldDirection)
+{
+    CachedPoleMoveInput2D = InputAxis2D;
+    OutWorldDirection = FVector::ZeroVector;
+    const bool bValid = PlumPoleTraversal && PlumPoleTraversal->CacheMoveInput2D(InputAxis2D, OutWorldDirection);
+    CachedPoleMoveWorldDir = OutWorldDirection;
+    return bValid;
+}
+
+bool APlumPoleCharacter::TryCancelPoleExitByMoveInput()
+{
+    const bool bCancelled = PlumPoleTraversal && PlumPoleTraversal->TryCancelExitTimelineByMoveInput();
+    if (bCancelled)
+    {
+        SyncPlumPoleStateMirror();
+    }
+    return bCancelled;
+}
+
+bool APlumPoleCharacter::CanPerformPlumPoleMove() const
+{
+    return PlumPoleTraversal && PlumPoleTraversal->CanMove();
+}
+
+APlumPoleActor* APlumPoleCharacter::SelectNearPlumPoleTarget(FVector MoveWorldDirection) const
+{
+    return PlumPoleTraversal ? PlumPoleTraversal->SelectNearPoleTarget(MoveWorldDirection) : nullptr;
+}
+
+bool APlumPoleCharacter::ExecuteNearPlumPoleHop(APlumPoleActor* NearPole)
+{
+    const bool bHopped = PlumPoleTraversal && PlumPoleTraversal->ExecuteNearPoleHop(NearPole);
+    SyncPlumPoleStateMirror();
+    return bHopped;
+}
+
+bool APlumPoleCharacter::CanPerformPlumPoleDashOrPreJump() const
+{
+    return PlumPoleTraversal && PlumPoleTraversal->CanExecuteDashOrPreJump();
+}
+
+bool APlumPoleCharacter::TryBufferPlumPoleDashDuringAct()
+{
+    return PlumPoleTraversal && PlumPoleTraversal->TryBufferDashDuringAct();
+}
+
+FVector APlumPoleCharacter::ResolvePlumPoleDashDirection(FVector PreferredDirection) const
+{
+    return PlumPoleTraversal ? PlumPoleTraversal->ResolveDashDirection(PreferredDirection) : FVector::ZeroVector;
+}
+
+APlumPoleActor* APlumPoleCharacter::SelectFarPlumPoleTarget(FVector DashWorldDirection) const
+{
+    return PlumPoleTraversal ? PlumPoleTraversal->SelectFarPoleTarget(DashWorldDirection) : nullptr;
+}
+
+bool APlumPoleCharacter::ExecuteFarPlumPoleDash(APlumPoleActor* FarPole)
+{
+    const bool bDashed = PlumPoleTraversal && PlumPoleTraversal->ExecuteFarPoleDash(FarPole);
+    SyncPlumPoleStateMirror();
+    return bDashed;
+}
+
+#pragma endregion
+
+#pragma region 内部逻辑节点：时间轴动画切换与相机与交互提示
+
+void APlumPoleCharacter::ResolveTimelinePlaybackAsset(EPlumPoleTimeline NewTimeline, float StartTimeSeconds)
+{
+    ActivePoleAnimation = ChooseTimelinePlayback(NewTimeline, StartTimeSeconds);
+}
+
+void APlumPoleCharacter::PushTimelinePlaybackToAnimInstance(const FPlumPoleTimelineContext& Context)
+{
+    float BlendInTime = ActivePoleAnimation.BlendTime;
+    EAlphaBlendOption BlendInOption = ActivePoleAnimation.BlendOption;
+    float OutgoingBlendTime = BlendInTime;
+    EAlphaBlendOption OutgoingBlendOption = BlendInOption;
+
+    if (Context.NewTimeline == EPlumPoleTimeline::None)
+    {
+        // Returning to ground pose: use the leaving timeline's exact PBZ BlendOut time & curve!
+        GetPBZBlendOut(Context.PreviousTimeline, OutgoingBlendTime, OutgoingBlendOption);
+        BlendInTime = OutgoingBlendTime;
+        BlendInOption = OutgoingBlendOption;
+    }
+
+    const bool bForceDropOutgoingRate = (Context.NewTimeline == EPlumPoleTimeline::None && !Context.bNaturalAutoBlendOut);
+    const float SubFrameRemainingDelta = PlumPoleTraversal ? PlumPoleTraversal->GetPendingTransitionRemainingDelta() : -1.0f;
+
+    if (UPlumPoleAnimInstance* Player = Cast<UPlumPoleAnimInstance>(GetMesh()->GetAnimInstance()))
+    {
+        Player->SetTimelineClip(
+            ActivePoleAnimation.Sequence,
+            ActivePoleAnimation.bLoop,
+            Context.StartTimeSeconds,
+            BlendInTime,
+            BlendInOption,
+            OutgoingBlendTime,
+            OutgoingBlendOption,
+            Context.PreviousAnimTimeSeconds,
+            Context.OutgoingRate,
+            bForceDropOutgoingRate,
+            ActivePoleAnimation.MirrorTable,
+            SubFrameRemainingDelta);
+    }
+}
+
+void APlumPoleCharacter::StartPlumPoleCameraBlend(bool bEnablePoleCamera)
+{
+    if (!bUsePlumPoleCameraBlend)
+    {
+        return;
+    }
+
+    if (!IsValid(CachedCameraBoom) || !CachedCameraBoom->IsRegistered()
+        || CachedCameraBoom->GetAttachParent() == nullptr || !CachedCameraBoom->IsActive())
+    {
+        ResolveActiveCameraComponents();
+    }
+    ReconcileCameraSpringArmOwner(CachedCameraBoom.Get());
+
+    CameraBlendStartArm = AppliedAdditiveArmLength;
+    CameraBlendTargetArm = bEnablePoleCamera ? PoleAdditiveArmLength : 0.0f;
+    CameraBlendStartSocket = AppliedAdditiveSocketOffset;
+    CameraBlendTargetSocket = bEnablePoleCamera ? PoleAdditiveSocketOffset : FVector::ZeroVector;
+    CameraBlendElapsed = 0.0f;
+    bCameraBlending = !(FMath::IsNearlyEqual(CameraBlendStartArm, CameraBlendTargetArm)
+        && CameraBlendStartSocket.Equals(CameraBlendTargetSocket, KINDA_SMALL_NUMBER));
+}
+
+bool APlumPoleCharacter::CanShowPoleInteractPrompt() const
+{
+    return bShowInteractPrompt
+        && PlumPoleTraversal
+        && PlumPoleTraversal->GetTraversalState() == EPlumPoleTraversalState::Grounded
+        && !PlumPoleTraversal->IsPoleAbilityActive();
+}
+
+FPlumPolePromptQueryResult APlumPoleCharacter::QueryPoleInteractPromptTarget()
+{
+    FPlumPolePromptQueryResult Result;
+    const APlayerController* PC = Cast<APlayerController>(GetController());
+
+    APlumPoleActor* SelectedPole = nullptr;
+    EPlumPoleInteractUIState DesiredState = EPlumPoleInteractUIState::None;
+
+    if (CanShowPoleInteractPrompt())
+    {
+        if (APlumPoleActor* EnterablePole = PlumPoleTraversal->FindEnterablePole())
+        {
+            SelectedPole = EnterablePole;
+            DesiredState = EPlumPoleInteractUIState::InputAction;
+        }
+        else if (InteractPromptVirtualRadius > KINDA_SMALL_NUMBER)
+        {
+            FVector ViewForward = GetActorForwardVector();
+            if (PC)
+            {
+                if (PC->PlayerCameraManager)
+                {
+                    ViewForward = PC->PlayerCameraManager->GetCameraRotation().Vector();
+                }
+                else
+                {
+                    ViewForward = PC->GetControlRotation().Vector();
+                }
+            }
+            else if (CachedFollowCamera)
+            {
+                ViewForward = CachedFollowCamera->GetForwardVector();
+            }
+
+            if (APlumPoleActor* VirtualPole = PlumPoleTraversal->FindVirtualAwarenessPole(
+                    InteractPromptVirtualRadius, InteractPromptVirtualViewAngle, ViewForward))
+            {
+                SelectedPole = VirtualPole;
+                DesiredState = EPlumPoleInteractUIState::Virtual;
+            }
+        }
+    }
+
+    if (SelectedPole)
+    {
+        const FVector AnchorWorldLoc = SelectedPole->GetLandingLocation() + FVector::UpVector * PolePromptCrownOffsetZ;
+        FVector DisplayWorldLoc = AnchorWorldLoc;
+        bool bUseScreenEdge = false;
+        float ScreenAngleDeg = 0.0f;
+
+        if (bEnableOffscreenPromptArrow && PC)
+        {
+            int32 ViewW = 0;
+            int32 ViewH = 0;
+            PC->GetViewportSize(ViewW, ViewH);
+            if (ViewW > 0 && ViewH > 0)
+            {
+                FVector CamLoc = FVector::ZeroVector;
+                FRotator CamRot = FRotator::ZeroRotator;
+                PC->GetPlayerViewPoint(CamLoc, CamRot);
+                const FVector ToTarget = AnchorWorldLoc - CamLoc;
+                const bool bInFront = FVector::DotProduct(CamRot.Vector(), ToTarget) > 0.0;
+
+                FVector2D ScreenPos = FVector2D::ZeroVector;
+                const bool bProjected = bInFront
+                    && PC->ProjectWorldLocationToScreen(AnchorWorldLoc, ScreenPos, /*bPlayerViewportRelative=*/false);
+
+                const bool bWasScreenState = (CurrentPromptUIState == EPlumPoleInteractUIState::VirtualScreen
+                    || CurrentPromptUIState == EPlumPoleInteractUIState::InputActionScreen);
+                const float DPIScale = FMath::Max(UWidgetLayoutLibrary::GetViewportScale(this), 0.5f);
+                const float Margin = FMath::Max(InteractPromptScreenMargin, 55.0f) * DPIScale;
+                const float Hysteresis = bWasScreenState ? (16.0f * DPIScale) : 0.0f;
+                const float SafeMinX = FMath::Min(Margin + Hysteresis, static_cast<float>(ViewW) * 0.45f);
+                const float SafeMaxX = static_cast<float>(ViewW) - SafeMinX;
+                const float SafeMinY = FMath::Min(Margin + Hysteresis, static_cast<float>(ViewH) * 0.45f);
+                const float SafeMaxY = static_cast<float>(ViewH) - SafeMinY;
+
+                const bool bInsideSafeBox = bProjected
+                    && ScreenPos.X >= SafeMinX && ScreenPos.X <= SafeMaxX
+                    && ScreenPos.Y >= SafeMinY && ScreenPos.Y <= SafeMaxY;
+
+                if (!bInsideSafeBox)
+                {
+                    const FVector2D ViewCenter(ViewW * 0.5, ViewH * 0.5);
+                    FVector2D Dir2D = FVector2D::ZeroVector;
+                    if (bProjected)
+                    {
+                        Dir2D = (ScreenPos - ViewCenter).GetSafeNormal();
+                    }
+                    else
+                    {
+                        const FRotationMatrix CamMat(CamRot);
+                        const double RightDot = FVector::DotProduct(CamMat.GetUnitAxis(EAxis::Y), ToTarget);
+                        const double UpDot = FVector::DotProduct(CamMat.GetUnitAxis(EAxis::Z), ToTarget);
+                        Dir2D = FVector2D(RightDot, -UpDot).GetSafeNormal();
+                    }
+
+                    if (Dir2D.IsNearlyZero())
+                    {
+                        Dir2D = !LastValidScreenEdgeDir.IsNearlyZero()
+                            ? LastValidScreenEdgeDir.GetSafeNormal()
+                            : FVector2D(0.0, 1.0);
+                    }
+                    else
+                    {
+                        LastValidScreenEdgeDir = Dir2D;
+                    }
+
+                    const double ClampedMarginX = FMath::Min(static_cast<double>(Margin), ViewW * 0.45);
+                    const double ClampedMarginY = FMath::Min(static_cast<double>(Margin), ViewH * 0.45);
+                    const double HalfW = FMath::Max(ViewW * 0.5 - ClampedMarginX, 1.0);
+                    const double HalfH = FMath::Max(ViewH * 0.5 - ClampedMarginY, 1.0);
+                    const double ScaleX = FMath::Abs(Dir2D.X) > KINDA_SMALL_NUMBER ? HalfW / FMath::Abs(Dir2D.X) : BIG_NUMBER;
+                    const double ScaleY = FMath::Abs(Dir2D.Y) > KINDA_SMALL_NUMBER ? HalfH / FMath::Abs(Dir2D.Y) : BIG_NUMBER;
+                    const FVector2D ClampedScreen = ViewCenter + Dir2D * FMath::Min(ScaleX, ScaleY);
+
+                    FVector RayOrigin = FVector::ZeroVector;
+                    FVector RayDir = FVector::ForwardVector;
+                    if (PC->DeprojectScreenPositionToWorld(
+                            static_cast<float>(ClampedScreen.X),
+                            static_cast<float>(ClampedScreen.Y),
+                            RayOrigin,
+                            RayDir))
+                    {
+                        DisplayWorldLoc = RayOrigin + RayDir * 200.0;
+                        ScreenAngleDeg = FMath::RadiansToDegrees(
+                            FMath::Atan2(static_cast<float>(Dir2D.Y), static_cast<float>(Dir2D.X)));
+                        bUseScreenEdge = true;
+                    }
+                }
+            }
+        }
+
+        if (bUseScreenEdge)
+        {
+            DesiredState = (DesiredState == EPlumPoleInteractUIState::InputAction)
+                ? EPlumPoleInteractUIState::InputActionScreen
+                : EPlumPoleInteractUIState::VirtualScreen;
+        }
+
+        Result.TargetPole = SelectedPole;
+        Result.DesiredUIState = DesiredState;
+        Result.DisplayWorldLocation = DisplayWorldLoc;
+        Result.bUseScreenEdge = bUseScreenEdge;
+        Result.ScreenAngleDegrees = ScreenAngleDeg;
+    }
+
+    LastPromptQueryResult = Result;
+    return Result;
+}
+
+void APlumPoleCharacter::ApplyPoleInteractPromptResult(const FPlumPolePromptQueryResult& QueryResult, float DeltaSeconds)
+{
+    UPlumPoleInteractPromptWidget* Prompt = EnsureInteractPromptWidgetReady();
+    if (!Prompt || !InteractPromptComponent)
+    {
+        return;
+    }
+
+    if (QueryResult.TargetPole)
+    {
+        PromptTargetPole = QueryResult.TargetPole;
+        if (QueryResult.bUseScreenEdge)
+        {
+            Prompt->SetScreenAngle(QueryResult.ScreenAngleDegrees);
+        }
+        LastPromptDisplayWorldLocation = QueryResult.DisplayWorldLocation;
+        bLastPromptWasScreenEdge = QueryResult.bUseScreenEdge;
+        InteractPromptComponent->SetWorldLocation(QueryResult.DisplayWorldLocation);
+    }
+    else if (PromptTargetPole.IsValid())
+    {
+        if (!bLastPromptWasScreenEdge)
+        {
+            LastPromptDisplayWorldLocation = PromptTargetPole->GetLandingLocation() + FVector::UpVector * PolePromptCrownOffsetZ;
+        }
+        InteractPromptComponent->SetWorldLocation(LastPromptDisplayWorldLocation);
+    }
+
+    if (QueryResult.DesiredUIState != EPlumPoleInteractUIState::None && !InteractPromptComponent->IsVisible())
+    {
+        InteractPromptComponent->SetVisibility(true);
+    }
+
+    CurrentPromptUIState = QueryResult.DesiredUIState;
+    Prompt->TransitionToState(QueryResult.DesiredUIState);
+    Prompt->AdvanceAnimation(DeltaSeconds);
+    PromptAlpha = Prompt->GetVisibleAlpha();
+
+    if (Prompt->IsVisuallyHidden())
+    {
+        if (InteractPromptComponent->IsVisible())
+        {
+            InteractPromptComponent->SetVisibility(false);
+        }
+        if (QueryResult.DesiredUIState == EPlumPoleInteractUIState::None)
+        {
+            PromptTargetPole.Reset();
+            bLastPromptWasScreenEdge = false;
+        }
+    }
+}
+
+#pragma endregion
+
+#pragma region 蓝图可重写事件默认实现
+
+void APlumPoleCharacter::OnPoleTimelineSwitched_Implementation(const FPlumPoleTimelineContext& Context)
+{
+    ResolveTimelinePlaybackAsset(Context.NewTimeline, Context.StartTimeSeconds);
+    PushTimelinePlaybackToAnimInstance(Context);
+}
+
+void APlumPoleCharacter::OnPoleCameraAdditiveTriggered_Implementation(bool bEnablePoleCamera)
+{
+    StartPlumPoleCameraBlend(bEnablePoleCamera);
 }
 
 FPlumPolePlayback APlumPoleCharacter::ChooseTimelinePlayback_Implementation(
@@ -191,85 +842,39 @@ FPlumPolePlayback APlumPoleCharacter::ChooseTimelinePlayback_Implementation(
     return Clip;
 }
 
-float APlumPoleCharacter::ScorePoleCandidate_Implementation(float DirectionAlignment, float HorizontalDistance,
-    float HeightDelta, float SearchRadius) const
+#pragma endregion
+
+#pragma region 辅助方法与组件事件桥接与兼容钩子
+
+bool APlumPoleCharacter::IsPoleAbilityActive() const
 {
-    return HorizontalDistance;
+    return PlumPoleTraversal && PlumPoleTraversal->IsPoleAbilityActive();
 }
 
-EPlumPoleInputResponse APlumPoleCharacter::SelectPoleInputResponse_Implementation(EPlumPoleTraversalState State,
-    bool bFlipRequested, bool bCanChainFromGround) const
+UAnimSequence* APlumPoleCharacter::GetSequenceForTimeline(EPlumPoleTimeline Timeline) const
 {
-    switch (State)
+    switch (Timeline)
     {
-    case EPlumPoleTraversalState::Grounded:
-        return bFlipRequested ? EPlumPoleInputResponse::Ignore : EPlumPoleInputResponse::Enter;
-    case EPlumPoleTraversalState::Perched:
-        return bFlipRequested ? EPlumPoleInputResponse::PoleFlip : EPlumPoleInputResponse::Consume;
-    case EPlumPoleTraversalState::Entering:
-    case EPlumPoleTraversalState::Hopping:
-        return bFlipRequested ? EPlumPoleInputResponse::BufferRequest : EPlumPoleInputResponse::Consume;
-    case EPlumPoleTraversalState::Dismounting:
-        return bFlipRequested ? EPlumPoleInputResponse::Ignore : EPlumPoleInputResponse::Consume;
+    case EPlumPoleTimeline::Dash:
+        return DashSequence ? DashSequence.Get() : EnterPole.Get();
+    case EPlumPoleTimeline::Jump_L:
+        return JumpLSequence ? JumpLSequence.Get() : HopFromLeft.Get();
+    case EPlumPoleTimeline::Jump_R:
+        return JumpRSequence ? JumpRSequence.Get() : HopFromRight.Get();
+    case EPlumPoleTimeline::Idle_L:
+        return IdleLSequence ? IdleLSequence.Get() : PerchLeft.Get();
+    case EPlumPoleTimeline::Idle_R:
+        return IdleRSequence ? IdleRSequence.Get() : PerchRight.Get();
+    case EPlumPoleTimeline::JumpToPlatform_L:
+        return JumpToPlatformLSequence ? JumpToPlatformLSequence.Get() : ExitPoleLeft.Get();
+    case EPlumPoleTimeline::JumpToPlatform_R:
+        return JumpToPlatformRSequence ? JumpToPlatformRSequence.Get() : ExitPole.Get();
+    case EPlumPoleTimeline::JumpOff:
+        return JumpOffSequence ? JumpOffSequence.Get() : ExitPole.Get();
+    case EPlumPoleTimeline::None:
+    default:
+        return nullptr;
     }
-    return EPlumPoleInputResponse::Ignore;
-}
-
-void APlumPoleCharacter::BeginPlay()
-{
-    Super::BeginPlay();
-
-    GetMesh()->AddTickPrerequisiteComponent(PlumPoleTraversal);
-    PlumPoleTraversal->OnTimelineChanged.AddDynamic(this, &APlumPoleCharacter::OnTimelineChanged);
-    PlumPoleTraversal->OnCameraAdditiveChanged.AddDynamic(this, &APlumPoleCharacter::OnCameraAdditiveChanged);
-
-    ResolveActiveCameraComponents();
-
-    if (APlayerController* PC = Cast<APlayerController>(GetController()))
-    {
-        if (PC->IsLocalPlayerController())
-        {
-            RegisterInputDeviceDetector();
-        }
-    }
-
-    if (InteractPromptComponent)
-    {
-        InteractPromptComponent->SetWidgetSpace(EWidgetSpace::Screen);
-        InteractPromptComponent->SetDrawAtDesiredSize(true);
-        InteractPromptComponent->SetDrawSize(FVector2D(100.0f, 100.0f));
-        InteractPromptComponent->SetPivot(FVector2D(0.5f, 0.5f));
-        if (APlayerController* PC = Cast<APlayerController>(GetController()))
-        {
-            if (ULocalPlayer* LP = PC->GetLocalPlayer())
-            {
-                InteractPromptComponent->SetOwnerPlayer(LP);
-            }
-        }
-        UClass* WidgetCls = InteractPromptWidgetClass
-            ? InteractPromptWidgetClass.Get()
-            : UPlumPoleInteractPromptWidget::StaticClass();
-        InteractPromptComponent->SetWidgetClass(WidgetCls);
-        InteractPromptComponent->InitWidget();
-        if (UPlumPoleInteractPromptWidget* Prompt = Cast<UPlumPoleInteractPromptWidget>(InteractPromptComponent->GetUserWidgetObject()))
-        {
-            Prompt->SetUsingGamepad(bUsingGamepad);
-            Prompt->SetGamepadIconStyle(InteractPromptGamepadStyle);
-            Prompt->SetInCombat(bInteractPromptInCombat);
-            Prompt->SetPromptAlpha(1.0f);
-            Prompt->ClearWidget();
-        }
-        CurrentPromptUIState = EPlumPoleInteractUIState::None;
-        PromptAlpha = 0.0f;
-        InteractPromptComponent->SetVisibility(false);
-    }
-}
-
-void APlumPoleCharacter::Tick(float DeltaSeconds)
-{
-    Super::Tick(DeltaSeconds);
-    UpdatePlumPoleCamera(DeltaSeconds);
-    UpdateInteractPrompt(DeltaSeconds);
 }
 
 void APlumPoleCharacter::SetUsingGamepadForPrompt(bool bInUsingGamepad)
@@ -403,90 +1008,11 @@ void APlumPoleCharacter::RestoreAppliedCameraAdditive()
     bCameraBlending = false;
 }
 
-void APlumPoleCharacter::OnCameraAdditiveChanged(bool bEnablePoleCamera)
-{
-    if (!bUsePlumPoleCameraBlend)
-    {
-        return;
-    }
-
-    if (!IsValid(CachedCameraBoom) || !CachedCameraBoom->IsRegistered()
-        || CachedCameraBoom->GetAttachParent() == nullptr || !CachedCameraBoom->IsActive())
-    {
-        ResolveActiveCameraComponents();
-    }
-    ReconcileCameraSpringArmOwner(CachedCameraBoom.Get());
-
-    CameraBlendStartArm = AppliedAdditiveArmLength;
-    CameraBlendTargetArm = bEnablePoleCamera ? PoleAdditiveArmLength : 0.0f;
-    CameraBlendStartSocket = AppliedAdditiveSocketOffset;
-    CameraBlendTargetSocket = bEnablePoleCamera ? PoleAdditiveSocketOffset : FVector::ZeroVector;
-    CameraBlendElapsed = 0.0f;
-    bCameraBlending = !(FMath::IsNearlyEqual(CameraBlendStartArm, CameraBlendTargetArm)
-        && CameraBlendStartSocket.Equals(CameraBlendTargetSocket, KINDA_SMALL_NUMBER));
-}
-
-void APlumPoleCharacter::UpdatePlumPoleCamera(float DeltaSeconds)
-{
-    if (!bUsePlumPoleCameraBlend)
-    {
-        return;
-    }
-
-    const bool bNeedResolve = !IsValid(CachedCameraBoom) || !CachedCameraBoom->IsRegistered()
-        || CachedCameraBoom->GetAttachParent() == nullptr || !CachedCameraBoom->IsActive();
-    if (bNeedResolve)
-    {
-        ResolveActiveCameraComponents();
-    }
-
-    if (AppliedCameraSpringArm.Get() != CachedCameraBoom.Get())
-    {
-        const bool bDesiredPoleCamera = PlumPoleTraversal && PlumPoleTraversal->IsCameraAdditiveDesired();
-        ReconcileCameraSpringArmOwner(CachedCameraBoom.Get());
-        if (CachedCameraBoom && bDesiredPoleCamera)
-        {
-            CameraBlendStartArm = 0.0f;
-            CameraBlendTargetArm = PoleAdditiveArmLength;
-            CameraBlendStartSocket = FVector::ZeroVector;
-            CameraBlendTargetSocket = PoleAdditiveSocketOffset;
-            CameraBlendElapsed = 0.0f;
-            bCameraBlending = true;
-        }
-    }
-
-    if (!bCameraBlending || !CachedCameraBoom)
-    {
-        return;
-    }
-
-    // Exact finite-duration 0.5 s PBZ additive blend for StandingOnPoleDistance (+300 cm)
-    // and StandingOnPoleSocketOffset (0, +100, 0) on top of the character's normal ground camera.
-    const float Duration = FMath::Max(PoleCameraBlendDuration, KINDA_SMALL_NUMBER);
-    CameraBlendElapsed = FMath::Min(CameraBlendElapsed + DeltaSeconds, Duration);
-    const float RawAlpha = FMath::Clamp(CameraBlendElapsed / Duration, 0.0f, 1.0f);
-    const float SmoothAlpha = FMath::SmoothStep(0.0f, 1.0f, RawAlpha);
-
-    const float NextAdditiveArm = FMath::Lerp(CameraBlendStartArm, CameraBlendTargetArm, SmoothAlpha);
-    const FVector NextAdditiveSocket = FMath::Lerp(CameraBlendStartSocket, CameraBlendTargetSocket, SmoothAlpha);
-
-    AppliedCameraSpringArm = CachedCameraBoom;
-    CachedCameraBoom->TargetArmLength += (NextAdditiveArm - AppliedAdditiveArmLength);
-    CachedCameraBoom->SocketOffset += (NextAdditiveSocket - AppliedAdditiveSocketOffset);
-    AppliedAdditiveArmLength = NextAdditiveArm;
-    AppliedAdditiveSocketOffset = NextAdditiveSocket;
-
-    if (CameraBlendElapsed >= Duration)
-    {
-        bCameraBlending = false;
-    }
-}
-
-void APlumPoleCharacter::UpdateInteractPrompt(float DeltaSeconds)
+UPlumPoleInteractPromptWidget* APlumPoleCharacter::EnsureInteractPromptWidgetReady()
 {
     if (!InteractPromptComponent)
     {
-        return;
+        return nullptr;
     }
 
     const APlayerController* PC = Cast<APlayerController>(GetController());
@@ -505,7 +1031,7 @@ void APlumPoleCharacter::UpdateInteractPrompt(float DeltaSeconds)
         Prompt = GetInteractPromptWidget();
         if (!Prompt)
         {
-            return;
+            return nullptr;
         }
         Prompt->SetUsingGamepad(bUsingGamepad);
         Prompt->SetGamepadIconStyle(InteractPromptGamepadStyle);
@@ -515,195 +1041,7 @@ void APlumPoleCharacter::UpdateInteractPrompt(float DeltaSeconds)
     }
 
     Prompt->SetUsingGamepad(bUsingGamepad);
-
-    // Two-zone PBZ visibility while Grounded:
-    //   1) Exact PBZ ground entry (<= 500 cm, 90 deg cone) -> InputAction
-    //   2) Outer awareness zone (<= InteractPromptVirtualRadius) -> Virtual (hollow white ring)
-    //   3) Otherwise or non-Grounded -> None (smooth fade out, then hide component)
-    APlumPoleActor* SelectedPole = nullptr;
-    EPlumPoleInteractUIState DesiredState = EPlumPoleInteractUIState::None;
-
-    const bool bCanShowPrompt = bShowInteractPrompt
-        && PlumPoleTraversal
-        && PlumPoleTraversal->GetTraversalState() == EPlumPoleTraversalState::Grounded
-        && !PlumPoleTraversal->IsPoleAbilityActive();
-
-    if (bCanShowPrompt)
-    {
-        if (APlumPoleActor* EnterablePole = PlumPoleTraversal->FindEnterablePole())
-        {
-            SelectedPole = EnterablePole;
-            DesiredState = EPlumPoleInteractUIState::InputAction;
-        }
-        else if (InteractPromptVirtualRadius > KINDA_SMALL_NUMBER)
-        {
-            FVector ViewForward = GetActorForwardVector();
-            if (PC)
-            {
-                if (PC->PlayerCameraManager)
-                {
-                    ViewForward = PC->PlayerCameraManager->GetCameraRotation().Vector();
-                }
-                else
-                {
-                    ViewForward = PC->GetControlRotation().Vector();
-                }
-            }
-            else if (CachedFollowCamera)
-            {
-                ViewForward = CachedFollowCamera->GetForwardVector();
-            }
-
-            if (APlumPoleActor* VirtualPole = PlumPoleTraversal->FindVirtualAwarenessPole(
-                    InteractPromptVirtualRadius, InteractPromptVirtualViewAngle, ViewForward))
-            {
-                SelectedPole = VirtualPole;
-                DesiredState = EPlumPoleInteractUIState::Virtual;
-            }
-        }
-    }
-
-    if (SelectedPole)
-    {
-        PromptTargetPole = SelectedPole;
-        const FVector AnchorWorldLoc = SelectedPole->GetLandingLocation() + FVector::UpVector * PolePromptCrownOffsetZ;
-        FVector DisplayWorldLoc = AnchorWorldLoc;
-        bool bUseScreenEdge = false;
-
-        if (bEnableOffscreenPromptArrow && PC)
-        {
-            int32 ViewW = 0;
-            int32 ViewH = 0;
-            PC->GetViewportSize(ViewW, ViewH);
-            if (ViewW > 0 && ViewH > 0)
-            {
-                FVector CamLoc = FVector::ZeroVector;
-                FRotator CamRot = FRotator::ZeroRotator;
-                PC->GetPlayerViewPoint(CamLoc, CamRot);
-                const FVector ToTarget = AnchorWorldLoc - CamLoc;
-                const bool bInFront = FVector::DotProduct(CamRot.Vector(), ToTarget) > 0.0;
-
-                FVector2D ScreenPos = FVector2D::ZeroVector;
-                const bool bProjected = bInFront
-                    && PC->ProjectWorldLocationToScreen(AnchorWorldLoc, ScreenPos, /*bPlayerViewportRelative=*/false);
-
-                const bool bWasScreenState = (CurrentPromptUIState == EPlumPoleInteractUIState::VirtualScreen
-                    || CurrentPromptUIState == EPlumPoleInteractUIState::InputActionScreen);
-                const float DPIScale = FMath::Max(UWidgetLayoutLibrary::GetViewportScale(this), 0.5f);
-                const float Margin = FMath::Max(InteractPromptScreenMargin, 55.0f) * DPIScale;
-                const float Hysteresis = bWasScreenState ? (16.0f * DPIScale) : 0.0f;
-                const float SafeMinX = FMath::Min(Margin + Hysteresis, static_cast<float>(ViewW) * 0.45f);
-                const float SafeMaxX = static_cast<float>(ViewW) - SafeMinX;
-                const float SafeMinY = FMath::Min(Margin + Hysteresis, static_cast<float>(ViewH) * 0.45f);
-                const float SafeMaxY = static_cast<float>(ViewH) - SafeMinY;
-
-                const bool bInsideSafeBox = bProjected
-                    && ScreenPos.X >= SafeMinX && ScreenPos.X <= SafeMaxX
-                    && ScreenPos.Y >= SafeMinY && ScreenPos.Y <= SafeMaxY;
-
-                if (!bInsideSafeBox)
-                {
-                    const FVector2D ViewCenter(ViewW * 0.5, ViewH * 0.5);
-                    FVector2D Dir2D = FVector2D::ZeroVector;
-                    if (bProjected)
-                    {
-                        Dir2D = (ScreenPos - ViewCenter).GetSafeNormal();
-                    }
-                    else
-                    {
-                        const FRotationMatrix CamMat(CamRot);
-                        const double RightDot = FVector::DotProduct(CamMat.GetUnitAxis(EAxis::Y), ToTarget);
-                        const double UpDot = FVector::DotProduct(CamMat.GetUnitAxis(EAxis::Z), ToTarget);
-                        Dir2D = FVector2D(RightDot, -UpDot).GetSafeNormal();
-                    }
-
-                    if (Dir2D.IsNearlyZero())
-                    {
-                        Dir2D = !LastValidScreenEdgeDir.IsNearlyZero()
-                            ? LastValidScreenEdgeDir.GetSafeNormal()
-                            : FVector2D(0.0, 1.0);
-                    }
-                    else
-                    {
-                        LastValidScreenEdgeDir = Dir2D;
-                    }
-
-                    const double ClampedMarginX = FMath::Min(static_cast<double>(Margin), ViewW * 0.45);
-                    const double ClampedMarginY = FMath::Min(static_cast<double>(Margin), ViewH * 0.45);
-                    const double HalfW = FMath::Max(ViewW * 0.5 - ClampedMarginX, 1.0);
-                    const double HalfH = FMath::Max(ViewH * 0.5 - ClampedMarginY, 1.0);
-                    const double ScaleX = FMath::Abs(Dir2D.X) > KINDA_SMALL_NUMBER ? HalfW / FMath::Abs(Dir2D.X) : BIG_NUMBER;
-                    const double ScaleY = FMath::Abs(Dir2D.Y) > KINDA_SMALL_NUMBER ? HalfH / FMath::Abs(Dir2D.Y) : BIG_NUMBER;
-                    const FVector2D ClampedScreen = ViewCenter + Dir2D * FMath::Min(ScaleX, ScaleY);
-
-                    FVector RayOrigin = FVector::ZeroVector;
-                    FVector RayDir = FVector::ForwardVector;
-                    if (PC->DeprojectScreenPositionToWorld(
-                            static_cast<float>(ClampedScreen.X),
-                            static_cast<float>(ClampedScreen.Y),
-                            RayOrigin,
-                            RayDir))
-                    {
-                        DisplayWorldLoc = RayOrigin + RayDir * 200.0;
-                        const float AngleDeg = FMath::RadiansToDegrees(
-                            FMath::Atan2(static_cast<float>(Dir2D.Y), static_cast<float>(Dir2D.X)));
-                        Prompt->SetScreenAngle(AngleDeg);
-                        bUseScreenEdge = true;
-                    }
-                }
-            }
-        }
-
-        if (bUseScreenEdge)
-        {
-            DesiredState = (DesiredState == EPlumPoleInteractUIState::InputAction)
-                ? EPlumPoleInteractUIState::InputActionScreen
-                : EPlumPoleInteractUIState::VirtualScreen;
-        }
-
-        LastPromptDisplayWorldLocation = DisplayWorldLoc;
-        bLastPromptWasScreenEdge = bUseScreenEdge;
-        InteractPromptComponent->SetWorldLocation(DisplayWorldLoc);
-    }
-    else if (PromptTargetPole.IsValid())
-    {
-        if (!bLastPromptWasScreenEdge)
-        {
-            LastPromptDisplayWorldLocation = PromptTargetPole->GetLandingLocation() + FVector::UpVector * PolePromptCrownOffsetZ;
-        }
-        InteractPromptComponent->SetWorldLocation(LastPromptDisplayWorldLocation);
-    }
-
-    if (DesiredState != EPlumPoleInteractUIState::None && !InteractPromptComponent->IsVisible())
-    {
-        InteractPromptComponent->SetVisibility(true);
-    }
-
-    CurrentPromptUIState = DesiredState;
-    Prompt->TransitionToState(DesiredState);
-    Prompt->AdvanceAnimation(DeltaSeconds);
-    PromptAlpha = Prompt->GetVisibleAlpha();
-
-    if (Prompt->IsVisuallyHidden())
-    {
-        if (InteractPromptComponent->IsVisible())
-        {
-            InteractPromptComponent->SetVisibility(false);
-        }
-        if (DesiredState == EPlumPoleInteractUIState::None)
-        {
-            PromptTargetPole.Reset();
-            bLastPromptWasScreenEdge = false;
-        }
-    }
-}
-
-void APlumPoleCharacter::Jump()
-{
-    if (!PlumPoleTraversal->TryTraverse())
-    {
-        Super::Jump();
-    }
+    return Prompt;
 }
 
 FPlumPoleAnimationFrame APlumPoleCharacter::GetTraversalAnimationFrame() const
@@ -729,40 +1067,48 @@ void APlumPoleCharacter::OnTimelineChanged(
     float OutgoingRate,
     bool bNaturalAutoBlendOut)
 {
-    ActivePoleAnimation = ChooseTimelinePlayback(NewTimeline, StartTimeSeconds);
+    FPlumPoleTimelineContext Context;
+    Context.PreviousTimeline = PreviousTimeline;
+    Context.NewTimeline = NewTimeline;
+    Context.StartTimeSeconds = StartTimeSeconds;
+    Context.PreviousAnimTimeSeconds = PreviousAnimTimeSeconds;
+    Context.OutgoingRate = OutgoingRate;
+    Context.bNaturalAutoBlendOut = bNaturalAutoBlendOut;
+    LastTimelineContext = Context;
 
-    float BlendInTime = ActivePoleAnimation.BlendTime;
-    EAlphaBlendOption BlendInOption = ActivePoleAnimation.BlendOption;
-    float OutgoingBlendTime = BlendInTime;
-    EAlphaBlendOption OutgoingBlendOption = BlendInOption;
+    ++TimelineSwitchEventCount;
+    SyncPlumPoleStateMirror();
+    OnPoleTimelineSwitched(Context);
+}
 
-    if (NewTimeline == EPlumPoleTimeline::None)
+void APlumPoleCharacter::OnCameraAdditiveChanged(bool bEnablePoleCamera)
+{
+    bPoleCameraAdditiveActive = bEnablePoleCamera;
+    OnPoleCameraAdditiveTriggered(bEnablePoleCamera);
+}
+
+float APlumPoleCharacter::ScorePoleCandidate_Implementation(float DirectionAlignment, float HorizontalDistance,
+    float HeightDelta, float SearchRadius) const
+{
+    return HorizontalDistance;
+}
+
+EPlumPoleInputResponse APlumPoleCharacter::SelectPoleInputResponse_Implementation(EPlumPoleTraversalState State,
+    bool bFlipRequested, bool bCanChainFromGround) const
+{
+    switch (State)
     {
-        // Returning to ground pose: use the leaving timeline's exact PBZ BlendOut time & curve!
-        GetPBZBlendOut(PreviousTimeline, OutgoingBlendTime, OutgoingBlendOption);
-        BlendInTime = OutgoingBlendTime;
-        BlendInOption = OutgoingBlendOption;
+    case EPlumPoleTraversalState::Grounded:
+        return bFlipRequested ? EPlumPoleInputResponse::Ignore : EPlumPoleInputResponse::Enter;
+    case EPlumPoleTraversalState::Perched:
+        return bFlipRequested ? EPlumPoleInputResponse::PoleFlip : EPlumPoleInputResponse::Consume;
+    case EPlumPoleTraversalState::Entering:
+    case EPlumPoleTraversalState::Hopping:
+        return bFlipRequested ? EPlumPoleInputResponse::BufferRequest : EPlumPoleInputResponse::Consume;
+    case EPlumPoleTraversalState::Dismounting:
+        return bFlipRequested ? EPlumPoleInputResponse::Ignore : EPlumPoleInputResponse::Consume;
     }
-
-    const bool bForceDropOutgoingRate = (NewTimeline == EPlumPoleTimeline::None && !bNaturalAutoBlendOut);
-    const float SubFrameRemainingDelta = PlumPoleTraversal ? PlumPoleTraversal->GetPendingTransitionRemainingDelta() : -1.0f;
-
-    if (UPlumPoleAnimInstance* Player = Cast<UPlumPoleAnimInstance>(GetMesh()->GetAnimInstance()))
-    {
-        Player->SetTimelineClip(
-            ActivePoleAnimation.Sequence,
-            ActivePoleAnimation.bLoop,
-            StartTimeSeconds,
-            BlendInTime,
-            BlendInOption,
-            OutgoingBlendTime,
-            OutgoingBlendOption,
-            PreviousAnimTimeSeconds,
-            OutgoingRate,
-            bForceDropOutgoingRate,
-            ActivePoleAnimation.MirrorTable,
-            SubFrameRemainingDelta);
-    }
+    return EPlumPoleInputResponse::Ignore;
 }
 
 FPlumPolePlayback APlumPoleCharacter::SelectPoleAnimation_Implementation(
@@ -791,3 +1137,5 @@ FPlumPolePlayback APlumPoleCharacter::SelectPoleAnimation_Implementation(
         return ChooseTimelinePlayback(EPlumPoleTimeline::None, 0.0f);
     }
 }
+
+#pragma endregion

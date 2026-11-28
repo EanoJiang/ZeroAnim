@@ -77,6 +77,23 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Plum Pole")
     void ForceRelease();
 
+#pragma region 蓝图扩展事件：木桩交互回调
+    /** 当角色占位/起跳瞄准该木桩时触发（可在木桩蓝图子类中扩展特效/高亮/反馈） */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Plum Pole|Events")
+    void OnPoleReserved(AActor* Traverser);
+    virtual void OnPoleReserved_Implementation(AActor* Traverser);
+
+    /** 当角色离开/释放该木桩占位时触发 */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Plum Pole|Events")
+    void OnPoleReleased(AActor* PreviousTraverser);
+    virtual void OnPoleReleased_Implementation(AActor* PreviousTraverser);
+
+    /** 当木桩激活状态切换时触发 */
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Plum Pole|Events")
+    void OnPoleActivatedStateChanged(bool bNewActivated);
+    virtual void OnPoleActivatedStateChanged_Implementation(bool bNewActivated);
+#pragma endregion
+
 private:
     void ApplyPoleConfiguration();
 

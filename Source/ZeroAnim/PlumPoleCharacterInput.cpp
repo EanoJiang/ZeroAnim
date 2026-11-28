@@ -114,13 +114,16 @@ void APlumPoleCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
         }
     }
 
-    if (PoleFlipInputAction)
+    if (!bUseBlueprintInputEvents)
     {
-        EnhancedInput->BindAction(PoleFlipInputAction, ETriggerEvent::Started, this, &APlumPoleCharacter::HandlePoleFlipInput);
-    }
-    if (PoleMoveInputAction)
-    {
-        EnhancedInput->BindAction(PoleMoveInputAction, ETriggerEvent::Triggered, this, &APlumPoleCharacter::HandlePoleMoveInput);
+        if (PoleFlipInputAction)
+        {
+            EnhancedInput->BindAction(PoleFlipInputAction, ETriggerEvent::Started, this, &APlumPoleCharacter::HandlePoleFlipInput);
+        }
+        if (PoleMoveInputAction)
+        {
+            EnhancedInput->BindAction(PoleMoveInputAction, ETriggerEvent::Triggered, this, &APlumPoleCharacter::HandlePoleMoveInput);
+        }
     }
 }
 
@@ -150,10 +153,10 @@ void APlumPoleCharacter::RemovePoleInputContext()
 
 void APlumPoleCharacter::HandlePoleFlipInput()
 {
-    PlumPoleTraversal->TryPoleFlip();
+    HandlePlumPoleDash_Native(FVector::ZeroVector);
 }
 
 void APlumPoleCharacter::HandlePoleMoveInput(const FInputActionValue& Value)
 {
-    PlumPoleTraversal->OnMove2D(Value.Get<FVector2D>());
+    HandlePlumPoleMove_Native(Value.Get<FVector2D>());
 }
