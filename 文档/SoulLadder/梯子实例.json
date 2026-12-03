@@ -1,0 +1,3872 @@
+{
+  "importingCells": 106,
+  "actors": 303,
+  "selected": {
+    "Name": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW",
+    "exports": [
+      {
+        "Type": "BP_SpecialMove_ClimLadder_C",
+        "Name": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120",
+        "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+        "Class": "BlueprintGeneratedClass'/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.BP_SpecialMove_ClimLadder_C'",
+        "Outer": {
+          "ObjectName": "Level'PBZ_Zhengdaodaying_WP:PersistentLevel'",
+          "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.46"
+        },
+        "Template": {
+          "ObjectName": "BP_SpecialMove_ClimLadder_C'Default__BP_SpecialMove_ClimLadder_C'",
+          "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.4"
+        },
+        "Properties": {
+          "PBZActorSave": {
+            "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.PBZActorSave'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.49"
+          },
+          "LadderAmount": 14,
+          "TopMeshComponent": null,
+          "BottomMeshComponent": null,
+          "MiddleSectionLadderComponents": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "LadderTimelineComponent": {
+            "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.LadderTimelineComponent'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.148"
+          },
+          "HookTimelineComponent": {
+            "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.HookTimelineComponent'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.147"
+          },
+          "RootComponent": {
+            "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.SceneComponent'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.108"
+          },
+          "HLODLayer": {
+            "ObjectName": "HLODLayer'PBZ_WP_HLODLayer_Simplified'",
+            "ObjectPath": "/Game/PBZContent/Maps/InGame/T01_StageOneToFive/PBZ_WP_HLODLayer_Simplified.0"
+          },
+          "BlueprintCreatedComponents": [
+            {
+              "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.PBZActorSave'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.49"
+            }
+          ]
+        },
+        "ActorLabel": "BP_SpecialMove_ClimLadder22",
+        "ActorInstanceGuid": {
+          "ActorGuid": "7B522085-493AA111-7610F4B2-4786C950",
+          "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+        }
+      },
+      {
+        "Type": "PBZActorSaveComponent",
+        "Name": "PBZActorSave",
+        "Flags": "RF_WasLoaded | RF_LoadCompleted",
+        "Class": "UScriptClass'PBZActorSaveComponent'",
+        "Outer": {
+          "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+          "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+        },
+        "Template": {
+          "ObjectName": "PBZActorSaveComponent'BP_SpecialMove_ClimLadder_C:PBZActorSave_GEN_VARIABLE'",
+          "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.42"
+        },
+        "Properties": {
+          "UCSSerializationIndex": 0,
+          "bNetAddressable": true,
+          "CreationMethod": "EComponentCreationMethod::SimpleConstructionScript"
+        }
+      },
+      {
+        "Type": "SceneComponent",
+        "Name": "SceneComponent",
+        "Flags": "RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+        "Class": "UScriptClass'SceneComponent'",
+        "Outer": {
+          "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+          "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+        },
+        "Template": {
+          "ObjectName": "SceneComponent'Default__BP_SpecialMove_ClimLadder_C:SceneComponent'",
+          "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.45"
+        },
+        "Properties": {
+          "RelativeLocation": {
+            "X": -48946.49,
+            "Y": 129573.99,
+            "Z": -2095.4753
+          },
+          "RelativeRotation": {
+            "Pitch": 0.0,
+            "Yaw": 175.0,
+            "Roll": 0.0
+          }
+        }
+      },
+      {
+        "Type": "TimelineComponent",
+        "Name": "HookTimelineComponent",
+        "Flags": "RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+        "Class": "UScriptClass'TimelineComponent'",
+        "Outer": {
+          "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+          "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+        },
+        "Template": {
+          "ObjectName": "TimelineComponent'Default__BP_SpecialMove_ClimLadder_C:HookTimelineComponent'",
+          "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.50"
+        }
+      },
+      {
+        "Type": "TimelineComponent",
+        "Name": "LadderTimelineComponent",
+        "Flags": "RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+        "Class": "UScriptClass'TimelineComponent'",
+        "Outer": {
+          "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+          "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+        },
+        "Template": {
+          "ObjectName": "TimelineComponent'Default__BP_SpecialMove_ClimLadder_C:LadderTimelineComponent'",
+          "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.51"
+        }
+      }
+    ]
+  },
+  "instances": [
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/8T17H5OC5YPBWHFK7RN0RM3OM",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A751205FE602_1222005298",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "8AD784D4-459C5512-A18308AE-D881D205",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 33
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/BXSDY62BNW91DUMNDAB1SCRMU",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE751B4FA35D202_1308741038",
+      "label": "BP_SpecialMove_ClimLadder21",
+      "guid": {
+        "ActorGuid": "F50D55D7-41D48375-90AB35B1-B26DC3CA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/DUUI5JB1VPJ3GS7H8YOURA33V",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A981B7102_1531533689",
+      "label": "BP_SpecialMove_ClimLadder23",
+      "guid": {
+        "ActorGuid": "10C62D28-44977AC8-1D37FE82-F7A42692",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/C2QEVKXIUAUX66S2N7L0XOK3O",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDBBC802_1681536810",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "A2D04B54-4B24DE5B-BEBD09A1-6BDF6BC5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 22
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/6IXF4GR8O8C9U2QNM4G2MVS3T",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058B3B79B702_2130594118",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "09374971-457128ED-D766A198-244D755B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/9VC9R4OGJ64IR5YJ5IQW48D57",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98CE9102_1430769333",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "3CF7F96D-4772212B-F04DD98B-BF2719C4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 25
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120",
+      "label": "BP_SpecialMove_ClimLadder22",
+      "guid": {
+        "ActorGuid": "7B522085-493AA111-7610F4B2-4786C950",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/3XESHL5LC9TK7A8RJSCPUSKBL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1118573062",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "A790FB61-49D67149-36B404A7-DBF3904A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/3XESHL5LC9TK7A8RJSCPUSKBL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1206708064",
+      "label": "BP_SpecialMove_ClimLadder6",
+      "guid": {
+        "ActorGuid": "43D06392-45699106-39C0DF9B-14990371",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 33,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/F3OTC2CSYDOXVW81Q8UXT103C",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909898B02_1588229410",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "A96757C1-40BBFDD9-A94E719A-A22FEBCE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/15C0KRTX6288MQJ28OF1I9MLW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986D7102_1986593879",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "94C243D3-4A1FE587-82EEC28E-9C6136CD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 43,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/EJLESL8DY3723MESM58EJR2HI",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A982B6F02_2138820167",
+      "label": "BP_SpecialMove_ClimLadder15",
+      "guid": {
+        "ActorGuid": "ADA6729A-4F5D88F3-06512DBF-84625E76",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 17,
+        "DisableInteractDirections": [
+          "EBaseDirectionType::BackLeft",
+          "EBaseDirectionType::BackRight"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/089FKDRB0R14BCAS6FDSOC5NT",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848217CA47AC02_1413408514",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "B1E18A3A-4F732D33-EA12C69A-FD20D015",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/8NH6QFJ1T8FA7B6SCY1ER50E0",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990903DB02_1558849538",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "1B90288C-4232C069-D705E28F-47292A7A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 34
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/8NH6QFJ1T8FA7B6SCY1ER50E0",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990903DB02_1609160539",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "68F350AD-420D4B83-9A7FA5B9-38DC13D1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 47
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/3IL1ZO05PHFF7QGLOCFOSSCJ0",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990902F102_1359392363",
+      "label": "BP_SpecialMove_ClimLadder13",
+      "guid": {
+        "ActorGuid": "9BB6C022-4EC5ECBD-429434B1-FAADE682",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 11
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/ELSJBG7SY1Z92P4OXX3D78S1F",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A750C7C2DF02_1823903348",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "D5E9EE38-4452526F-0D7F68AF-FDB67215",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/8L5VMDTUM9V9NWSM7D0RWOD3X",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CC79724DFAC02_1108683603",
+      "label": "BP_SpecialMove_ClimLadder40",
+      "guid": {
+        "ActorGuid": "2CE521BD-42B19D77-BD8B0D9C-7655D827",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 13
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A981C7102_2019683934",
+      "label": "BP_SpecialMove_ClimLadder33",
+      "guid": {
+        "ActorGuid": "096E28FB-4136A227-9F7358A7-EE6B0358",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19,
+        "DisableInteractDirections": [
+          "EBaseDirectionType::BackLeft",
+          "EBaseDirectionType::BackRight"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98246F02_1435014084",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "88F4D8D2-4149020E-C92611AF-6EF91BDF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 35
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98246F02_2044765227",
+      "label": "BP_SpecialMove_ClimLadder11",
+      "guid": {
+        "ActorGuid": "6013301E-4F4DF55D-E7E7EEA6-7D862396",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 35
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98256F02_1252952452",
+      "label": "BP_SpecialMove_ClimLadder12",
+      "guid": {
+        "ActorGuid": "7FD451D5-419A169C-4B45AD8F-0D208CE6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 36
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A982B6F02_1758693116",
+      "label": "BP_SpecialMove_ClimLadder13",
+      "guid": {
+        "ActorGuid": "EBDADB1C-486EF16F-F810BA8B-0FAAC612",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 20,
+        "bBroken": true,
+        "BrokenFrom": 7,
+        "bEnableBottomToTop": false,
+        "BoxExtent": {
+          "X": 200.0,
+          "Y": 100.0,
+          "Z": 40.0
+        }
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A982C6F02_1418314439",
+      "label": "BP_SpecialMove_ClimLadder16",
+      "guid": {
+        "ActorGuid": "AF2F61D4-4625C2F9-0E24FC82-4F0587AF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A982D6F02_1488450810",
+      "label": "BP_SpecialMove_ClimLadder17",
+      "guid": {
+        "ActorGuid": "B704FE7D-4ECA7DF7-9D3E4CA0-EC6D7FB7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 30,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A982E6F02_1238426992",
+      "label": "BP_SpecialMove_ClimLadder18",
+      "guid": {
+        "ActorGuid": "96254B68-4FBD299F-B459B6AF-6DA0B135",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 18,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120056D02_1501184256",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "9DEAF1A3-4AF3BFCC-39B9EA8C-7AF99409",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 18,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120056D02_1579585257",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "22FC13BD-4DF2A63B-88DBB5BE-CC5A463D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120056D02_1653232258",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "836D95CD-40435A35-0133FDA4-59A295C5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 15
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120056D02_1763358259",
+      "label": "BP_SpecialMove_ClimLadder6",
+      "guid": {
+        "ActorGuid": "8EE38602-45D66ADE-755501AB-25B20EB8",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14,
+        "bEnableTopToBottom": false,
+        "DisableInteractDirections": [
+          "EBaseDirectionType::BackLeft"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5RDYB2WUXCCKQLYWWFC5VZJPQ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD5EE602_1537944109",
+      "label": "BP_SpecialMove_ClimLadder9",
+      "guid": {
+        "ActorGuid": "F4CD0936-4A4C665A-A84A04A0-61CDDE32",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/B9J6UFY9U2EO5TO0WF6RTHC6B",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A750C726E802_1830758539",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "DE8ADA9F-4C74336D-9DE56594-77406FAE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/945GBXN2EB4X4CS94F7JP3CTI",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD228102_1383526750",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "F7D17A78-42AD2E23-24779983-FB06E290",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 13
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/B7AUROYPYJAM7GH3WEBT345NR",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD7BA102_1623134359",
+      "label": "BP_SpecialMove_ClimLadder43",
+      "guid": {
+        "ActorGuid": "D820D133-489C40A2-80E9BD91-D17FB39B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/3C8HC8VNOC658BINPAOIRTL6T",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748120622",
+      "label": "BP_SpecialMove_ClimLadder30",
+      "guid": {
+        "ActorGuid": "551C0E7F-40AEB0E6-AEFFDF86-7638263D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 25
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/8SYUE6KB6QM723BR548YMJRPX",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD1C8702_1852164752",
+      "label": "BP_SpecialMove_ClimLadder40",
+      "guid": {
+        "ActorGuid": "BCD5E040-4CB81439-28591982-49BA6337",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 15
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2GGWJ7Q73U70J86XF1T8VKUDE",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD658202_1929209856",
+      "label": "BP_SpecialMove_ClimLadder14",
+      "guid": {
+        "ActorGuid": "09D19294-42C692F5-18901186-AAD8EF1D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5NR7Y4TR635TLU46RNQCW6ERB",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120D0E902_1566081218",
+      "label": "BP_SpecialMove_ClimLadder25",
+      "guid": {
+        "ActorGuid": "15CB6AFD-474E3F4B-2AF03DAC-F4AC2D8E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 35,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1880682620",
+      "label": "TV00_Ladder_SE",
+      "guid": {
+        "ActorGuid": "212AE852-4F2F68D5-ED8B1996-8DA8CEC5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1880735623",
+      "label": "TV00_Ladder_SW",
+      "guid": {
+        "ActorGuid": "C5E548A7-4996D3D3-93A95582-6AEDECD2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1880897639",
+      "label": "MD_Test_00_00_Ladder",
+      "guid": {
+        "ActorGuid": "1389C7AE-41D9DEB5-9FAF7E81-F51C6E97",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1880953643",
+      "label": "MD_Test_00_01_Ladder",
+      "guid": {
+        "ActorGuid": "6C109A43-406DDE5C-C02A3887-20F4A780",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881013647",
+      "label": "MD_Test_00_02_Ladder",
+      "guid": {
+        "ActorGuid": "2A423DFB-4C035C1C-5EC682BC-CEAFABAB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881065651",
+      "label": "MD_Test_00_03_Ladder",
+      "guid": {
+        "ActorGuid": "93150526-4A31B9F6-20A037AF-6A44AAC0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881122655",
+      "label": "MD_Test_00_04_Ladder",
+      "guid": {
+        "ActorGuid": "51ADA136-48C7D143-A16CFDB7-9C859564",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881198659",
+      "label": "MD_Test_00_05_Ladder",
+      "guid": {
+        "ActorGuid": "8B689DF4-42E51C0C-9E965786-15746AA4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881256663",
+      "label": "MD_Test_00_06_Ladder",
+      "guid": {
+        "ActorGuid": "17F8D7A0-41A9856C-E5E15D94-686A05C3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881315667",
+      "label": "MD_Test_00_07_Ladder",
+      "guid": {
+        "ActorGuid": "33A5750D-40DA8642-CC6594B5-4257A2D2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881373671",
+      "label": "MD_Test_00_08_Ladder",
+      "guid": {
+        "ActorGuid": "951EAC47-467F6BCD-15FA97B3-DF94CDCC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881433675",
+      "label": "MD_Test_00_09_Ladder",
+      "guid": {
+        "ActorGuid": "903759C7-4A65DC11-A77C63A8-E624D9C3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881496679",
+      "label": "MD_Test_00_10_Ladder",
+      "guid": {
+        "ActorGuid": "5ADDC1DB-40CE7E00-CB70F1B3-AB7734F1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1881554683",
+      "label": "MD_Test_00_11_Ladder",
+      "guid": {
+        "ActorGuid": "04C1D800-493734C9-71F718BB-D317A7B8",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1911887709",
+      "label": "TV01_Ladder_SW",
+      "guid": {
+        "ActorGuid": "C8B8F2B7-4970B25C-0388E5AD-A0961992",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912050725",
+      "label": "MD_Test_01_00_Ladder",
+      "guid": {
+        "ActorGuid": "C633B451-46093839-A5ADBBB1-979E654B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912103729",
+      "label": "MD_Test_01_01_Ladder",
+      "guid": {
+        "ActorGuid": "5F6C670C-47834BBB-E4D3F883-3BA46AE2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912167733",
+      "label": "MD_Test_01_02_Ladder",
+      "guid": {
+        "ActorGuid": "ADEDE87E-433AE121-3F0BA48F-CE4C725E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912339741",
+      "label": "MD_Test_01_04_Ladder",
+      "guid": {
+        "ActorGuid": "29813790-470ED523-2E219D9B-AF3E893F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912431745",
+      "label": "MD_Test_01_05_Ladder",
+      "guid": {
+        "ActorGuid": "5C40AD77-47532511-99E185BB-2627F5E6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912527749",
+      "label": "MD_Test_01_06_Ladder",
+      "guid": {
+        "ActorGuid": "5CF1CA5D-43545824-C46EEAB8-9986B4D0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912673757",
+      "label": "MD_Test_01_08_Ladder",
+      "guid": {
+        "ActorGuid": "FB439D5B-4A4F4A97-A038EFA8-2C64B2F6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912732761",
+      "label": "MD_Test_01_09_Ladder",
+      "guid": {
+        "ActorGuid": "A78B69C0-46251BDE-6F655CA2-B1825D1C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1912792765",
+      "label": "MD_Test_01_10_Ladder",
+      "guid": {
+        "ActorGuid": "4157459F-48CB53D3-BA5CB0A6-2E183CD3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961228967",
+      "label": "TV04_Ladder_SW",
+      "guid": {
+        "ActorGuid": "B67845F6-43E01F0F-F098CEBA-AC10EC50",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961435983",
+      "label": "MD_Test_04_00_Ladder",
+      "guid": {
+        "ActorGuid": "FF5AB726-4009D0D8-060D35B8-2D863DBA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961496987",
+      "label": "MD_Test_04_01_Ladder",
+      "guid": {
+        "ActorGuid": "3CC5264B-48B7FD90-145667BA-A877AF9E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961562991",
+      "label": "MD_Test_04_02_Ladder",
+      "guid": {
+        "ActorGuid": "53FC22B5-4C20CF02-8439AF8B-B14641EB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961693999",
+      "label": "MD_Test_04_04_Ladder",
+      "guid": {
+        "ActorGuid": "2BFFF0D7-450CCFE7-2001AAAA-0373A623",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961754003",
+      "label": "MD_Test_04_05_Ladder",
+      "guid": {
+        "ActorGuid": "78AC126F-48BAA495-0A5F0793-C91077D0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961815007",
+      "label": "MD_Test_04_06_Ladder",
+      "guid": {
+        "ActorGuid": "71726C5B-42E9CC38-36B5B8B0-BD8010D5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1961941015",
+      "label": "MD_Test_04_08_Ladder",
+      "guid": {
+        "ActorGuid": "D9E62F34-4B46163B-C24D04A7-AAD282E2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1962019019",
+      "label": "MD_Test_04_09_Ladder",
+      "guid": {
+        "ActorGuid": "FCD436BD-40F1CAFF-54EC269B-42E9782E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1962081023",
+      "label": "MD_Test_04_10_Ladder",
+      "guid": {
+        "ActorGuid": "D34B561F-40A42060-7BCF8C83-B237E5A3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968183052",
+      "label": "TV05_Ladder_SW",
+      "guid": {
+        "ActorGuid": "57C0C513-4605FA7A-93F120AE-E795D908",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968382068",
+      "label": "MD_Test_05_00_Ladder",
+      "guid": {
+        "ActorGuid": "B950515A-4F555153-4809FC83-61E74D6E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968440072",
+      "label": "MD_Test_05_01_Ladder",
+      "guid": {
+        "ActorGuid": "E0CACD46-4EB7ADD9-AA4D54B9-446E454E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968502076",
+      "label": "MD_Test_05_02_Ladder",
+      "guid": {
+        "ActorGuid": "8F0529C1-4711A223-9B7E868B-976CA6C9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968633084",
+      "label": "MD_Test_05_04_Ladder",
+      "guid": {
+        "ActorGuid": "1AA27F82-4378788F-B6AF30AE-9D4BD9FB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968692088",
+      "label": "MD_Test_05_05_Ladder",
+      "guid": {
+        "ActorGuid": "D3BF71DC-4F68A918-0CC5B7BF-CBC910AE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968753092",
+      "label": "MD_Test_05_06_Ladder",
+      "guid": {
+        "ActorGuid": "E58DA3A3-46FFC75F-751849A8-DFFB8AFD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1968906100",
+      "label": "MD_Test_05_08_Ladder",
+      "guid": {
+        "ActorGuid": "A2B7AAB0-4E4B4065-76401584-F6D6BCD6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1969002104",
+      "label": "MD_Test_05_09_Ladder",
+      "guid": {
+        "ActorGuid": "4EBF7B51-439A21A3-3F938AB4-421506C4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1969095108",
+      "label": "MD_Test_05_10_Ladder",
+      "guid": {
+        "ActorGuid": "A5DB8088-4C66ABC4-561514AB-285CC051",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/2TJIY09WBJT4DX80Y9DAFFB8U",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1908014502",
+      "label": "BP_SpecialMove_ClimLadder6",
+      "guid": {
+        "ActorGuid": "FB273038-4DD7C880-2E74E4AA-83FF8970",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/80IGPHD9BZZDZ9LCR54L1UNMH",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD3AA602_1521324894",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "BA3C7388-4C18BC09-AF72D5A3-482ABB79",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/9YTYWGQV11TO9V4ZVTFGKVS5T",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748110618",
+      "label": "BP_SpecialMove_ClimLadder26",
+      "guid": {
+        "ActorGuid": "364BD773-4B878D22-58D29590-F6454901",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 38
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/8VT560HOQZRLRYGVTEE6BSUHS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1370493714",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "07BC07AC-48649BBB-808E38A7-045D9D6E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 20,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/BCHR28WIP8VNQZS1ZS48GXRZ9",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512001E202_1420428366",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "A6E67D5B-47B6EA13-3A9331A6-6CDEA480",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 34
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/3V9ASVPNYM96FY6OFWLWYZ9A6",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058B3BD0AC02_1270534433",
+      "label": "BP_SpecialMove_ClimLadder26",
+      "guid": {
+        "ActorGuid": "8038C260-46C16F18-D1427EBB-447063FB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 18,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/AI71ND6BVSF2ILKP6ROKDUTN7",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1462351078",
+      "label": "BP_SpecialMove_ClimLadder13",
+      "guid": {
+        "ActorGuid": "920F0D87-4D81A22B-E42517A3-E24B9E18",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5WKKGRJ459NZF31GP5U9OAZ75",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD3B8E02_1849678859",
+      "label": "BP_SpecialMove_ClimLadder9",
+      "guid": {
+        "ActorGuid": "26F616DB-426C2D0C-E1A9F587-E291E669",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 24
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5D43JJEDYF1W71CEQ0RMDMESM",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98236F02_1161597891",
+      "label": "BP_SpecialMove_ClimLadder8",
+      "guid": {
+        "ActorGuid": "31A5803E-4545F212-FEF2B688-D35D0BBB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 15,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/CNBE0OH07YB64EY0B6INZKG8Q",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A750C7A7D602_1346632917",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "765C7221-43EC80B0-0CBFB292-7E2CEC4E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5PXRDOMH8GU3XBX13FQMN040G",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990907DB02_1590723461",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "A0C7E5EE-4D4676BC-507CA9BE-06CD2A5A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 40
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/766C9FIITTE28HQUPQ4NU5CZB",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1080506060",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "A0FF6958-435A8D7C-64E7CB92-E0F07995",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/766C9FIITTE28HQUPQ4NU5CZB",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1393830074",
+      "label": "BP_SpecialMove_ClimLadder11",
+      "guid": {
+        "ActorGuid": "2030D851-4FD333E1-36B99A9F-1DF9DEAA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/766C9FIITTE28HQUPQ4NU5CZB",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1419533076",
+      "label": "BP_SpecialMove_ClimLadder12",
+      "guid": {
+        "ActorGuid": "25F8B844-4540FA99-C53E66A1-E679CEE7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 42,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/766C9FIITTE28HQUPQ4NU5CZB",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120118D02_1386618482",
+      "label": "BP_SpecialMove_ClimLadder9",
+      "guid": {
+        "ActorGuid": "1460C04C-439C5591-8B5D0BB2-8949B772",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/4EOFJLMU5QSBJPGKADRIDBKAH",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD5B8402_1657001423",
+      "label": "BP_SpecialMove_ClimLadder32",
+      "guid": {
+        "ActorGuid": "63D5B554-4D48C11E-8DD264A5-886BF3B0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 11,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/4EOFJLMU5QSBJPGKADRIDBKAH",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120046D02_2092253986",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "03E65CBA-41594F71-456B6487-6223A14B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 20,
+        "DisableInteractDirections": [
+          "EBaseDirectionType::BackLeft",
+          "EBaseDirectionType::BackRight"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/53TGSZ8K71HMEYPY18B5OKJC4",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDED8D02_1526206476",
+      "label": "BP_SpecialMove_ClimLadder41",
+      "guid": {
+        "ActorGuid": "8893D859-4F3D30F8-870E7B86-51FC8DCC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 28
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/1IGDWPOHV4B0T5ZXBRAX64D2N",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98248502_1241189980",
+      "label": "BP_SpecialMove_ClimLadder18",
+      "guid": {
+        "ActorGuid": "4777E90A-45B1ADE8-29BDB4B2-681BE052",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/1S2R0O1GHVCEOOE85DI6FQQ87",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98B08702_2067314771",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "DF35E2AE-49A7FC5A-316B9694-B9C1C9B7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 12
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5WUGK7Y6LJ4TTCL1OK21TOCW3",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848217CA540C03_1345946337",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "995A6FE4-4EBC0809-C51087AC-F68714BB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/4FQ64VJRS4UOWGPTBRIKDKWBG",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A75120B3E502_1242890835",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "1D997264-44BF0986-98E140B3-FFD226FA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 34
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/029L9I068YS3UOV611AJ1SK1H",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A751208DDC02_1207745832",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "09445F2B-457715BD-8F7ED3A7-32A7DD93",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/A4YWE6FJL85GWW7UL0NW7POX2",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98667102_1659233614",
+      "label": "BP_SpecialMove_ClimLadder23",
+      "guid": {
+        "ActorGuid": "7CBA058C-426F3287-922CA09C-D235957F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 21,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/6Y5Y05OZ8TITF1RCSN7I8TWAC",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848099091BF502_2074590128",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "744783C6-4370A34C-817606A1-37961E0D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/B10ZWY2Q7X4H8M54MCRW8QNRE",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909CEAB02_1867102393",
+      "label": "BP_SpecialMove_ClimLadder13",
+      "guid": {
+        "ActorGuid": "4F95D9C8-496CFD19-42FC67A1-0E6E36B6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 13
+      }
+    },
+    {
+      "package": "/Game/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/5H7NEQEDPUQ1V66UX6SSZA7VO",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE788D449767B02_1988781554",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "4C9AC1C6-4952915F-92F5C893-DC2F64F7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 35
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/5VND8DRRQHFZRPZMKA8BSOVZ5",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98258502_1277382230",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "4307B208-4E77ECC6-9B7455A7-6CCB8E39",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 21
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/5VND8DRRQHFZRPZMKA8BSOVZ5",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058ACC61A302_2144084674",
+      "label": "BP_SpecialMove_ClimLadder21",
+      "guid": {
+        "ActorGuid": "3CDA3779-40763FF2-07D6D8A0-D0DBE3C9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 11
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/8FY84OJK7GK6O7KL7WVLA1L1Q",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98248502_1076387978",
+      "label": "BP_SpecialMove_ClimLadder17",
+      "guid": {
+        "ActorGuid": "D5BE4094-44752130-BEB7428F-0CF09F53",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 34
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/BGQXSRTJXW2VZ7F769WTTS0CT",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909898B02_1638739411",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "2D1426FD-489CDFFD-54A321A4-7F9B5D3D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 42
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/D1DBKEBRS22GMOJYEFBMLFAXX",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98C88B02_2052256231",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "CB00B741-4991CC3B-0033C39A-133CB3F5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 49
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1946995795",
+      "label": "TV02_Ladder_SW",
+      "guid": {
+        "ActorGuid": "E5F3F7EF-412D45A4-43E34CA4-3F84A0F7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947170811",
+      "label": "MD_Test_02_00_Ladder",
+      "guid": {
+        "ActorGuid": "23D653D7-4D9A425E-6379B6A8-EABFD850",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947234815",
+      "label": "MD_Test_02_01_Ladder",
+      "guid": {
+        "ActorGuid": "986CB2B4-4D9F44FB-76998FAA-EACD7CF9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947300819",
+      "label": "MD_Test_02_02_Ladder",
+      "guid": {
+        "ActorGuid": "F89DD492-4F1F7507-5CB4BDB2-75471981",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947416827",
+      "label": "MD_Test_02_04_Ladder",
+      "guid": {
+        "ActorGuid": "EB33FEF1-4AB38EC3-532CD5AF-B330E3D8",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947505831",
+      "label": "MD_Test_02_05_Ladder",
+      "guid": {
+        "ActorGuid": "DAC9F85F-43CD503C-D83A8085-97F045F1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947573835",
+      "label": "MD_Test_02_06_Ladder",
+      "guid": {
+        "ActorGuid": "404A9841-477E3295-BBF2F19D-1537F369",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947742843",
+      "label": "MD_Test_02_08_Ladder",
+      "guid": {
+        "ActorGuid": "D50A524D-40653240-92859589-7F471BD8",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947833847",
+      "label": "MD_Test_02_09_Ladder",
+      "guid": {
+        "ActorGuid": "B54CC211-47898C2A-496DA49A-0B796897",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1947898851",
+      "label": "MD_Test_02_10_Ladder",
+      "guid": {
+        "ActorGuid": "E7C2229C-40D1AF49-C7662A93-C7E9D8CB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1953965878",
+      "label": "TV03_Ladder_SE",
+      "guid": {
+        "ActorGuid": "74E23E06-4FEB9546-96542EB6-9BDD53BE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954060881",
+      "label": "TV03_Ladder_SW",
+      "guid": {
+        "ActorGuid": "5A4FB6E2-4E69FAC2-E57289A0-301E74E2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954352897",
+      "label": "MD_Test_03_00_Ladder",
+      "guid": {
+        "ActorGuid": "BF691D87-405BE4D9-812F6D8B-28E4B897",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954423901",
+      "label": "MD_Test_03_01_Ladder",
+      "guid": {
+        "ActorGuid": "C76D652B-46091842-9E33C8AC-EB62BFE5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954495905",
+      "label": "MD_Test_03_02_Ladder",
+      "guid": {
+        "ActorGuid": "2444BF9F-4AB7EEAB-522E3B90-F25B1922",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954558909",
+      "label": "MD_Test_03_03_Ladder",
+      "guid": {
+        "ActorGuid": "7E4D4A28-4F42B96C-920BFDBA-49A8E266",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954618913",
+      "label": "MD_Test_03_04_Ladder",
+      "guid": {
+        "ActorGuid": "593D1CCE-490B75BC-19FEEEBB-76CD1136",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954681917",
+      "label": "MD_Test_03_05_Ladder",
+      "guid": {
+        "ActorGuid": "CA80EC99-47A3EBF5-1B672994-611E5A22",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954746921",
+      "label": "MD_Test_03_06_Ladder",
+      "guid": {
+        "ActorGuid": "EACD4160-428E8FEC-926AC8BD-5E7DFC2F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954814925",
+      "label": "MD_Test_03_07_Ladder",
+      "guid": {
+        "ActorGuid": "C0E2A5AC-4963290E-6A747D84-F5BA4E39",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954882929",
+      "label": "MD_Test_03_08_Ladder",
+      "guid": {
+        "ActorGuid": "3072BC41-4A92F38C-14BA23A5-327C665F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1954951933",
+      "label": "MD_Test_03_09_Ladder",
+      "guid": {
+        "ActorGuid": "3BEDB3C9-4408381E-8D36A0B2-BAE19B49",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1955037937",
+      "label": "MD_Test_03_10_Ladder",
+      "guid": {
+        "ActorGuid": "4D0D2B8F-417FC095-270A2282-09EF882B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1955130941",
+      "label": "MD_Test_03_11_Ladder",
+      "guid": {
+        "ActorGuid": "5BC471D1-4D025148-186D7AA8-7710EEF9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1975622137",
+      "label": "TV06_Ladder_SW",
+      "guid": {
+        "ActorGuid": "5F18F37A-49F540A2-5069EABC-2618F50C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1975826153",
+      "label": "MD_Test_06_00_Ladder",
+      "guid": {
+        "ActorGuid": "129F33BA-4CDB85D8-F16A30A7-DC082A64",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1975891157",
+      "label": "MD_Test_06_01_Ladder",
+      "guid": {
+        "ActorGuid": "50B22773-4501C757-BF243495-9B67EEAA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1975958161",
+      "label": "MD_Test_06_02_Ladder",
+      "guid": {
+        "ActorGuid": "0C2CBA18-492A813F-7ACD219C-A4B8A3E6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976086169",
+      "label": "MD_Test_06_04_Ladder",
+      "guid": {
+        "ActorGuid": "A5B3B674-4F81148F-A97C97B6-98BDAEFA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976153173",
+      "label": "MD_Test_06_05_Ladder",
+      "guid": {
+        "ActorGuid": "F8356F8E-48C45F84-E2D2179E-99BD120A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976231177",
+      "label": "MD_Test_06_06_Ladder",
+      "guid": {
+        "ActorGuid": "B2452185-4762DDAA-9EAF818D-DB33497B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976378185",
+      "label": "MD_Test_06_08_Ladder",
+      "guid": {
+        "ActorGuid": "C063347E-4DD3EB30-E94C928E-61BEA8E4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976442189",
+      "label": "MD_Test_06_09_Ladder",
+      "guid": {
+        "ActorGuid": "E0888310-47FA96D8-CFACDAB6-3ADD0031",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1976521193",
+      "label": "MD_Test_06_10_Ladder",
+      "guid": {
+        "ActorGuid": "08FFB1DC-443F42FC-DC746C8F-DCD79656",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1982948219",
+      "label": "TV07_Ladder_SE",
+      "guid": {
+        "ActorGuid": "357C7FCD-466CD830-9274868F-14339A6D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983025222",
+      "label": "TV07_Ladder_SW",
+      "guid": {
+        "ActorGuid": "6618E4A2-4D5233F7-407DD6B5-B31AFCFE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983236238",
+      "label": "MD_Test_07_00_Ladder",
+      "guid": {
+        "ActorGuid": "5FF34881-41862248-4C77ABBF-C08A005C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983299242",
+      "label": "MD_Test_07_01_Ladder",
+      "guid": {
+        "ActorGuid": "D7B2B8B2-4D9899EA-C32C33AF-10886171",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983369246",
+      "label": "MD_Test_07_02_Ladder",
+      "guid": {
+        "ActorGuid": "F956F996-465BA2B6-49E9D5B0-AC2CA0B6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983435250",
+      "label": "MD_Test_07_03_Ladder",
+      "guid": {
+        "ActorGuid": "37A195E9-4D4B7161-2CDC15B0-0E423FCD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983501254",
+      "label": "MD_Test_07_04_Ladder",
+      "guid": {
+        "ActorGuid": "BEF5DFE1-46CD743C-957DBB9E-AC179DAF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983569258",
+      "label": "MD_Test_07_05_Ladder",
+      "guid": {
+        "ActorGuid": "B9E73D1A-406EB06D-696F1580-522B9451",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983638262",
+      "label": "MD_Test_07_06_Ladder",
+      "guid": {
+        "ActorGuid": "FBE1D2AD-4F275DCE-392B44AA-82BFDCC2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983702266",
+      "label": "MD_Test_07_07_Ladder",
+      "guid": {
+        "ActorGuid": "33FF321B-45400FD6-37416EAA-019D50D7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1983835270",
+      "label": "MD_Test_07_08_Ladder",
+      "guid": {
+        "ActorGuid": "7724B85D-4D1C6F46-1D489182-79658762",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1984013274",
+      "label": "MD_Test_07_09_Ladder",
+      "guid": {
+        "ActorGuid": "7780EB11-4C626375-9BA3CEA0-CF8C9658",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1984088278",
+      "label": "MD_Test_07_10_Ladder",
+      "guid": {
+        "ActorGuid": "7360F443-4FB4EF7B-D768D6BF-BA66097A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1984209282",
+      "label": "MD_Test_07_11_Ladder",
+      "guid": {
+        "ActorGuid": "DCF6B656-486B0F22-1F037DB1-9E91CA49",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/9I2QEXGPPYS5RFH47I3IEDMKJ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748097613",
+      "label": "BP_SpecialMove_ClimLadder8",
+      "guid": {
+        "ActorGuid": "435A801B-4472249B-F3A872B3-F62E53AA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 54,
+        "DisableInteractDirections": [
+          "EBaseDirectionType::BackLeft",
+          "EBaseDirectionType::BackRight"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BDJN9JHW13I9NOCOA7B30VDR5",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058ACC9DCB02_1223574663",
+      "label": "BP_SpecialMove_ClimLadder17",
+      "guid": {
+        "ActorGuid": "DBB834CA-42D8AA2B-A157B78C-65BFBBE6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 32
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/7EIQ4RFCKLQ01UJOIFWUQEJ8E",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748095612",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "1EB4FE7E-4186567E-77046C94-101436B7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 24
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/BU8O286JXF35G8BCTF9XJAJRU",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98248502_1578276005",
+      "label": "BP_SpecialMove_ClimLadder11",
+      "guid": {
+        "ActorGuid": "F88259EF-46A07853-C7088C96-99BA5A7E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/2I01WPA74S0HDEYX0LBEY1LWI",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990946A402_1515915952",
+      "label": "BP_SpecialMove_ClimLadder19",
+      "guid": {
+        "ActorGuid": "4C6DB641-4398B532-23CD009B-BC5E2ECF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/F2X8LHHSI8GHL0CUFRKP95M1G",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A751200AE602_1759971165",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "DDAC8C06-412CD7F9-83E00ABA-02D9C300",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 12
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/7WTRT6295OTYZT82NBKTLE9NU",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CC79724DFAC02_1108620570",
+      "label": "BP_SpecialMove_ClimLadder23",
+      "guid": {
+        "ActorGuid": "DA6830C3-47E42066-D41D5C9C-544F06EE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 22,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/4ACIPJQI7ANJ14ESP31HJ752M",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748085609",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "7DB96226-4BCE07C5-39820B8C-8790E743",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 24
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/7WOJYW848LAB2AI6B5CLLGG3D",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD94D002_1760812420",
+      "label": "BP_SpecialMove_ClimLadder20",
+      "guid": {
+        "ActorGuid": "13476E6E-45BD717E-1C963681-41E28700",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/EN0N5EW8PQJVO65QGHWM2JZUQ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98BB8702_1099597749",
+      "label": "BP_SpecialMove_ClimLadder12",
+      "guid": {
+        "ActorGuid": "62F5112E-44B16B81-B39E0793-2D9F13BD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 22
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/7XWPLAHRL2PEQDS5TBEIGFT13",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD668202_1593456476",
+      "label": "BP_SpecialMove_ClimLadder18",
+      "guid": {
+        "ActorGuid": "EB9F3972-4D2C0839-7866FF8A-5F6B709F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 11,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/7XWPLAHRL2PEQDS5TBEIGFT13",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A981C7102_1314319879",
+      "label": "BP_SpecialMove_ClimLadder30",
+      "guid": {
+        "ActorGuid": "4A55F7E6-45C22D6C-AE88A3B7-710E5022",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/2RT1PEJPYYSX2HX4S46K9B1RU",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A989FBA02_1594115739",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "76DBB0CB-47B97E9C-89090D8F-F4DBD050",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 31
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/2RT1PEJPYYSX2HX4S46K9B1RU",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512073CE02_2076871030",
+      "label": "BP_SpecialMove_ClimLadder14",
+      "guid": {
+        "ActorGuid": "E3C860E1-45977F91-9F0FAE93-D9FA51B2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/7YCY9DLQSATR7C4ZEWU8THQN8",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1516347080",
+      "label": "BP_SpecialMove_ClimLadder14",
+      "guid": {
+        "ActorGuid": "508A4D56-42999E72-FD4AECAB-7195446F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 27,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/511T0F68UE95D2A6L3HB0JC8D",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A750C7C50503_2001415825",
+      "label": "BP_SpecialMove_ClimLadder8",
+      "guid": {
+        "ActorGuid": "1867B4FC-49F57955-4411E8BD-82A5E8E7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/52C8OHZWADGB1II2JN578FCE9",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848099095CD402_2029934638",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "B9592EA7-43FC28B5-0423C291-7696F341",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 12
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BBBQDLG7QPLFNHHMT0WUZJT7Y",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1643606175",
+      "label": "BP_SpecialMove_ClimLadder5",
+      "guid": {
+        "ActorGuid": "6CF58BF9-404CCD59-D22796AE-CB535F59",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 24,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/3G6FJLHNRISOCRWAG19UCE25C",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A751208DDC02_1283293833",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "BF6FACED-40EBD923-4082BAAE-C99CBE19",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 18
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/76DX66IEZPLDA4JEACL2RQO72",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058ACCABBA02_1113945967",
+      "label": "BP_SpecialMove_ClimLadder9",
+      "guid": {
+        "ActorGuid": "9ABB59E7-457C910A-90C82089-28F451A3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 19
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/BEJSAKLXXV55FMCKP5SS5016R",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD9E8202_1897589439",
+      "label": "BP_SpecialMove_ClimLadder31",
+      "guid": {
+        "ActorGuid": "06D5B700-463B8073-16454F92-B6B2BE95",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/BEJSAKLXXV55FMCKP5SS5016R",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDDA8D02_1336144759",
+      "label": "BP_SpecialMove_ClimLadder38",
+      "guid": {
+        "ActorGuid": "C6E98D0D-4471808A-9EE8238F-9F3EAA84",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 13
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/6S2ERJXEC2FY02U6PYD2CYRQM",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98127102_1953135597",
+      "label": "BP_SpecialMove_ClimLadder6",
+      "guid": {
+        "ActorGuid": "0CC63E99-4B7122C5-566FC28C-2F0915F1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 24,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/5PIM6BGRPRJ6XR4B6INC08YD5",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848099093FDD02_1360995052",
+      "label": "BP_SpecialMove_ClimLadder11",
+      "guid": {
+        "ActorGuid": "CE50B360-49AA7912-6D5A6FB1-809E6811",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/CNM1QY1E6MMH1RBFWE1J0WBJ2",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748077608",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "612CDD06-48474C88-33BC62B6-6C39EAE9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 11
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/3UQQXLA0WONT4N3QTJOLD33GR",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD228102_1534201751",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "2FF07F34-4238065F-1E34DCB0-D5DBF6C1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/01UWVBFKF7A2E59JF3Q97EXZ0",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848217CA71C902_1509908695",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "836AC116-41EEF7FA-BF7CC982-5ED46869",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/4Y0J1MK3BYIYHFAQJ2TVNN1S4",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD4FAC02_1851943752",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "75DC90B1-42750373-660A3F9D-DD343E7D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/4YUHM0KQRH59W223ETWM0J3TR",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A750C7DFE102_1142053499",
+      "label": "BP_SpecialMove_ClimLadder6",
+      "guid": {
+        "ActorGuid": "778574C8-4155010D-E6F77499-F8A547DD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/2Y0TG69CEXIZCN9N9RSU49Y9S",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748125624",
+      "label": "BP_SpecialMove_ClimLadder32",
+      "guid": {
+        "ActorGuid": "778F182F-418E8EC0-CF73B0AC-3E12D5AD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 31
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/8QISX0MXHCJVIG9OJTR4USPK7",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1235849066",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "1C36F1D0-431D4513-043C0CB3-75AAE347",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 11,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/8QISX0MXHCJVIG9OJTR4USPK7",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1300353068",
+      "label": "BP_SpecialMove_ClimLadder8",
+      "guid": {
+        "ActorGuid": "97B24CE3-4849CEFD-3E2E859D-D23023A1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 20,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/37Y1K1PVRB6V1EP8CQ031Y83U",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98248502_2075694031",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "EBC9D5E4-4A338D1D-5BD0A989-C35212A7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 83
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/2QAUR8VF438J3COQ9II88JXE9",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98258502_1502607232",
+      "label": "BP_SpecialMove_ClimLadder20",
+      "guid": {
+        "ActorGuid": "211A1ED2-4AE07358-BE7EC58C-CF9C86B7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 43,
+        "InteractRadius": 269.78683
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/AUQ5RGZGFAH1NKOMV9U3RIQ5O",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1958842504",
+      "label": "BP_SpecialMove_ClimLadder7",
+      "guid": {
+        "ActorGuid": "85D2A4D0-44D71CE2-9E3105B2-3B032011",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 12,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/2QDNOKBV0SND9DXOQXFTCM9FV",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748105616",
+      "label": "BP_SpecialMove_ClimLadder24",
+      "guid": {
+        "ActorGuid": "D96B3ACB-4C955FAC-4704DB80-56430831",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/1KMAGZHWNEDCX06S31K8Q8829",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909898B02_1464023409",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "7EE74D19-48E2028F-11EC7E9E-AA1DFD14",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 31,
+        "InteractRadius": 200.0,
+        "Tags": [
+          "movable",
+          "CellTransformer_IgnoreActor"
+        ]
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/98D2QAPTC5QX6GAP8R9ZWIJ5S",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512074EA02_2088740358",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "5E754500-42FC5E86-F495EA8F-9F692DA0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 12
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/EWT0ZIXYBY7OWI9CWRH0XLAIX",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6A7033F9B502_1960132590",
+      "label": "BP_SpecialMove_ClimLadder28",
+      "guid": {
+        "ActorGuid": "37EA3AA6-4C4BCC7F-84CB2391-E56D8767",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 13,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/4Q6LG3OZAKYX1CBWQC7ZB2O81",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909CDDE02_1511045107",
+      "label": "BP_SpecialMove_ClimLadder12",
+      "guid": {
+        "ActorGuid": "0769AE13-4EED77FE-DB1348AD-7C491FAF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 42
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/A3PVPBDL4GMLHAWQQR1XR4AH4",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD7B9202_1420432900",
+      "label": "BP_SpecialMove_ClimLadder42",
+      "guid": {
+        "ActorGuid": "23AA3295-462AB1DD-46DA2F91-472F7563",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 13
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/7QCY9PMZIG8OVRYZ5B9LPV6RF",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986E7102_1368725072",
+      "label": "BP_SpecialMove_ClimLadder10",
+      "guid": {
+        "ActorGuid": "BDB57DE8-40A03D45-186AB298-12FCD295",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 32,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1990692308",
+      "label": "TV08_Ladder_SW",
+      "guid": {
+        "ActorGuid": "69D13C1C-4C1C0375-20708CA4-F6769C93",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1990904324",
+      "label": "MD_Test_08_00_Ladder",
+      "guid": {
+        "ActorGuid": "31E97672-474CC57D-D4D3C4BA-F0615513",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1990981328",
+      "label": "MD_Test_08_01_Ladder",
+      "guid": {
+        "ActorGuid": "6C03A63F-4BBF75D2-2CA0289D-BDE493EE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991049332",
+      "label": "MD_Test_08_02_Ladder",
+      "guid": {
+        "ActorGuid": "F7B1FA21-40A8E829-E78859A4-CF9786F6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991185340",
+      "label": "MD_Test_08_04_Ladder",
+      "guid": {
+        "ActorGuid": "40ADABD4-4A884F37-B73539A2-B4122C8A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991254344",
+      "label": "MD_Test_08_05_Ladder",
+      "guid": {
+        "ActorGuid": "C0D1994C-48BA858F-D57D2EB2-050B2015",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991327348",
+      "label": "MD_Test_08_06_Ladder",
+      "guid": {
+        "ActorGuid": "214C20D0-475629F1-8C13D4AA-25C5B53C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991470356",
+      "label": "MD_Test_08_08_Ladder",
+      "guid": {
+        "ActorGuid": "9B0F7A13-48095668-B59000A4-3516C721",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991538360",
+      "label": "MD_Test_08_09_Ladder",
+      "guid": {
+        "ActorGuid": "618F7755-4212815A-D87FBE8F-D621DEAD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1991612364",
+      "label": "MD_Test_08_10_Ladder",
+      "guid": {
+        "ActorGuid": "F5378054-475EEB23-09F6718D-C666FFE5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998109393",
+      "label": "TV09_Ladder_SW",
+      "guid": {
+        "ActorGuid": "915538DE-45262555-19381F89-93AE654C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998350409",
+      "label": "MD_Test_09_00_Ladder",
+      "guid": {
+        "ActorGuid": "8922CA63-4370FC5B-4724FD8B-1516052F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998419413",
+      "label": "MD_Test_09_01_Ladder",
+      "guid": {
+        "ActorGuid": "345463F6-49E6DDBE-9668A7B4-C75AF721",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998493417",
+      "label": "MD_Test_09_02_Ladder",
+      "guid": {
+        "ActorGuid": "9E1C97DF-4AC80ADD-7742DA88-8962E67A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998639425",
+      "label": "MD_Test_09_04_Ladder",
+      "guid": {
+        "ActorGuid": "70C06514-49C44BA7-5C2D85B3-EF5759BC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998709429",
+      "label": "MD_Test_09_05_Ladder",
+      "guid": {
+        "ActorGuid": "91C8BD2B-4FEB6F3A-F4CBDD9B-87EF91FB",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998789433",
+      "label": "MD_Test_09_06_Ladder",
+      "guid": {
+        "ActorGuid": "894865AA-4E1B74F4-9B24B8AE-5DDCDFFA",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1998933441",
+      "label": "MD_Test_09_08_Ladder",
+      "guid": {
+        "ActorGuid": "5F450CF2-44C65B88-191EAD94-B9DB94E6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1999004445",
+      "label": "MD_Test_09_09_Ladder",
+      "guid": {
+        "ActorGuid": "F876B620-43C40D2C-A3921BB7-2B17EAC4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_1999070449",
+      "label": "MD_Test_09_10_Ladder",
+      "guid": {
+        "ActorGuid": "9F51F8EB-45D89A99-C7CC5A84-05D3DF09",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021108648",
+      "label": "TV12_Ladder_NW",
+      "guid": {
+        "ActorGuid": "BE1E0C2A-49C548B3-F917DA97-F06526D3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021131649",
+      "label": "TV12_Ladder_SW",
+      "guid": {
+        "ActorGuid": "6157BE35-4B38E045-D4F2B58D-51963B33",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021378665",
+      "label": "MD_Test_12_00_Ladder",
+      "guid": {
+        "ActorGuid": "268C0C9C-4DD8FAA9-E00446AF-8C63F1C0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021454669",
+      "label": "MD_Test_12_01_Ladder",
+      "guid": {
+        "ActorGuid": "9A8FA89A-47252DEB-1C326481-342EFB6D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021535673",
+      "label": "MD_Test_12_02_Ladder",
+      "guid": {
+        "ActorGuid": "CC50DB20-4294E67D-733142BF-A4A252AC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021694681",
+      "label": "MD_Test_12_04_Ladder",
+      "guid": {
+        "ActorGuid": "15732419-4B55670D-62D3D495-C9B5A748",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021779685",
+      "label": "MD_Test_12_05_Ladder",
+      "guid": {
+        "ActorGuid": "51B4D23E-4FD69EBB-E09CC491-81013581",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2021854689",
+      "label": "MD_Test_12_06_Ladder",
+      "guid": {
+        "ActorGuid": "A60D37B2-479FC3D9-EB279783-D1EF1480",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022007697",
+      "label": "MD_Test_12_08_Ladder",
+      "guid": {
+        "ActorGuid": "120F257B-4E7291E5-490935A0-B1BE9F8A",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022088701",
+      "label": "MD_Test_12_09_Ladder",
+      "guid": {
+        "ActorGuid": "E981364C-4C4820A1-A4911FBB-D03232BC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022170705",
+      "label": "MD_Test_12_10_Ladder",
+      "guid": {
+        "ActorGuid": "51AFDC15-49DA5ACB-79FCF491-FD6DF085",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022332713",
+      "label": "MD_Test_12_12_Ladder",
+      "guid": {
+        "ActorGuid": "4235E4CA-4B2173B6-186E939B-4E0718B4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022408717",
+      "label": "MD_Test_12_13_Ladder",
+      "guid": {
+        "ActorGuid": "17F0E3F7-463A64A5-23391198-66F21B9D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2022494721",
+      "label": "MD_Test_12_14_Ladder",
+      "guid": {
+        "ActorGuid": "766D46C8-41B0FA71-BFA966BC-A64786FE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029151733",
+      "label": "TV13_Ladder_NW",
+      "guid": {
+        "ActorGuid": "49D0D64F-4DACF679-6DE70285-DE568F93",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029177734",
+      "label": "TV13_Ladder_SW",
+      "guid": {
+        "ActorGuid": "BCD6BA0D-411809DA-B60448A4-1BF44A91",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029431750",
+      "label": "MD_Test_13_00_Ladder",
+      "guid": {
+        "ActorGuid": "1B3CF4AC-4BC80C56-180556BF-9AB57ACD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029576754",
+      "label": "MD_Test_13_01_Ladder",
+      "guid": {
+        "ActorGuid": "A4351BF4-48A35D6D-D10EA7B6-7E07EDA5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029674758",
+      "label": "MD_Test_13_02_Ladder",
+      "guid": {
+        "ActorGuid": "34BF52BB-4F4E3387-79D919B6-5F130EE0",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029852766",
+      "label": "MD_Test_13_04_Ladder",
+      "guid": {
+        "ActorGuid": "77518E18-478AE9E5-5C8799A8-F46A3053",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2029944770",
+      "label": "MD_Test_13_05_Ladder",
+      "guid": {
+        "ActorGuid": "1DDB0010-4B25F343-0D724EB8-BA685CF5",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030040774",
+      "label": "MD_Test_13_06_Ladder",
+      "guid": {
+        "ActorGuid": "CE52B7F9-4F00119E-2ED0A3B0-6B054BA1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030219782",
+      "label": "MD_Test_13_08_Ladder",
+      "guid": {
+        "ActorGuid": "163F44C5-4EF498E7-D8CAD685-690885B4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030298786",
+      "label": "MD_Test_13_09_Ladder",
+      "guid": {
+        "ActorGuid": "2ABC60E8-41EF51D6-5AD78CB4-281F74DD",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030373790",
+      "label": "MD_Test_13_10_Ladder",
+      "guid": {
+        "ActorGuid": "AC51E151-4429D4F8-703570A7-C4C62FC7",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030541798",
+      "label": "MD_Test_13_12_Ladder",
+      "guid": {
+        "ActorGuid": "871F7E95-4566ACA2-3B29DB94-FD26328B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030628802",
+      "label": "MD_Test_13_13_Ladder",
+      "guid": {
+        "ActorGuid": "357A031C-41F83C0D-9CE45ABA-0070987C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2030735806",
+      "label": "MD_Test_13_14_Ladder",
+      "guid": {
+        "ActorGuid": "E91D9F9D-4FA486EF-5978BAB0-C9A9A29B",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/CIA57SVDC4G5MDS21Y9735CAR",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDF4B502_1747201774",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "31035BD1-4E93B597-CF18F596-6566A579",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/BYMB8FYKP95EO7YAT4781IJ9M",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990935CD02_1697189381",
+      "label": "BP_SpecialMove_ClimLadder9",
+      "guid": {
+        "ActorGuid": "DA3B9CC6-4DD6CDFA-1A6B96BC-602980FC",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/BYMB8FYKP95EO7YAT4781IJ9M",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF8480990949CB02_1769135762",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "30C974BA-49C98330-01FD7F9F-E9BAD6B3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9
+      }
+    },
+    {
+      "package": "/Game/Maps/B02/PBZ_Xigu_WP/_Generated_/42OHWFPMTNE1HOOJA5JDKRJ92",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF848099095ADB02_2017502660",
+      "label": "BP_SpecialMove_ClimLadder15",
+      "guid": {
+        "ActorGuid": "3BB37A36-48FCDE42-54AFEF83-02E5361E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 12
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/3U4OKMV5X1E65T5TXPKHO8CFH",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_60CF84809909C5B202_2093226274",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "CCB59B2A-4266AEDB-2DFF278A-E3D0C3D4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 20
+      }
+    },
+    {
+      "package": "/Game/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/BVVBYHP1H2X1HL7UPY22LQAUZ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A986D7102_2124813882",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "E7F7EEEA-4395B4EF-01B23BA3-1563497E",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 15,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BYC5XC7YZXVINFQBOZURNLZSD",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1193896710",
+      "label": "BP_SpecialMove_ClimLadder",
+      "guid": {
+        "ActorGuid": "E2D8C4D9-414BC191-CDDDF89F-0AA72D5D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 40,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BYC5XC7YZXVINFQBOZURNLZSD",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1560179173",
+      "label": "BP_SpecialMove_ClimLadder4",
+      "guid": {
+        "ActorGuid": "48B12256-41BA9EAE-12C03681-05DFDAC3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/D1ONP0X4VNCXO2ND40F3QFTWA",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748113619",
+      "label": "BP_SpecialMove_ClimLadder27",
+      "guid": {
+        "ActorGuid": "3F25FD0B-4BB5525D-E4F1C0A4-F1BC9300",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 15
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2005696478",
+      "label": "TV10_Ladder_SW",
+      "guid": {
+        "ActorGuid": "786FA90B-4CC976AF-C29DA59D-16892FE3",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2005925494",
+      "label": "MD_Test_10_00_Ladder",
+      "guid": {
+        "ActorGuid": "8A521511-401D083B-7F03CCAE-14954336",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006000498",
+      "label": "MD_Test_10_01_Ladder",
+      "guid": {
+        "ActorGuid": "02B4CA01-41D5E15D-7D4DACBC-3B3052D1",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006065502",
+      "label": "MD_Test_10_02_Ladder",
+      "guid": {
+        "ActorGuid": "21A0F7BB-4D13425D-16AD70B9-719F3A60",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006209510",
+      "label": "MD_Test_10_04_Ladder",
+      "guid": {
+        "ActorGuid": "9E126E07-40D36E0D-08D980A5-ED332511",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006287514",
+      "label": "MD_Test_10_05_Ladder",
+      "guid": {
+        "ActorGuid": "8808C42E-4F608480-601ADABE-558439B4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006358518",
+      "label": "MD_Test_10_06_Ladder",
+      "guid": {
+        "ActorGuid": "5796A6E4-41D8356B-8C822584-655D9112",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006506526",
+      "label": "MD_Test_10_08_Ladder",
+      "guid": {
+        "ActorGuid": "68314949-408BC5CE-2306969A-329C0B7C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006590530",
+      "label": "MD_Test_10_09_Ladder",
+      "guid": {
+        "ActorGuid": "723FAA46-431D9BDA-A83685B6-5781D013",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2006667534",
+      "label": "MD_Test_10_10_Ladder",
+      "guid": {
+        "ActorGuid": "B6A258B5-443F09E8-E75B41A1-01ED1D0D",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013084560",
+      "label": "TV11_Ladder_SE",
+      "guid": {
+        "ActorGuid": "BE5712BE-440B53F5-7BBA5EA2-5FB5BA39",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013108561",
+      "label": "TV11_Ladder_NE",
+      "guid": {
+        "ActorGuid": "1C76274B-4FC051F7-03940484-AEDCCC1F",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013155563",
+      "label": "TV11_Ladder_SW",
+      "guid": {
+        "ActorGuid": "BBDA2574-4170B61F-C93F21B4-46548778",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013471579",
+      "label": "MD_Test_11_00_Ladder",
+      "guid": {
+        "ActorGuid": "CBBD92D2-4C762FE4-0E95B6A8-EF401066",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013560583",
+      "label": "MD_Test_11_01_Ladder",
+      "guid": {
+        "ActorGuid": "F42D5FAF-47FA7660-307FC49B-6B188646",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013635587",
+      "label": "MD_Test_11_02_Ladder",
+      "guid": {
+        "ActorGuid": "717F14FC-4B128A60-9CA57292-51B0A801",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013705591",
+      "label": "MD_Test_11_03_Ladder",
+      "guid": {
+        "ActorGuid": "4583D39E-42BF5825-E93BF78A-821783F2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013782595",
+      "label": "MD_Test_11_04_Ladder",
+      "guid": {
+        "ActorGuid": "669202C9-4CA4E7CA-650BF597-FA5A9417",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013854599",
+      "label": "MD_Test_11_05_Ladder",
+      "guid": {
+        "ActorGuid": "62401C23-489F9B0F-5B791EA4-CB4FEB6C",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2013932603",
+      "label": "MD_Test_11_06_Ladder",
+      "guid": {
+        "ActorGuid": "C3433339-49ECBF02-C01B85BE-D8EDE781",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014005607",
+      "label": "MD_Test_11_07_Ladder",
+      "guid": {
+        "ActorGuid": "55FD1A08-49D5240A-362050B4-039C0006",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014139611",
+      "label": "MD_Test_11_08_Ladder",
+      "guid": {
+        "ActorGuid": "2B3D9B83-4E478717-37057A91-A0AA1106",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014322615",
+      "label": "MD_Test_11_09_Ladder",
+      "guid": {
+        "ActorGuid": "55C2B98E-451154FA-781983AC-774A4736",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014430619",
+      "label": "MD_Test_11_10_Ladder",
+      "guid": {
+        "ActorGuid": "D523669B-4DBE3887-170D7B98-8FCFB346",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014546623",
+      "label": "MD_Test_11_11_Ladder",
+      "guid": {
+        "ActorGuid": "F29D606A-4B351A0E-26ABDB8E-0B154CF6",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014659627",
+      "label": "MD_Test_11_12_Ladder",
+      "guid": {
+        "ActorGuid": "A12D0968-40E316DB-3CD60594-9D76BC63",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014800631",
+      "label": "MD_Test_11_13_Ladder",
+      "guid": {
+        "ActorGuid": "22E818E4-4B9D89A0-B3A722B1-C9C986F9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014882635",
+      "label": "MD_Test_11_14_Ladder",
+      "guid": {
+        "ActorGuid": "98BE0BAA-496C7A46-941E1FA9-981F9023",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2014977639",
+      "label": "MD_Test_11_15_Ladder",
+      "guid": {
+        "ActorGuid": "5537A9C0-41A3FA09-87571BA3-2D35D1C9",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2036968816",
+      "label": "TV14_Ladder_SE",
+      "guid": {
+        "ActorGuid": "D44585A9-403DF6E8-B86703BD-F624B9FE",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2036992817",
+      "label": "TV14_Ladder_NE",
+      "guid": {
+        "ActorGuid": "AE062FDC-45B435C1-792DF1AC-19E6DBAF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037019818",
+      "label": "TV14_Ladder_NW",
+      "guid": {
+        "ActorGuid": "975368B9-40943DA4-821E0DA7-73E653A2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037042819",
+      "label": "TV14_Ladder_SW",
+      "guid": {
+        "ActorGuid": "2A04F391-42AC8E1E-EEEFAC82-BDA95AF8",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037303835",
+      "label": "MD_Test_14_00_Ladder",
+      "guid": {
+        "ActorGuid": "F9004910-4837D1DE-4E8A5493-EAB87646",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037386839",
+      "label": "MD_Test_14_01_Ladder",
+      "guid": {
+        "ActorGuid": "85657722-4EB697B2-D298B5BC-546D3477",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037471843",
+      "label": "MD_Test_14_02_Ladder",
+      "guid": {
+        "ActorGuid": "DFCD41C5-449821DC-5C25B089-DAC6C5F4",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563CB5C54C20DF02_2037555847",
+      "label": "MD_Test_14_03_Ladder",
+      "guid": {
+        "ActorGuid": "CEE7EF31-4BF14B16-0216B380-2A4DA915",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 17
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/DJFR38MGTV0RO4764Y0ND4GL4",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BD46A602_1868338091",
+      "label": "BP_SpecialMove_ClimLadder3",
+      "guid": {
+        "ActorGuid": "0A01E798-44423E31-20AD2FA5-2BDAAA97",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "bFold": true,
+        "LadderAmount": 20
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/CE5AZUTUF5K5E04HMAVYZK9M7",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058ACC9DCB02_1225489828",
+      "label": "BP_SpecialMove_ClimLadder8",
+      "guid": {
+        "ActorGuid": "F4C5EE15-4BBAD862-20E8B79D-2F9A35EF",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 14
+      }
+    },
+    {
+      "package": "/Game/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/5R7D5T6FWSWRPB811X4NEZ13K",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A98197102_1287408712",
+      "label": "BP_SpecialMove_ClimLadder2",
+      "guid": {
+        "ActorGuid": "9D63B47F-41E362ED-F272EB8B-4CB41944",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 21,
+        "InteractRadius": 300.0
+      }
+    },
+    {
+      "package": "/Game/Maps/B09/PBZ_Houjie_WP/_Generated_/2DNU1QZ7SQRNKMD5924YITNIQ",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_E89C25A7512647AF02_1748115620",
+      "label": "BP_SpecialMove_ClimLadder28",
+      "guid": {
+        "ActorGuid": "E8144C37-4D109B2B-2D6ABBB9-622AA087",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 16
+      }
+    },
+    {
+      "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/9SOEJ070JMWG0KW6B5FH8LCAI",
+      "actor": "BP_SpecialMove_ClimLadder_C_UAID_BCFCE7058A981E7102_1164222293",
+      "label": "BP_SpecialMove_ClimLadder36",
+      "guid": {
+        "ActorGuid": "B7F2BF77-45ADE18A-7290F186-FE675BB2",
+        "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+      },
+      "overrides": {
+        "LadderAmount": 9,
+        "InteractRadius": 270.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1509 @@
+{
+  "build_id": 26367565,
+  "ability_package": "/Game/RenewalContent/Actors/SpecialMove/GA/GA_SpecialMove_RopeSliding",
+  "interaction_package": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_RopeSliding",
+  "map_cell": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/842GQ5B2C4HNTTIW3GV41U43A.umap",
+  "placed_actor": "BP_SpecialMove_RopeSliding_C_UAID_60CF8480990900D602_1878444541",
+  "spline_local_points": [
+    {
+      "InVal": 0.0,
+      "OutVal": {
+        "X": -313.7971,
+        "Y": 18.118464,
+        "Z": 329.6153
+      },
+      "ArriveTangent": {
+        "X": 8928.467,
+        "Y": -515.52454,
+        "Z": -3687.9429
+      },
+      "LeaveTangent": {
+        "X": 8928.467,
+        "Y": -515.52454,
+        "Z": -3687.9429
+      },
+      "InterpMode": "EInterpCurveMode::CIM_CurveAuto"
+    },
+    {
+      "InVal": 1.0,
+      "OutVal": {
+        "X": 8614.669,
+        "Y": -497.40604,
+        "Z": -3358.3276
+      },
+      "ArriveTangent": {
+        "X": 8928.467,
+        "Y": -515.52454,
+        "Z": -3687.9429
+      },
+      "LeaveTangent": {
+        "X": 8928.467,
+        "Y": -515.52454,
+        "Z": -3687.9429
+      },
+      "InterpMode": "EInterpCurveMode::CIM_CurveAuto"
+    }
+  ],
+  "segments": [
+    "SM_Rope_A_Start_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_005",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_005",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_003",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_005",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_004",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_Middle_LP_001",
+    "SM_Rope_A_Middle_LP_005",
+    "SM_Rope_A_Middle_LP_002",
+    "SM_Rope_A_End_001"
+  ],
+  "placement_defaults": {
+    "RopeSegmentLength": 60.0,
+    "RopeWidth": 0.65,
+    "StartMesh": "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Start_001.2",
+    "EndMesh": "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_End_001.2",
+    "RopeMeshs": [
+      "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Middle_LP_001.2",
+      "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Middle_LP_002.2"
+    ],
+    "RandomStream": {
+      "InitialSeed": 0,
+      "Seed": 0
+    },
+    "KnotsMeshs": [
+      "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Middle_LP_003.2",
+      "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Middle_LP_004.2",
+      "/Game/Test/GAS/SmartSplineGen/Meshes/StemCore_A/SM_Rope_A_Middle_LP_005.2"
+    ],
+    "KnotsProbability": 0.1,
+    "WindIntensity": 400.0,
+    "FadeInTimer": {
+      "Handle": 0
+    },
+    "FadeOutTimer": {
+      "Handle": 0
+    },
+    "OffsetSettings": {
+      "StartWarpingOffset": {
+        "X": 0.0,
+        "Y": 13.0,
+        "Z": -210.0
+      },
+      "LandOffset": {
+        "X": 300.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "SplineClosestPointOffset": {
+        "X": 400.0,
+        "Y": 0.0,
+        "Z": 0.0
+      }
+    },
+    "RopeSplineComponent": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_RopeSliding.47",
+    "SpecialMoveAbility": "/Game/RenewalContent/Actors/SpecialMove/GA/GA_SpecialMove_RopeSliding.38",
+    "InteractWidgetClass1": "/Game/PBZContent/UI/InGame/InteractionUI/W_InteractionUI_SpecialMove.6",
+    "RootComponent": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_RopeSliding.43",
+    "Tags": [
+      "movable",
+      "NoHlod"
+    ]
+  },
+  "timeline": {
+    "End": {
+      "fields": {
+        "SequenceLength": 2.35,
+        "bStopAbility": true
+      },
+      "curves": [
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.3,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.6,
+                "Value": 1.1,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.5,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235e+38,
+            "PreInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant",
+            "PostInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant"
+          },
+          "CurveName": "Rate",
+          "CurveTypeFlags": 0
+        }
+      ],
+      "actions": [
+        {
+          "start": 0.0,
+          "duration": 2.35,
+          "type": "LGAAction_PlayMontage",
+          "values": {
+            "MontageToPlay": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 1.1196296,
+          "type": "GAA_GameplayEffect_C",
+          "values": {
+            "Gameplay Effect Class": "/PBZCombatAsset/Prototypes/GameplayEffects/GE_PBZSpecialMoveInvulnerable.1"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 0.6888256,
+          "type": "GAA_MoveMode_C",
+          "values": {}
+        },
+        {
+          "start": 0.0,
+          "duration": 0.7619854,
+          "type": "GAAction_DurationBullet_Simple_C",
+          "values": {
+            "Bullet Data": "/PBZCombatAsset/Config/Bullet/Bullet_SceneInteract.0"
+          }
+        },
+        {
+          "start": 0.000172,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Stop/SFX/Move/SFX_Move_Character_Slide_Dagger_Wood_Loop_Stop.0"
+          }
+        },
+        {
+          "start": 0.00089,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Stop/SFX/Move/SFX_Footsteps_Hun_Slide_Dagger_Stop.0"
+          }
+        },
+        {
+          "start": 0.072908,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Combat/Special/Hero_Special/Hun/Common/SFX_Combat_Hun_Common_Leg.0",
+            "PlaySoundType": "EPlaySoundType::Bodypart",
+            "SocketName": "ball_r"
+          }
+        },
+        {
+          "start": 0.074444,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Footsteps_Hun_Jump_Ladder_Light.0"
+          }
+        },
+        {
+          "start": 0.090709,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Combat/Special/Hero_Special/Hun/Common/SFX_Combat_Hun_Common_Roll_LeftRight.0"
+          }
+        },
+        {
+          "start": 0.153589,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Combat/Mat/Hero_Mat/Sword/SFX_Combat_MAT_Sword_PickUp_M_02.0"
+          }
+        },
+        {
+          "start": 0.4072963,
+          "duration": 0.0,
+          "type": "GAA_GameplayEvent_C",
+          "values": {
+            "Event Tag": {
+              "TagName": "GameplayEvent.SpecialMove.Interact.EndInteract"
+            }
+          }
+        },
+        {
+          "start": 0.49829566,
+          "duration": 0.0,
+          "type": "GAA_SetCapsuleCollisionChannelEnabled_C",
+          "values": {
+            "ChannelRefponse": "ECollisionResponse::ECR_Block",
+            "bGuaranteedToBeTriggered": true
+          }
+        },
+        {
+          "start": 0.7393864,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Move_Hun_Common_Land_Heavy.0"
+          }
+        },
+        {
+          "start": 0.7571428,
+          "duration": 0.0,
+          "type": "GAA_ActorState_C",
+          "values": {
+            "State Tag": {
+              "TagName": "CharacterState.SpecialMove.Interrupt.Combo"
+            },
+            "bIsSingleFrame": true
+          }
+        },
+        {
+          "start": 0.97021943,
+          "duration": 0.0,
+          "type": "GAA_ActorState_C",
+          "values": {
+            "State Tag": {
+              "TagName": "CharacterState.SpecialMove.Interrupt.Cancel"
+            },
+            "bIsSingleFrame": true
+          }
+        }
+      ]
+    },
+    "Loop": {
+      "fields": {
+        "SequenceLength": 5.6666665,
+        "bLooping": true
+      },
+      "curves": [
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 1.4,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235e+38,
+            "PreInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant",
+            "PostInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant"
+          },
+          "CurveName": "Rate",
+          "CurveTypeFlags": 0
+        }
+      ],
+      "actions": [
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "LGAAction_PlayMontage",
+          "values": {
+            "MontageToPlay": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop_Montage.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "GAAction_DurationBullet_Simple_C",
+          "values": {
+            "Bullet Data": "/PBZCombatAsset/Config/Bullet/Bullet_SceneInteract.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "GAA_GameplayEffect_C",
+          "values": {
+            "Gameplay Effect Class": "/PBZCombatAsset/Prototypes/GameplayEffects/GE_PBZSpecialMoveInvulnerable.1"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "GAA_MoveMode_C",
+          "values": {}
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "GAA_ForceFeedback_C",
+          "values": {
+            "Force Feedback Effect": {
+              "AssetPathName": "/Game/PBZContent/Blueprint/ForceFeedbacks/FFE_DownSlider_Loop.FFE_DownSlider_Loop",
+              "SubPathString": ""
+            }
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "GAAction_WeaponParticle_ParamterInterface_C",
+          "values": {
+            "NiagaraEffect": {
+              "AssetPathName": "/Game/PBZContent/VFX/SceneFX/SpecialMove/DownSliding/NS_SpecialMove_DownSliding_Wood_301.NS_SpecialMove_DownSliding_Wood_301",
+              "SubPathString": ""
+            },
+            "SpawnLocation": "EHitTraceBulletHolder::Avatar",
+            "SlotName": "hand_r",
+            "Attach": true,
+            "Offset": {
+              "Rotation": {
+                "X": 0.70710677,
+                "Y": 0.0,
+                "Z": 0.0,
+                "W": 0.70710677,
+                "IsNormalized": true,
+                "Size": 0.99999994,
+                "SizeSquared": 0.99999994
+              },
+              "Translation": {
+                "X": -11.7709255,
+                "Y": 6.4678445,
+                "Z": 17.539198
+              }
+            }
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 5.6666665,
+          "type": "LGAAction_MotionWarping",
+          "values": {
+            "RootMotionModifier": "/Game/RenewalContent/Actors/SpecialMove/GA/GA_SpecialMove_RopeSliding.54"
+          }
+        },
+        {
+          "start": 0.048745763,
+          "duration": 5.548762,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Combat_MAT_Rope_Rub_L_02.0",
+            "StopOnEnd": true,
+            "FadeOutTime": 0.5,
+            "bIsSingleFrame": false
+          }
+        }
+      ]
+    },
+    "Start_Idle": {
+      "fields": {
+        "bAutoPlay": true
+      },
+      "curves": [
+        {
+          "FloatCurve": {
+            "Keys": [
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.0,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.2796726,
+                "Value": 1.0,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.51360387,
+                "Value": 1.15,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.07797709,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.06597819
+              },
+              {
+                "InterpMode": "RCIM_Cubic",
+                "TangentMode": "RCTM_User",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 0.71153843,
+                "Value": 1.15,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.07133811,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.10396518
+              },
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.0,
+                "Value": 1.15,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              },
+              {
+                "InterpMode": "RCIM_Linear",
+                "TangentMode": "RCTM_Auto",
+                "TangentWeightMode": "RCTWM_WeightedNone",
+                "Time": 1.1,
+                "Value": 1.15,
+                "ArriveTangent": 0.0,
+                "ArriveTangentWeight": 0.0,
+                "LeaveTangent": 0.0,
+                "LeaveTangentWeight": 0.0
+              }
+            ],
+            "DefaultValue": 3.4028235e+38,
+            "PreInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant",
+            "PostInfinityExtrap": "ERichCurveExtrapolation::RCCE_Constant"
+          },
+          "CurveName": "Rate",
+          "CurveTypeFlags": 0
+        }
+      ],
+      "actions": [
+        {
+          "start": 0.0,
+          "duration": 1.6666666,
+          "type": "LGAAction_PlayMontage",
+          "values": {
+            "MontageToPlay": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 1.2,
+          "type": "GAA_MoveMode_C",
+          "values": {}
+        },
+        {
+          "start": 0.0,
+          "duration": 1.0,
+          "type": "GAA_GameplayEffect_C",
+          "values": {
+            "Gameplay Effect Class": "/PBZCombatAsset/Prototypes/GameplayEffects/GE_PBZSpecialMoveInvulnerable.1"
+          }
+        },
+        {
+          "start": 0.007029716,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Motion/CommonHaptic/Haptic_Common_Whoosh_2.0"
+          }
+        },
+        {
+          "start": 0.07162204,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Move_Hun_Common_Roll_CartWheel_Single.0"
+          }
+        },
+        {
+          "start": 0.175637,
+          "duration": 0.0,
+          "type": "GAA_ForceFeedbackFrame_C",
+          "values": {
+            "Force Feedback Effect": {
+              "AssetPathName": "/Game/PBZContent/Blueprint/ForceFeedbacks/FFE_DownSlider_Start.FFE_DownSlider_Start",
+              "SubPathString": ""
+            }
+          }
+        },
+        {
+          "start": 0.23223571,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Motion/CommonHaptic/Haptic_Common_Impulse_3.0"
+          }
+        },
+        {
+          "start": 0.44995198,
+          "duration": 0.75004804,
+          "type": "GAAction_DurationBullet_Simple_C",
+          "values": {
+            "Bullet Data": "/PBZCombatAsset/Config/Bullet/Bullet_SceneInteract.0"
+          }
+        },
+        {
+          "start": 0.8334647,
+          "duration": 0.0,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Combat_MAT_Rope_Touch_S_03.0",
+            "FadeOutTime": 0.5
+          }
+        }
+      ]
+    },
+    "Turn_L": {
+      "fields": {
+        "SequenceLength": 0.6
+      },
+      "curves": [],
+      "actions": [
+        {
+          "start": 0.0,
+          "duration": 1.0,
+          "type": "LGAAction_PlayMontage",
+          "values": {
+            "MontageToPlay": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest_Montage.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 0.6,
+          "type": "GAA_GameplayEffect_C",
+          "values": {
+            "Gameplay Effect Class": "/PBZCombatAsset/Prototypes/GameplayEffects/GE_PBZSpecialMoveInvulnerable.1"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 0.6,
+          "type": "LGAAction_MotionWarping",
+          "values": {
+            "RootMotionModifier": "/Game/RenewalContent/Actors/SpecialMove/GA/GA_SpecialMove_RopeSliding.52"
+          }
+        },
+        {
+          "start": 0.052219417,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Motion/CommonHaptic/Haptic_Common_Whoosh_2.0"
+          }
+        },
+        {
+          "start": 0.06942533,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Footsteps_hun_Walk_cloth_movement.0"
+          }
+        }
+      ]
+    },
+    "Turn_R": {
+      "fields": {
+        "SequenceLength": 0.6
+      },
+      "curves": [],
+      "actions": [
+        {
+          "start": 0.0,
+          "duration": 1.0,
+          "type": "LGAAction_PlayMontage",
+          "values": {
+            "MontageToPlay": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest_Montage.0"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 0.6,
+          "type": "GAA_GameplayEffect_C",
+          "values": {
+            "Gameplay Effect Class": "/PBZCombatAsset/Prototypes/GameplayEffects/GE_PBZSpecialMoveInvulnerable.1"
+          }
+        },
+        {
+          "start": 0.0,
+          "duration": 0.6,
+          "type": "LGAAction_MotionWarping",
+          "values": {
+            "RootMotionModifier": "/Game/RenewalContent/Actors/SpecialMove/GA/GA_SpecialMove_RopeSliding.53"
+          }
+        },
+        {
+          "start": 0.05936859,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/Motion/CommonHaptic/Haptic_Common_Whoosh_2.0"
+          }
+        },
+        {
+          "start": 0.08932704,
+          "duration": 0.033333,
+          "type": "GAA_PlaySound_Opt_C",
+          "values": {
+            "AkEvent": "/Game/Wwise/Events/SFX/Move/Hero/InUse/SFX_Footsteps_hun_Walk_cloth_movement.0"
+          }
+        }
+      ]
+    }
+  },
+  "modifiers": [
+    {
+      "type": "RootMotionModifier_SkewWarp",
+      "values": {
+        "WarpTargetName": "RopeSlidingStartTarget",
+        "bWarpTranslation": false,
+        "AddTranslationEasingFunc": "EAlphaBlendOption::Linear",
+        "RotationType": "EMotionWarpRotationType::Facing",
+        "WarpRotationTimeMultiplier": 0.5
+      }
+    },
+    {
+      "type": "RootMotionModifier_SkewWarp",
+      "values": {
+        "WarpTargetName": "RopeSlidingStartTarget",
+        "bWarpTranslation": false,
+        "AddTranslationEasingFunc": "EAlphaBlendOption::Linear",
+        "RotationType": "EMotionWarpRotationType::Facing",
+        "WarpRotationTimeMultiplier": 0.5
+      }
+    },
+    {
+      "type": "RootMotionModifier_ZipLine",
+      "values": {
+        "SplineTargetName": "ZiplineName",
+        "Speed": 2400.0,
+        "bEnableSpeedInterpolation": true,
+        "SpeedInterpSpeed": 1.0,
+        "Offset": {
+          "X": 0.0,
+          "Y": 13.0,
+          "Z": 4.0
+        },
+        "SnapBone": "weapon_r",
+        "bUseSplineDirection": true
+      }
+    }
+  ],
+  "montages": {
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage": {
+      "CompositeSections": [
+        {
+          "SectionName": "Default",
+          "NextSectionName": "None",
+          "MetaData": [],
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 2.35,
+          "LinkValue": 0.0,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End.0"
+        }
+      ],
+      "SlotAnimTracks": [
+        {
+          "SlotName": "DefaultSlot",
+          "AnimTrack": {
+            "AnimSegments": [
+              {
+                "AnimReference": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End.0",
+                "StartPos": 0.0,
+                "AnimStartTime": 0.0,
+                "AnimEndTime": 2.35,
+                "AnimPlayRate": 1.0,
+                "LoopingCount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "CommonTargetFrameRate": {
+        "Numerator": 60
+      },
+      "Notifies": [
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1e-05,
+          "NotifyName": "MotionWarping",
+          "Notify": null,
+          "NotifyStateClass": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage.1",
+          "duration": 0.7055339,
+          "EndLink": {
+            "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage.0",
+            "SlotIndex": 0,
+            "SegmentIndex": 0,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 2.35,
+            "LinkValue": 0.80761003,
+            "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End.0"
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bCanBeFilteredViaRequest": true,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 0,
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 2.35,
+          "LinkValue": 0.10207611,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End.0"
+        }
+      ],
+      "SequenceLength": 2.35
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop_Montage": {
+      "BlendModeIn": "EMontageBlendMode::Inertialization",
+      "BlendIn": {
+        "BlendTime": 0.5
+      },
+      "CompositeSections": [
+        {
+          "SectionName": "Default",
+          "NextSectionName": "Default",
+          "MetaData": [],
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 5.6666665,
+          "LinkValue": 0.0,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop.0"
+        }
+      ],
+      "SlotAnimTracks": [
+        {
+          "SlotName": "DefaultSlot",
+          "AnimTrack": {
+            "AnimSegments": [
+              {
+                "AnimReference": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop.0",
+                "StartPos": 0.0,
+                "AnimStartTime": 0.0,
+                "AnimEndTime": 5.6666665,
+                "AnimPlayRate": 1.0,
+                "LoopingCount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "CommonTargetFrameRate": {
+        "Numerator": 60
+      },
+      "SequenceLength": 5.6666665
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage": {
+      "BlendModeIn": "EMontageBlendMode::Inertialization",
+      "BlendIn": {
+        "BlendTime": 0.2
+      },
+      "BlendOut": {
+        "BlendTime": 0.1
+      },
+      "CompositeSections": [
+        {
+          "SectionName": "Default",
+          "NextSectionName": "None",
+          "MetaData": [],
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 1.6666666,
+          "LinkValue": 0.0,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start.0"
+        }
+      ],
+      "SlotAnimTracks": [
+        {
+          "SlotName": "DefaultSlot",
+          "AnimTrack": {
+            "AnimSegments": [
+              {
+                "AnimReference": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start.0",
+                "StartPos": 0.0,
+                "AnimStartTime": 0.0,
+                "AnimEndTime": 1.6666666,
+                "AnimPlayRate": 1.0,
+                "LoopingCount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "CommonTargetFrameRate": {
+        "Numerator": 60
+      },
+      "Notifies": [
+        {
+          "TriggerTimeOffset": 0.0,
+          "EndTriggerTimeOffset": 0.0,
+          "TriggerWeightThreshold": 1e-05,
+          "NotifyName": "MotionWarping",
+          "Notify": null,
+          "NotifyStateClass": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage.1",
+          "duration": 0.6910374,
+          "EndLink": {
+            "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage.0",
+            "SlotIndex": 0,
+            "SegmentIndex": 0,
+            "LinkMethod": "EAnimLinkMethod::Absolute",
+            "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+            "SegmentBeginTime": 0.0,
+            "SegmentLength": 1.6666666,
+            "LinkValue": 1.097084,
+            "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start.0"
+          },
+          "bConvertedFromBranchingPoint": false,
+          "MontageTickType": "EMontageNotifyTickType::Queued",
+          "NotifyTriggerChance": 1.0,
+          "NotifyFilterType": "ENotifyFilterType::NoFiltering",
+          "NotifyFilterLOD": 0,
+          "bCanBeFilteredViaRequest": true,
+          "bTriggerOnDedicatedServer": true,
+          "bTriggerOnFollower": false,
+          "TrackIndex": 0,
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 1.6666666,
+          "LinkValue": 0.40604663,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start.0"
+        }
+      ],
+      "SequenceLength": 1.6666666
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest_Montage": {
+      "BlendIn": {
+        "BlendOption": "EAlphaBlendOption::Linear"
+      },
+      "BlendOut": {
+        "BlendOption": "EAlphaBlendOption::Linear"
+      },
+      "CompositeSections": [
+        {
+          "SectionName": "Default",
+          "NextSectionName": "None",
+          "MetaData": [],
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 1.0,
+          "LinkValue": 0.0,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest.3"
+        }
+      ],
+      "SlotAnimTracks": [
+        {
+          "SlotName": "DefaultSlot",
+          "AnimTrack": {
+            "AnimSegments": [
+              {
+                "AnimReference": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest.3",
+                "StartPos": 0.0,
+                "AnimStartTime": 0.0,
+                "AnimEndTime": 1.0,
+                "AnimPlayRate": 1.0,
+                "LoopingCount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "CommonTargetFrameRate": {
+        "Numerator": 30
+      },
+      "SequenceLength": 1.0
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest_Montage": {
+      "BlendIn": {
+        "BlendOption": "EAlphaBlendOption::Linear"
+      },
+      "BlendOut": {
+        "BlendOption": "EAlphaBlendOption::Linear"
+      },
+      "CompositeSections": [
+        {
+          "SectionName": "Default",
+          "NextSectionName": "None",
+          "MetaData": [],
+          "LinkedMontage": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest_Montage.0",
+          "SlotIndex": 0,
+          "SegmentIndex": 0,
+          "LinkMethod": "EAnimLinkMethod::Absolute",
+          "CachedLinkMethod": "EAnimLinkMethod::Absolute",
+          "SegmentBeginTime": 0.0,
+          "SegmentLength": 1.0,
+          "LinkValue": 0.0,
+          "LinkedSequence": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest.4"
+        }
+      ],
+      "SlotAnimTracks": [
+        {
+          "SlotName": "DefaultSlot",
+          "AnimTrack": {
+            "AnimSegments": [
+              {
+                "AnimReference": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Wall_Run/Turn/Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest.4",
+                "StartPos": 0.0,
+                "AnimStartTime": 0.0,
+                "AnimEndTime": 1.0,
+                "AnimPlayRate": 1.0,
+                "LoopingCount": 1
+              }
+            ]
+          }
+        }
+      ],
+      "CommonTargetFrameRate": {
+        "Numerator": 30
+      },
+      "SequenceLength": 1.0
+    }
+  },
+  "sequences": {
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_End": {
+      "type": "AnimSequence",
+      "seconds": 2.35,
+      "tracks": 295,
+      "project_asset": "/Game/SoulZipline/Animations/Hun_RopeSliding_End"
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Loop": {
+      "type": "AnimSequence",
+      "seconds": 5.6666665,
+      "tracks": 105,
+      "project_asset": "/Game/SoulZipline/Animations/Hun_RopeSliding_Loop"
+    },
+    "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/RopeSliding/Hun_RopeSliding_Start": {
+      "type": "AnimSequence",
+      "seconds": 1.6666666,
+      "tracks": 290,
+      "project_asset": "/Game/SoulZipline/Animations/Hun_RopeSliding_Start"
+    }
+  },
+  "sound_media": {
+    "Roll_CartWheel_Single": {
+      "id": 104952465,
+      "source": "SFX\\Move\\Hun_Move\\SFX_Move_Hun_Common_Roll_CartWheel_Single01.wav"
+    },
+    "Rope_Touch_S_03": {
+      "id": 385458624,
+      "source": "SFX\\Combat\\Hero\\Mat\\SFX_Combat_MAT_Rope_Touch_S_03.wav"
+    },
+    "Rope_Rub_L_02": {
+      "id": 686366706,
+      "source": "SFX\\Combat\\Hero\\Mat\\SFX_Combat_MAT_Rope_Rub_L_02.wav"
+    },
+    "Common_Leg": {
+      "id": 452856235,
+      "source": "SFX\\Combat\\Hero\\Common\\后空翻踢腿_01.wav"
+    },
+    "Jump_Ladder_Light": {
+      "id": 863514110,
+      "source": "SFX\\Move\\Hun_Move\\SFX_Footsteps_Hun_Jump_Ladder.wav"
+    },
+    "Roll_LeftRight": {
+      "id": 567983052,
+      "source": "SFX\\Combat\\Hero\\Common\\SFX_Combat_Hun_Common_Roll_LeftRight_03.wav"
+    },
+    "Sword_PickUp_M_02": {
+      "id": 10336425,
+      "source": "Hero\\Hun\\Action\\Foley\\Hun_foley_badao_2.wav"
+    },
+    "Land_Heavy": {
+      "id": 142338525,
+      "source": "SFX\\Move\\Hun_Move\\SFX_Move_Hun_Common_Land_Heavy_01.wav"
+    },
+    "Walk_cloth_movement": {
+      "id": 280144548,
+      "source": "SFX\\Move\\Hun_Move\\魂走路身上的盔甲摩擦声04.wav"
+    }
+  },
+  "camera": {
+    "pawn": "/Game/RenewalContent/Actors/Players/BP_Renewal_Hun",
+    "parent": "/Game/RenewalContent/Prototypes/Character/BP_RenewalPlayer",
+    "attachment": "CharacterMesh0",
+    "relative_location": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 180.0
+    },
+    "default_tag": {
+      "TagName": "CameraType.ShoulderDefault"
+    },
+    "policy": [
+      {
+        "requires": [
+          "CharacterState.Native.Attitude.Walking"
+        ],
+        "mode": "CameraType.ShoulderDefault",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.OpenChest"
+        ],
+        "mode": "CameraType.ShoulderDefault",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.ClimbLadder"
+        ],
+        "mode": "CameraType.Ladder",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.SideRunning.Left"
+        ],
+        "mode": "CameraType.SiderunLeft",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.SideRunning.Right"
+        ],
+        "mode": "CameraType.SiderunRight",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.UpRunning"
+        ],
+        "mode": "CameraType.UpRun",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.DownSliding"
+        ],
+        "mode": "CameraType.SlowFall",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.RopeSwing",
+          "CharacterState.SpecialMove.Phase.Start"
+        ],
+        "mode": "CameraType.Rope.Start",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.RopeSwing",
+          "CharacterState.SpecialMove.Phase.Loop"
+        ],
+        "mode": "CameraType.Rope.Loop",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.RopeSwing",
+          "CharacterState.SpecialMove.Phase.End"
+        ],
+        "mode": "CameraType.Rope.End",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.Sliding"
+        ],
+        "mode": "CameraType.SPM_Slide",
+        "interp": true
+      },
+      {
+        "requires": [
+          "CharacterState.SpecialMove.UpRunExecution"
+        ],
+        "mode": "CameraType.UpRunExecution",
+        "interp": true
+      }
+    ],
+    "profile": "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/DA_CameraMode_ShouderDefault",
+    "settings": {
+      "LocationSettings": {
+        "CameraLocationLagSettings": {
+          "CameraLagSpeed": 6.0,
+          "CameraLagMaxDistance": 300.0,
+          "CameraLagMaxTimeStep": 0.016667
+        },
+        "bEnableCameraRotationLag": true,
+        "CameraRotationLagSettings": {
+          "CameraLagSpeed": 30.0,
+          "bUseCameraLagSubstepping": true,
+          "CameraLagMaxTimeStep": 0.016667
+        },
+        "MovementCollisionTestMinLocationDelta": 2.5,
+        "MinCameraDistance": 180.0,
+        "MaxCameraDistance": 600.0,
+        "DefaultCameraDistance": 350.0,
+        "ZoomInterpolation": {
+          "InterpSpeed": 3.0
+        },
+        "ZoomDistance": 100.0,
+        "SocketOffsetCurve": {
+          "ObjectName": "CurveVector'CV_CameraSockterOffset_ShouderDefault'",
+          "ObjectPath": "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CV_CameraSockterOffset_ShouderDefault.0"
+        },
+        "SocketOffsetInterpolation": {
+          "InterpSpeed": 1.0
+        },
+        "TargetOffsetInterpolation": {
+          "InterpSpeed": 1.0
+        },
+        "PitchDistanceCurve": {
+          "ObjectName": "CurveFloat'CF_PitchDistance'",
+          "ObjectPath": "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CF_PitchDistance.0"
+        },
+        "SocketOffsetInterpSpeed_OLD": 1.0
+      },
+      "RotationSettings": {
+        "ViewPitchMax": 45.0,
+        "ViewYawMax": 359.999,
+        "ViewInterpolation": {
+          "InterpSpeed": 10.0
+        },
+        "bEnableViewRotationToActorRotation": false,
+        "ViewRotationToActorRotationSettings": {
+          "MaxDeltaForChange": 100.0,
+          "StartChangeDelay": 2.0,
+          "RotationInterpolation": {
+            "InterpSpeed": 0.5
+          }
+        }
+      },
+      "FOVSettings": {
+        "CameraFOV": 75.0,
+        "FOVInterpolation": {
+          "InterpSpeed": 1.5
+        }
+      },
+      "FadeSettings": {
+        "SelfFadeCheckRadius": 64.0
+      },
+      "bEnableFollowTerrainSettings": false,
+      "FollowTerrainSettings": {
+        "SocketOffsetCurve": {
+          "ObjectName": "CurveVector'CV_CameraTerrainSocketOffset'",
+          "ObjectPath": "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CV_CameraTerrainSocketOffset.0"
+        },
+        "SocketOffsetInterpolation": {
+          "InterpSpeed": 0.7
+        },
+        "PitchRotationCurve": {
+          "ObjectName": "CurveFloat'CF_CameraPitchOffset'",
+          "ObjectPath": "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CF_CameraPitchOffset.0"
+        },
+        "PitchRotationInterpolation": {
+          "InterpSpeed": 0.7
+        },
+        "ChangePitchRotationDelay": 1.2,
+        "SocketOffsetInterpSpeed_OLD": 0.7,
+        "AngleRotationInterpSpeed_OLD": 0.7
+      },
+      "bEnableCameraShakesSettings": false,
+      "LockOnTargetSettings": {
+        "CameraRotationInterpolation": {
+          "InterpSpeed": 1.0
+        },
+        "PreferHorizontalUniformOffset": 0.5,
+        "DeisredConeRotationYaw": 15.0
+      }
+    },
+    "curves": {
+      "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CF_PitchDistance": {
+        "FloatCurve": {
+          "Keys": [
+            {
+              "InterpMode": "RCIM_Cubic",
+              "TangentMode": "RCTM_User",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 0.0,
+              "Value": 0.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            },
+            {
+              "InterpMode": "RCIM_Cubic",
+              "TangentMode": "RCTM_User",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 50.0,
+              "Value": -50.0,
+              "ArriveTangent": 0.0,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": 0.0,
+              "LeaveTangentWeight": 0.0
+            }
+          ]
+        }
+      },
+      "/Game/Test/TrueThirdPersonCamera/Blueprints/CameraModes/ShoulderDefault/CV_CameraSockterOffset_ShouderDefault": {
+        "FloatCurves[1]": {
+          "Keys": [
+            {
+              "InterpMode": "RCIM_Cubic",
+              "TangentMode": "RCTM_User",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 350.0,
+              "Value": 75.0,
+              "ArriveTangent": -0.015572813,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": -0.015572813,
+              "LeaveTangentWeight": 0.0
+            }
+          ]
+        },
+        "FloatCurves[2]": {
+          "Keys": [
+            {
+              "InterpMode": "RCIM_Cubic",
+              "TangentMode": "RCTM_User",
+              "TangentWeightMode": "RCTWM_WeightedNone",
+              "Time": 350.0,
+              "Value": -40.0,
+              "ArriveTangent": -0.015572813,
+              "ArriveTangentWeight": 0.0,
+              "LeaveTangent": -0.015572813,
+              "LeaveTangentWeight": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "off_route_trigger": {
+      "cell": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/EX15BVK2XCPXB8VO6XIASFSZS.umap",
+      "location": {
+        "X": -278250.75,
+        "Y": 32392.66,
+        "Z": -1548.1097
+      },
+      "extent": {
+        "X": 1406.387,
+        "Y": 4279.591,
+        "Z": 843.2878
+      },
+      "tag": {
+        "TagName": "CameraType.NarrtiveFocusFar"
+      }
+    },
+    "other_abilities": {
+      "GE_Sliding": "/AdvancedSpecialMove/GE/GE_Sliding",
+      "legacy_ground_slide": "/PBZCombatAsset/ActorData/Players/Hun/Abilities/SpecialMove/GA_ASM_Sliding",
+      "houjie_storm_slope": "/Game/PBZContent/Blueprint/Camera/StormSlideHoujie/GA_SlopeSlide_Houjie"
+    }
+  }
+}

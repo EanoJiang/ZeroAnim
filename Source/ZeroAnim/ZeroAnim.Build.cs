@@ -8,7 +8,7 @@ public class ZeroAnim : ModuleRules
     {
         PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UMG", "Slate", "SlateCore", "InputCore" });
-        PrivateDependencyModuleNames.Add("EnhancedInput");
+        PrivateDependencyModuleNames.AddRange(new[] { "EnhancedInput", "AnimationCore", "HairStrandsCore" });
         if (Target.Platform == UnrealTargetPlatform.Win64 && Target.Type != TargetType.Server)
         {
             string sdk = Environment.GetEnvironmentVariable("WWISESDK") ?? @"D:\Programs\Wwise2024.1.9.8920\SDK";

@@ -1,0 +1,57 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" ZeroAnimEditor Win64 Development D:/UE58Projects/ZeroAnim/ZeroAnim.uproject -WaitMutex -NoHotReloadFromIDE
+Log file: C:\Users\jiangyinuo\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (14 physical cores, 20 logical cores)
+  Executing up to 14 processes, one per physical core
+Using 'git status' to determine working set for adaptive non-unity build (D:\UE58Projects\ZeroAnim).
+UbaServer - Listening on 0.0.0.0:1345
+UHT compiled-in object format Default
+Building ZeroAnimEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\EpicGame\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35228 toolchain (D:\Programs\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from ZeroAnim unity file: SoulLadder.cpp, SoulLadderAnimation.cpp, SoulLadderTest.cpp, SoulZipline.cpp, SoulZiplineAnimation.cpp, SoulZiplineCable.cpp, SoulZiplineCamera.cpp, SoulZiplineTest.cpp, SoulZiplineTrail.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.77 GB physical, 47.2 GB/103.77 GB committed
+  UBA Storage capacity 40 GB
+[1/6] Compile [x64] SoulLadder.cpp
+[2/6] Compile [x64] Module.ZeroAnim.cpp
+[3/6] Compile [x64] SoulLadderTest.cpp
+[4/6] Link [x64] UnrealEditor-ZeroAnim.lib
+[5/6] Link [x64] UnrealEditor-ZeroAnim.dll
+[6/6] WriteMetadata ZeroAnimEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 13.76 seconds
+Output binary: D:\EpicGame\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 16.39 seconds
+Trace written to file C:\Users\jiangyinuo\AppData\Local\UnrealBuildTool\Trace.uba with size 7.3kb
+
+LogInit: Command Line: /Game/SoulLadder/Lvl_SoulLadder -game -nullrhi -nosound -LadderHz=30 -unattended -nop4 -nosplash -ExecCmds="Automation RunTests ZeroAnim.SoulLadder.InputRoundTrip" -TestExit="Automation Test Queue Empty" -abslog=D:/UE58Projects/ZeroAnim/Saved/SoulLadder/game30.log
+[2026.11.29-21.49.58:376][702]LogAutomationController: Display: Test Completed. Result={Success} Name={InputRoundTrip} Path={ZeroAnim.SoulLadder.InputRoundTrip}
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_METRICS Hz=30 character=BP_ZiplineManny_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0012 maxPlantedToeCm=0.0009 analogCmPerSample=1.0662
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_REVERSAL Hz=30 samples=388 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=5.0580
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_BOUNDARY Hz=30 maxHeldLimbOrCapsuleCm=0.000000
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_METRICS Hz=30 character=BP_ZiplineYuYao_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0013 maxPlantedToeCm=0.0006 analogCmPerSample=1.0662
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_REVERSAL Hz=30 samples=388 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=5.1500
+[2026.11.29-21.49.58:376][702]LogAutomationController: LADDER_BOUNDARY Hz=30 maxHeldLimbOrCapsuleCm=0.000000
+LogInit: Command Line: /Game/SoulLadder/Lvl_SoulLadder -game -RenderOffscreen -windowed -ResX=1280 -ResY=720 -LadderCapture -AudioMixer -LadderHz=60 -unattended -nop4 -nosplash -ExecCmds="Automation RunTests ZeroAnim.SoulLadder.InputRoundTrip" -TestExit="Automation Test Queue Empty" -abslog=D:/UE58Projects/ZeroAnim/Saved/SoulLadder/game60.log
+[2026.11.29-21.51.30:884][788]LogAutomationController: Display: Test Completed. Result={Success} Name={InputRoundTrip} Path={ZeroAnim.SoulLadder.InputRoundTrip}
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_METRICS Hz=60 character=BP_ZiplineManny_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0030 maxPlantedToeCm=0.0023 analogCmPerSample=0.5331
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_REVERSAL Hz=60 samples=707 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=2.3439
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_BOUNDARY Hz=60 maxHeldLimbOrCapsuleCm=0.000000
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_METRICS Hz=60 character=BP_ZiplineYuYao_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0036 maxPlantedToeCm=0.0022 analogCmPerSample=0.5331
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_REVERSAL Hz=60 samples=707 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=2.4516
+[2026.11.29-21.51.30:884][788]LogAutomationController: LADDER_BOUNDARY Hz=60 maxHeldLimbOrCapsuleCm=0.000000
+LogInit: Command Line: /Game/SoulLadder/Lvl_SoulLadder -game -nullrhi -nosound -LadderHz=120 -unattended -nop4 -nosplash -ExecCmds="Automation RunTests ZeroAnim.SoulLadder.InputRoundTrip" -TestExit="Automation Test Queue Empty" -abslog=D:/UE58Projects/ZeroAnim/Saved/SoulLadder/game120.log
+[2026.11.29-21.50.24:609][672]LogAutomationController: Display: Test Completed. Result={Success} Name={InputRoundTrip} Path={ZeroAnim.SoulLadder.InputRoundTrip}
+[2026.11.29-21.50.24:609][672]LogAutomationController: LADDER_METRICS Hz=120 character=BP_ZiplineManny_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0148 maxPlantedToeCm=0.0115 analogCmPerSample=0.2665
+[2026.11.29-21.50.24:611][672]LogAutomationController: LADDER_REVERSAL Hz=120 samples=1347 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=1.1804
+[2026.11.29-21.50.24:611][672]LogAutomationController: LADDER_BOUNDARY Hz=120 maxHeldLimbOrCapsuleCm=0.000000
+[2026.11.29-21.50.24:611][672]LogAutomationController: LADDER_METRICS Hz=120 character=BP_ZiplineYuYao_C capsuleDriftCm=0.00000 limbDriftCm=0.00000 phaseDriftS=0.000000 maxPlantedHandCm=0.0177 maxPlantedToeCm=0.0087 analogCmPerSample=0.2665
+[2026.11.29-21.50.24:611][672]LogAutomationController: LADDER_REVERSAL Hz=120 samples=1347 rateErrorCm=0.0000000 reversals=5 maxFrameLimbCm=1.2291
+[2026.11.29-21.50.24:611][672]LogAutomationController: LADDER_BOUNDARY Hz=120 maxHeldLimbOrCapsuleCm=0.000000

@@ -1,0 +1,487 @@
+{
+  "rule": "同一字段显式静态值优先。未序列化的项按模板/引擎默认值处理；按实例的运行时权重单独统计。",
+  "capture": "20261130-111217-cc12a843",
+  "assets": {
+    "AM_Hun_Climb_Start_01": {
+      "package": "/PBZCombatAsset/ActorData/Players/Hun/Montage/SpecialMove/ClimbLadder/AM_Hun_Climb_Start_01",
+      "explicit": {
+        "BlendOut": {
+          "BlendTime": 0.2
+        },
+        "bEnableAutoBlendOut": false
+      },
+      "runtime": {
+        "auto_blend_out": false,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.20000000298023
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendOut.BlendTime",
+          "serialized": 0.2,
+          "runtime_asset_query": 0.20000000298023,
+          "equal": true
+        },
+        {
+          "field": "bEnableAutoBlendOut",
+          "serialized": false,
+          "runtime_asset_query": false,
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_Up_Fast_2_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_Up_Fast_2_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    },
+    "AM_Hun_Climb_R_Top": {
+      "package": "/PBZCombatAsset/ActorData/Players/Hun/Montage/SpecialMove/ClimbLadder/AM_Hun_Climb_R_Top",
+      "explicit": {
+        "BlendIn": {
+          "BlendTime": 0.15
+        },
+        "BlendOut": {
+          "BlendTime": 0.3
+        },
+        "bEnableAutoBlendOut": false
+      },
+      "runtime": {
+        "auto_blend_out": false,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.15000000596046
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.30000001192093
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendTime",
+          "serialized": 0.15,
+          "runtime_asset_query": 0.15000000596046,
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendTime",
+          "serialized": 0.3,
+          "runtime_asset_query": 0.30000001192093,
+          "equal": true
+        },
+        {
+          "field": "bEnableAutoBlendOut",
+          "serialized": false,
+          "runtime_asset_query": false,
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_StartUp_Turn_R_RunStart_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_StartUp_Turn_R_RunStart_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendProfileIn": {
+          "ObjectName": "BlendProfile'Hun_Skin_Skeleton:FastInteraction'",
+          "ObjectPath": "/HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.4"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": "BlendProfile /HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.Hun_Skin_Skeleton:FastInteraction",
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_StartClimb_2_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_StartClimb_2_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    },
+    "AM_Hun_Climb_Down_Fast": {
+      "package": "/PBZCombatAsset/ActorData/Players/Hun/Montage/SpecialMove/ClimbLadder/AM_Hun_Climb_Down_Fast",
+      "explicit": {
+        "bEnableAutoBlendOut": false
+      },
+      "runtime": {
+        "auto_blend_out": false,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "bEnableAutoBlendOut",
+          "serialized": false,
+          "runtime_asset_query": false,
+          "equal": true
+        }
+      ]
+    },
+    "AM_Hun_Climb_R_JumpOut": {
+      "package": "/PBZCombatAsset/ActorData/Players/Hun/Montage/SpecialMove/ClimbLadder/AM_Hun_Climb_R_JumpOut",
+      "explicit": {
+        "BlendIn": {
+          "BlendTime": 0.2
+        },
+        "bEnableAutoBlendOut": false
+      },
+      "runtime": {
+        "auto_blend_out": false,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.20000000298023
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 2,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendTime",
+          "serialized": 0.2,
+          "runtime_asset_query": 0.20000000298023,
+          "equal": true
+        },
+        {
+          "field": "bEnableAutoBlendOut",
+          "serialized": false,
+          "runtime_asset_query": false,
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_StartClimb_2_Top_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_StartClimb_2_Top_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": null,
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_StartUp_Turn_L_IdleStart_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_StartUp_Turn_L_IdleStart_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendTime": 0.15,
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendProfileIn": {
+          "ObjectName": "BlendProfile'Hun_Skin_Skeleton:FastInteraction'",
+          "ObjectPath": "/HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.4"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.15000000596046
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": "BlendProfile /HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.Hun_Skin_Skeleton:FastInteraction",
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendTime",
+          "serialized": 0.15,
+          "runtime_asset_query": 0.15000000596046,
+          "equal": true
+        },
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    },
+    "Hun_Ladder_StartUp_Turn_R_IdleStart_Montage": {
+      "package": "/HuaShira/Characters/Hero/Hero_Hun/Animation/Interface/Climb_Ladder/Hun_Ladder_StartUp_Turn_R_IdleStart_Montage",
+      "explicit": {
+        "BlendIn": {
+          "BlendTime": 0.15,
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendOut": {
+          "BlendOption": "EAlphaBlendOption::Linear"
+        },
+        "BlendProfileIn": {
+          "ObjectName": "BlendProfile'Hun_Skin_Skeleton:FastInteraction'",
+          "ObjectPath": "/HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.4"
+        }
+      },
+      "runtime": {
+        "auto_blend_out": true,
+        "blend_in": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.15000000596046
+        },
+        "blend_mode_in": 0,
+        "blend_mode_out": 0,
+        "blend_out": {
+          "custom_curve": null,
+          "option": 0,
+          "time_s": 0.25
+        },
+        "blend_out_trigger_time_s": -1.0,
+        "blend_profile_in": "BlendProfile /HuaShira/Characters/Hero/Hero_Hun/Hun_Skin_Skeleton.Hun_Skin_Skeleton:FastInteraction",
+        "blend_profile_out": null,
+        "rate_scale": 1.0,
+        "time_stretch_curve_name": "MontageTimeStretchCurve",
+        "time_stretch_marker_count": 0
+      },
+      "comparison": [
+        {
+          "field": "BlendIn.BlendTime",
+          "serialized": 0.15,
+          "runtime_asset_query": 0.15000000596046,
+          "equal": true
+        },
+        {
+          "field": "BlendIn.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        },
+        {
+          "field": "BlendOut.BlendOption",
+          "serialized": "Linear",
+          "runtime_asset_query": "Linear",
+          "equal": true
+        }
+      ]
+    }
+  },
+  "explicit_fields_compared": 22,
+  "conflicts": [],
+  "instance_samples": 0
+}

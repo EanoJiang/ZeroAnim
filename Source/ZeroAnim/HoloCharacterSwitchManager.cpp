@@ -1,5 +1,6 @@
 #include "HoloCharacterSwitchManager.h"
 
+#include "Components/CapsuleComponent.h"
 #include "Components/MeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/PrimitiveComponent.h"
@@ -406,9 +407,30 @@ void AHoloCharacterSwitchManager::ExecuteAtomicPawnSwap()
     const FRotator SavedRot = OldPawn->GetActorRotation();
     const FRotator SavedControlRot = PC->GetControlRotation();
 
+    // Preserve capsule bottom Z so taller characters (e.g. YuYao's 135 cm blade-stilt capsule)
+    // spawn flush on the floor instead of sinking into the ground.
+    float OldHalf = 90.0f;
+    if (const ACharacter* OldChar = Cast<ACharacter>(OldPawn))
+    {
+        if (const UCapsuleComponent* OldCap = OldChar->GetCapsuleComponent())
+        {
+            OldHalf = OldCap->GetScaledCapsuleHalfHeight();
+        }
+    }
+    float NewHalf = OldHalf;
+    if (const ACharacter* NewCDO = Cast<ACharacter>(Stand->TargetCharacterClass->GetDefaultObject()))
+    {
+        if (const UCapsuleComponent* NewCap = NewCDO->GetCapsuleComponent())
+        {
+            NewHalf = NewCap->GetScaledCapsuleHalfHeight();
+        }
+    }
+    FVector SpawnLoc = SavedLoc;
+    SpawnLoc.Z += (NewHalf - OldHalf);
+
     FActorSpawnParameters SpawnParams;
     SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-    ACharacter* NewPawn = World->SpawnActor<ACharacter>(Stand->TargetCharacterClass, SavedLoc, SavedRot, SpawnParams);
+    ACharacter* NewPawn = World->SpawnActor<ACharacter>(Stand->TargetCharacterClass, SpawnLoc, SavedRot, SpawnParams);
     if (!IsValid(NewPawn))
     {
         FinishSwitchTransition();

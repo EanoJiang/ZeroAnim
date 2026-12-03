@@ -1,0 +1,39 @@
+[2026.11.30-06.09.03:342][274]LogAutomationController: Display: Test Completed. Result={Success} Name={OriginalRoundTrip} Path={ZeroAnim.SoulLadder.OriginalRoundTrip}
+[2026.11.30-06.09.03:342][274]LogAutomationController: GRIP_SURFACE hz=30 trip=0 frames=141 planted=41 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=1 frames=106 planted=38 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=2 frames=152 planted=40 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=3 frames=106 planted=42 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=4 frames=156 planted=41 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=5 frames=106 planted=38 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=6 frames=166 planted=38 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][274]LogAutomationController: GRIP_SURFACE hz=30 trip=7 frames=106 planted=34 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:343][275]LogAutomationController: GRIP_SURFACE hz=30 trip=8 frames=155 planted=40 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:344][275]LogAutomationController: GRIP_SURFACE hz=30 trip=9 frames=95 planted=38 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.09.03:344][275]LogAutomationController: GRIP_SURFACE hz=30 trip=10 frames=141 planted=41 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000
+[2026.11.30-06.09.03:344][275]LogAutomationController: GRIP_SURFACE hz=30 trip=11 frames=106 planted=35 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: Display: Test Completed. Result={Success} Name={OriginalRoundTrip} Path={ZeroAnim.SoulLadder.OriginalRoundTrip}
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=0 frames=282 planted=80 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=1 frames=213 planted=74 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=2 frames=305 planted=81 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=3 frames=213 planted=75 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=4 frames=313 planted=81 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=5 frames=213 planted=74 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=6 frames=333 planted=78 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][665]LogAutomationController: GRIP_SURFACE hz=60 trip=7 frames=212 planted=74 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][666]LogAutomationController: GRIP_SURFACE hz=60 trip=8 frames=311 planted=81 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][666]LogAutomationController: GRIP_SURFACE hz=60 trip=9 frames=189 planted=74 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][666]LogAutomationController: GRIP_SURFACE hz=60 trip=10 frames=282 planted=80 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000
+[2026.11.30-06.06.57:698][666]LogAutomationController: GRIP_SURFACE hz=60 trip=11 frames=213 planted=74 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000
+[2026.11.30-06.08.18:156][991]LogAutomationController: Display: Test Completed. Result={Success} Name={OriginalRoundTrip} Path={ZeroAnim.SoulLadder.OriginalRoundTrip}
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=0 frames=565 planted=160 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=1 frames=426 planted=150 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=2 frames=611 planted=160 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=3 frames=426 planted=151 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=4 frames=626 planted=160 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=5 frames=426 planted=150 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=6 frames=666 planted=156 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][991]LogAutomationController: GRIP_SURFACE hz=120 trip=7 frames=425 planted=149 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][992]LogAutomationController: GRIP_SURFACE hz=120 trip=8 frames=623 planted=160 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][992]LogAutomationController: GRIP_SURFACE hz=120 trip=9 frames=377 planted=150 depthCm=0.0000 gapCm=0.0485 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][992]LogAutomationController: GRIP_SURFACE hz=120 trip=10 frames=565 planted=160 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000
+[2026.11.30-06.08.18:157][992]LogAutomationController: GRIP_SURFACE hz=120 trip=11 frames=426 planted=150 depthCm=0.0000 gapCm=0.0469 wristErrorCm=0.0000

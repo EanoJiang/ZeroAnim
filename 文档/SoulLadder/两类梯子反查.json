@@ -1,0 +1,1726 @@
+[
+  {
+    "classPackage": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+    "candidatePackages": 106,
+    "confirmedMapPackages": 106,
+    "confirmedActorExports": 303,
+    "derived": [],
+    "perPackage": [
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/8T17H5OC5YPBWHFK7RN0RM3OM.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/BXSDY62BNW91DUMNDAB1SCRMU.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/DUUI5JB1VPJ3GS7H8YOURA33V.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/C2QEVKXIUAUX66S2N7L0XOK3O.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/6IXF4GR8O8C9U2QNM4G2MVS3T.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/9VC9R4OGJ64IR5YJ5IQW48D57.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/3XESHL5LC9TK7A8RJSCPUSKBL.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/F3OTC2CSYDOXVW81Q8UXT103C.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/15C0KRTX6288MQJ28OF1I9MLW.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/EJLESL8DY3723MESM58EJR2HI.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/089FKDRB0R14BCAS6FDSOC5NT.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/8NH6QFJ1T8FA7B6SCY1ER50E0.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/3IL1ZO05PHFF7QGLOCFOSSCJ0.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/ELSJBG7SY1Z92P4OXX3D78S1F.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/8L5VMDTUM9V9NWSM7D0RWOD3X.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/1HGQLD5NHEYFC0P3JGWT722NF.umap",
+        "actorCount": 12
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5RDYB2WUXCCKQLYWWFC5VZJPQ.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/B9J6UFY9U2EO5TO0WF6RTHC6B.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/945GBXN2EB4X4CS94F7JP3CTI.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/B7AUROYPYJAM7GH3WEBT345NR.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/3C8HC8VNOC658BINPAOIRTL6T.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/8SYUE6KB6QM723BR548YMJRPX.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2GGWJ7Q73U70J86XF1T8VKUDE.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5NR7Y4TR635TLU46RNQCW6ERB.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/Performance/PSOCombat/_Generated_/8FJ7DGUR2I45LPDI6LC83T6EJ.umap",
+        "actorCount": 44
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/2TJIY09WBJT4DX80Y9DAFFB8U.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/80IGPHD9BZZDZ9LCR54L1UNMH.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/9YTYWGQV11TO9V4ZVTFGKVS5T.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/8VT560HOQZRLRYGVTEE6BSUHS.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/BCHR28WIP8VNQZS1ZS48GXRZ9.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/3V9ASVPNYM96FY6OFWLWYZ9A6.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/AI71ND6BVSF2ILKP6ROKDUTN7.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5WKKGRJ459NZF31GP5U9OAZ75.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/5D43JJEDYF1W71CEQ0RMDMESM.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/CNBE0OH07YB64EY0B6INZKG8Q.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5PXRDOMH8GU3XBX13FQMN040G.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/766C9FIITTE28HQUPQ4NU5CZB.umap",
+        "actorCount": 4
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/4EOFJLMU5QSBJPGKADRIDBKAH.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/53TGSZ8K71HMEYPY18B5OKJC4.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/1IGDWPOHV4B0T5ZXBRAX64D2N.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/1S2R0O1GHVCEOOE85DI6FQQ87.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/5WUGK7Y6LJ4TTCL1OK21TOCW3.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Duanhun_WP/_Generated_/4FQ64VJRS4UOWGPTBRIKDKWBG.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/029L9I068YS3UOV611AJ1SK1H.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/A4YWE6FJL85GWW7UL0NW7POX2.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/6Y5Y05OZ8TITF1RCSN7I8TWAC.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/B10ZWY2Q7X4H8M54MCRW8QNRE.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/5H7NEQEDPUQ1V66UX6SSZA7VO.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/5VND8DRRQHFZRPZMKA8BSOVZ5.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/8FY84OJK7GK6O7KL7WVLA1L1Q.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/BGQXSRTJXW2VZ7F769WTTS0CT.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/D1DBKEBRS22GMOJYEFBMLFAXX.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/Performance/PSOCombat/_Generated_/AKIL1VUOJ5PROZO6WAFX9JCCS.umap",
+        "actorCount": 48
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/9I2QEXGPPYS5RFH47I3IEDMKJ.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BDJN9JHW13I9NOCOA7B30VDR5.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/7EIQ4RFCKLQ01UJOIFWUQEJ8E.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/BU8O286JXF35G8BCTF9XJAJRU.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/2I01WPA74S0HDEYX0LBEY1LWI.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/HuanShuShiYiJi/PBZ_Huanshuyiji2_WP/_Generated_/F2X8LHHSI8GHL0CUFRKP95M1G.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/7WTRT6295OTYZT82NBKTLE9NU.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/4ACIPJQI7ANJ14ESP31HJ752M.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/7WOJYW848LAB2AI6B5CLLGG3D.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/EN0N5EW8PQJVO65QGHWM2JZUQ.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/7XWPLAHRL2PEQDS5TBEIGFT13.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/2RT1PEJPYYSX2HX4S46K9B1RU.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/7YCY9DLQSATR7C4ZEWU8THQN8.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/511T0F68UE95D2A6L3HB0JC8D.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/52C8OHZWADGB1II2JN578FCE9.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BBBQDLG7QPLFNHHMT0WUZJT7Y.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/3G6FJLHNRISOCRWAG19UCE25C.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/76DX66IEZPLDA4JEACL2RQO72.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/BEJSAKLXXV55FMCKP5SS5016R.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/6S2ERJXEC2FY02U6PYD2CYRQM.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/5PIM6BGRPRJ6XR4B6INC08YD5.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/CNM1QY1E6MMH1RBFWE1J0WBJ2.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/3UQQXLA0WONT4N3QTJOLD33GR.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/01UWVBFKF7A2E59JF3Q97EXZ0.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/4Y0J1MK3BYIYHFAQJ2TVNN1S4.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/4YUHM0KQRH59W223ETWM0J3TR.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/2Y0TG69CEXIZCN9N9RSU49Y9S.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/8QISX0MXHCJVIG9OJTR4USPK7.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/37Y1K1PVRB6V1EP8CQ031Y83U.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/2QAUR8VF438J3COQ9II88JXE9.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/AUQ5RGZGFAH1NKOMV9U3RIQ5O.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/2QDNOKBV0SND9DXOQXFTCM9FV.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/1KMAGZHWNEDCX06S31K8Q8829.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_10/PBZ_Pangzhen_WP/_Generated_/98D2QAPTC5QX6GAP8R9ZWIJ5S.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/EWT0ZIXYBY7OWI9CWRH0XLAIX.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/4Q6LG3OZAKYX1CBWQC7ZB2O81.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/A3PVPBDL4GMLHAWQQR1XR4AH4.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/7QCY9PMZIG8OVRYZ5B9LPV6RF.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/Performance/PSOCombat/_Generated_/E4NQPMGJYNH2AAAFMC1AWWQJL.umap",
+        "actorCount": 48
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B08_09_12_13/PBZ_Ximeng_WP/_Generated_/CIA57SVDC4G5MDS21Y9735CAR.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/BYMB8FYKP95EO7YAT4781IJ9M.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B02/PBZ_Xigu_WP/_Generated_/42OHWFPMTNE1HOOJA5JDKRJ92.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/3U4OKMV5X1E65T5TXPKHO8CFH.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/DengDingShanDao/PBZ_DengDingShanDao_WP/_Generated_/BVVBYHP1H2X1HL7UPY22LQAUZ.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/BYC5XC7YZXVINFQBOZURNLZSD.umap",
+        "actorCount": 2
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/D1ONP0X4VNCXO2ND40F3QFTWA.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/Performance/PSOCombat/_Generated_/73YAVY98LCWLHK59RVS01HIVW.umap",
+        "actorCount": 37
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/DJFR38MGTV0RO4764Y0ND4GL4.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/CE5AZUTUF5K5E04HMAVYZK9M7.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B03/PBZ_Fujizhilin_WP/_Generated_/5R7D5T6FWSWRPB811X4NEZ13K.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B09/PBZ_Houjie_WP/_Generated_/2DNU1QZ7SQRNKMD5924YITNIQ.umap",
+        "actorCount": 1
+      },
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/9SOEJ070JMWG0KW6B5FH8LCAI.umap",
+        "actorCount": 1
+      }
+    ],
+    "examples": [
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder",
+        "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW",
+        "actorIndex": 21,
+        "actor": {
+          "Type": "BP_SpecialMove_ClimLadder_C",
+          "Name": "BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120",
+          "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "BlueprintGeneratedClass'/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.BP_SpecialMove_ClimLadder_C'",
+          "Outer": {
+            "ObjectName": "Level'PBZ_Zhengdaodaying_WP:PersistentLevel'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.46"
+          },
+          "Template": {
+            "ObjectName": "BP_SpecialMove_ClimLadder_C'Default__BP_SpecialMove_ClimLadder_C'",
+            "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.4"
+          },
+          "Properties": {
+            "PBZActorSave": {
+              "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.PBZActorSave'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.49"
+            },
+            "LadderAmount": 14,
+            "TopMeshComponent": null,
+            "BottomMeshComponent": null,
+            "MiddleSectionLadderComponents": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "LadderTimelineComponent": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.LadderTimelineComponent'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.148"
+            },
+            "HookTimelineComponent": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.HookTimelineComponent'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.147"
+            },
+            "RootComponent": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.SceneComponent'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.108"
+            },
+            "HLODLayer": {
+              "ObjectName": "HLODLayer'PBZ_WP_HLODLayer_Simplified'",
+              "ObjectPath": "/Game/PBZContent/Maps/InGame/T01_StageOneToFive/PBZ_WP_HLODLayer_Simplified.0"
+            },
+            "BlueprintCreatedComponents": [
+              {
+                "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120.PBZActorSave'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.49"
+              }
+            ]
+          },
+          "ActorLabel": "BP_SpecialMove_ClimLadder22",
+          "ActorInstanceGuid": {
+            "ActorGuid": "7B522085-493AA111-7610F4B2-4786C950",
+            "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+          }
+        },
+        "components": [
+          {
+            "index": 49,
+            "name": "PBZActorSave",
+            "type": "PBZActorSaveComponent",
+            "outer": {
+              "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+            },
+            "template": {
+              "ObjectName": "PBZActorSaveComponent'BP_SpecialMove_ClimLadder_C:PBZActorSave_GEN_VARIABLE'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.42"
+            },
+            "fields": {}
+          },
+          {
+            "index": 108,
+            "name": "SceneComponent",
+            "type": "SceneComponent",
+            "outer": {
+              "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+            },
+            "template": {
+              "ObjectName": "SceneComponent'Default__BP_SpecialMove_ClimLadder_C:SceneComponent'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.45"
+            },
+            "fields": {
+              "RelativeLocation": {
+                "X": -48946.49,
+                "Y": 129573.99,
+                "Z": -2095.4753
+              },
+              "RelativeRotation": {
+                "Pitch": 0.0,
+                "Yaw": 175.0,
+                "Roll": 0.0
+              }
+            }
+          },
+          {
+            "index": 147,
+            "name": "HookTimelineComponent",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+            },
+            "template": {
+              "ObjectName": "TimelineComponent'Default__BP_SpecialMove_ClimLadder_C:HookTimelineComponent'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.50"
+            },
+            "fields": {}
+          },
+          {
+            "index": 148,
+            "name": "LadderTimelineComponent",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "BP_SpecialMove_ClimLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.BP_SpecialMove_ClimLadder_C_UAID_74563C6BC2BDE2F202_1748420120'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/01W5XGHYU2HU6X9IOOL4YLUTW.21"
+            },
+            "template": {
+              "ObjectName": "TimelineComponent'Default__BP_SpecialMove_ClimLadder_C:LadderTimelineComponent'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Volume/BP_SpecialMove_ClimLadder.51"
+            },
+            "fields": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "classPackage": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder",
+    "candidatePackages": 1,
+    "confirmedMapPackages": 1,
+    "confirmedActorExports": 1,
+    "derived": [],
+    "perPackage": [
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder",
+        "Path": "ProjectPBZ/Content/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.umap",
+        "actorCount": 1
+      }
+    ],
+    "examples": [
+      {
+        "target": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder",
+        "package": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT",
+        "actorIndex": 4,
+        "actor": {
+          "Type": "Bp_TempLadder_C",
+          "Name": "Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138",
+          "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "BlueprintGeneratedClass'/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder.Bp_TempLadder_C'",
+          "Outer": {
+            "ObjectName": "Level'PBZ_Zhengdaodaying_WP:PersistentLevel'",
+            "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.5"
+          },
+          "Template": {
+            "ObjectName": "Bp_TempLadder_C'Default__Bp_TempLadder_C'",
+            "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder.2"
+          },
+          "Properties": {
+            "NS_Dust_002": {
+              "ObjectName": "NiagaraComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NS_Dust_002'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.8"
+            },
+            "BottomWidget": {
+              "ObjectName": "PBZLazyWidgetComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomWidget'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.11"
+            },
+            "BottomBox": {
+              "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomBox'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.1"
+            },
+            "TopBox": {
+              "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.TopBox'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.3"
+            },
+            "Arrow": {
+              "ObjectName": "ArrowComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Arrow'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.0"
+            },
+            "LadderBox": {
+              "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.LadderBox'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.2"
+            },
+            "Scene": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+            },
+            "BottomTarget": {
+              "ObjectName": "SkeletalMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomTarget'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.16"
+            },
+            "TargetLocation": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.TargetLocation'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.15"
+            },
+            "Character Location": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Character Location'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.12"
+            },
+            "Timeline_2": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_2'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.35"
+            },
+            "Timeline_1": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_1'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.34"
+            },
+            "Timeline_0": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_0'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.33"
+            },
+            "Timeline": {
+              "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.32"
+            },
+            "LadderAmount": 15,
+            "Widget": {
+              "ObjectName": "PBZInteractWidgetComp'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Widget'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.10"
+            },
+            "PBZActorSave": {
+              "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.PBZActorSave'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.9"
+            },
+            "DefaultSceneRoot": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+            },
+            "RootComponent": {
+              "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+            },
+            "BlueprintCreatedComponents": [
+              {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+              },
+              {
+                "ObjectName": "PBZInteractWidgetComp'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Widget'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.10"
+              },
+              {
+                "ObjectName": "PBZActorSaveComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.PBZActorSave'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.9"
+              },
+              {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.LadderBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.2"
+              },
+              {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Character Location'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.12"
+              },
+              {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.TargetLocation'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.15"
+              },
+              {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.TopBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.3"
+              },
+              {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.1"
+              },
+              {
+                "ObjectName": "SkeletalMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomTarget'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.16"
+              },
+              {
+                "ObjectName": "ArrowComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Arrow'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.0"
+              },
+              {
+                "ObjectName": "PBZLazyWidgetComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomWidget'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.11"
+              },
+              {
+                "ObjectName": "NiagaraComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NS_Dust_002'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.8"
+              },
+              {
+                "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.32"
+              },
+              {
+                "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_0'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.33"
+              },
+              {
+                "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_1'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.34"
+              },
+              {
+                "ObjectName": "TimelineComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Timeline_2'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.35"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-6'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.17"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.19"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_0'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.20"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_1'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.21"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_2'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.24"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_3'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.25"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_4'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.26"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_5'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.27"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_6'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.28"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_7'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.29"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_8'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.30"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_9'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.31"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_10'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.22"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-8_11'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.23"
+              },
+              {
+                "ObjectName": "StaticMeshComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.NODE_AddStaticMeshComponent-7'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.18"
+              }
+            ]
+          },
+          "ActorLabel": "Bp_TempLadder12",
+          "ActorInstanceGuid": {
+            "ActorGuid": "7681F100-4BC472FA-147CC6AC-22489474",
+            "ActorInstanceGuid": "00000000-00000000-00000000-00000000"
+          }
+        },
+        "components": [
+          {
+            "index": 0,
+            "name": "Arrow",
+            "type": "ArrowComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "ArrowComponent'Bp_TempLadder_Base_C:Arrow_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.0"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.1"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "name": "BottomBox",
+            "type": "BoxComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "BoxComponent'Bp_TempLadder_C:BottomBox_GEN_VARIABLE'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder.1"
+            },
+            "fields": {
+              "OnComponentBeginOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_Ladder_BottomBox_K2Node_ComponentBoundEvent_4_ComponentBeginOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "OnComponentEndOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_Ladder_BottomBox_K2Node_ComponentBoundEvent_5_ComponentEndOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              }
+            }
+          },
+          {
+            "index": 2,
+            "name": "LadderBox",
+            "type": "BoxComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "BoxComponent'Bp_TempLadder_Base_C:LadderBox_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.3"
+            },
+            "fields": {
+              "BoxExtent": {
+                "X": 40.0,
+                "Y": 30.0,
+                "Z": 305.0
+              },
+              "OnComponentBeginOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_TempLadder_Base_LadderBox_K2Node_ComponentBoundEvent_12_ComponentBeginOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "OnComponentEndOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_TempLadder_Base_LadderBox_K2Node_ComponentBoundEvent_13_ComponentEndOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 3.375078e-13,
+                "Y": 30.0,
+                "Z": 369.0
+              }
+            }
+          },
+          {
+            "index": 3,
+            "name": "TopBox",
+            "type": "BoxComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "BoxComponent'Bp_TempLadder_Base_C:TopBox_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.4"
+            },
+            "fields": {
+              "OnComponentBeginOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_Ladder_TopBox_K2Node_ComponentBoundEvent_3_ComponentBeginOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "OnComponentEndOverlap": {
+                "InvocationList": [
+                  {
+                    "Object": {
+                      "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+                      "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+                    },
+                    "FunctionName": "BndEvt__Bp_Ladder_TopBox_K2Node_ComponentBoundEvent_2_ComponentEndOverlapSignature__DelegateSignature"
+                  }
+                ]
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 9.094947e-13,
+                "Y": -100.0,
+                "Z": 725.0
+              }
+            }
+          },
+          {
+            "index": 8,
+            "name": "NS_Dust_002",
+            "type": "NiagaraComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "NiagaraComponent'Bp_TempLadder_C:NS_Dust_002_GEN_VARIABLE'",
+              "ObjectPath": "/Game/RenewalContent/Actors/SpecialMove/Bp_TempLadder.5"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+              }
+            }
+          },
+          {
+            "index": 9,
+            "name": "PBZActorSave",
+            "type": "PBZActorSaveComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "PBZActorSaveComponent'BP_ASM_SpVolumeBase_C:PBZActorSave_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/BP_ASM_SpVolumeBase.60"
+            },
+            "fields": {}
+          },
+          {
+            "index": 10,
+            "name": "Widget",
+            "type": "PBZInteractWidgetComp",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "PBZInteractWidgetComp'BP_ASM_SpVolumeBase_C:Widget_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/BP_ASM_SpVolumeBase.61"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 725.0
+              }
+            }
+          },
+          {
+            "index": 11,
+            "name": "BottomWidget",
+            "type": "PBZLazyWidgetComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "PBZLazyWidgetComponent'Bp_TempLadder_Base_C:BottomWidget_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.54"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 130.0
+              }
+            }
+          },
+          {
+            "index": 12,
+            "name": "Character Location",
+            "type": "SceneComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "SceneComponent'Bp_TempLadder_Base_C:Character Location_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.55"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.LadderBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.2"
+              }
+            }
+          },
+          {
+            "index": 13,
+            "name": "DefaultSceneRoot",
+            "type": "SceneComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "SceneComponent'BP_ASM_SpVolumeBase_C:DefaultSceneRoot_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/BP_ASM_SpVolumeBase.62"
+            },
+            "fields": {
+              "RelativeLocation": {
+                "X": -13294.913,
+                "Y": 119212.28,
+                "Z": -7321.3823
+              },
+              "RelativeRotation": {
+                "Pitch": 0.0,
+                "Yaw": 167.91956,
+                "Roll": 0.0
+              }
+            }
+          },
+          {
+            "index": 14,
+            "name": "Scene",
+            "type": "SceneComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "SceneComponent'Bp_TempLadder_Base_C:Scene_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.57"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.DefaultSceneRoot'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.13"
+              }
+            }
+          },
+          {
+            "index": 15,
+            "name": "TargetLocation",
+            "type": "SceneComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "SceneComponent'Bp_TempLadder_Base_C:TargetLocation_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.58"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.LadderBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.2"
+              }
+            }
+          },
+          {
+            "index": 16,
+            "name": "BottomTarget",
+            "type": "SkeletalMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "SkeletalMeshComponent'Bp_TempLadder_Base_C:BottomTarget_GEN_VARIABLE'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.71"
+            },
+            "fields": {
+              "AttachParent": {
+                "ObjectName": "BoxComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.BottomBox'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.1"
+              }
+            }
+          },
+          {
+            "index": 17,
+            "name": "NODE_AddStaticMeshComponent-6",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-6'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.79"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_4'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_4.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              }
+            }
+          },
+          {
+            "index": 18,
+            "name": "NODE_AddStaticMeshComponent-7",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-7'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.80"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_1'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_1.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 675.0
+              }
+            }
+          },
+          {
+            "index": 19,
+            "name": "NODE_AddStaticMeshComponent-8",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 25.0
+              }
+            }
+          },
+          {
+            "index": 20,
+            "name": "NODE_AddStaticMeshComponent-8_0",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 75.0
+              }
+            }
+          },
+          {
+            "index": 21,
+            "name": "NODE_AddStaticMeshComponent-8_1",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 125.0
+              }
+            }
+          },
+          {
+            "index": 22,
+            "name": "NODE_AddStaticMeshComponent-8_10",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 575.0
+              }
+            }
+          },
+          {
+            "index": 23,
+            "name": "NODE_AddStaticMeshComponent-8_11",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 625.0
+              }
+            }
+          },
+          {
+            "index": 24,
+            "name": "NODE_AddStaticMeshComponent-8_2",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 175.0
+              }
+            }
+          },
+          {
+            "index": 25,
+            "name": "NODE_AddStaticMeshComponent-8_3",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 225.0
+              }
+            }
+          },
+          {
+            "index": 26,
+            "name": "NODE_AddStaticMeshComponent-8_4",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 275.0
+              }
+            }
+          },
+          {
+            "index": 27,
+            "name": "NODE_AddStaticMeshComponent-8_5",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 325.0
+              }
+            }
+          },
+          {
+            "index": 28,
+            "name": "NODE_AddStaticMeshComponent-8_6",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 375.0
+              }
+            }
+          },
+          {
+            "index": 29,
+            "name": "NODE_AddStaticMeshComponent-8_7",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_2'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_2.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 425.0
+              }
+            }
+          },
+          {
+            "index": 30,
+            "name": "NODE_AddStaticMeshComponent-8_8",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 475.0
+              }
+            }
+          },
+          {
+            "index": 31,
+            "name": "NODE_AddStaticMeshComponent-8_9",
+            "type": "StaticMeshComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": {
+              "ObjectName": "StaticMeshComponent'Bp_TempLadder_Base_C:NODE_AddStaticMeshComponent-8'",
+              "ObjectPath": "/AdvancedSpecialMove/BP/Actor/SpecialMoveVolume/Bp_TempLadder_Base.81"
+            },
+            "fields": {
+              "StaticMesh": {
+                "ObjectName": "StaticMesh'SM_ladder_wood_3'",
+                "ObjectPath": "/Game/PBZContent/Environments/IP/Ladder_wood/Mesh/SM_ladder_wood_3.2"
+              },
+              "AttachParent": {
+                "ObjectName": "SceneComponent'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138.Scene'",
+                "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.14"
+              },
+              "RelativeLocation": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 525.0
+              }
+            }
+          },
+          {
+            "index": 32,
+            "name": "Timeline",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": null,
+            "fields": {}
+          },
+          {
+            "index": 33,
+            "name": "Timeline_0",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": null,
+            "fields": {}
+          },
+          {
+            "index": 34,
+            "name": "Timeline_1",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": null,
+            "fields": {}
+          },
+          {
+            "index": 35,
+            "name": "Timeline_2",
+            "type": "TimelineComponent",
+            "outer": {
+              "ObjectName": "Bp_TempLadder_C'PBZ_Zhengdaodaying_WP:PersistentLevel.Bp_TempLadder_C_UAID_74563CC57EE2FD3B02_1146247138'",
+              "ObjectPath": "/Game/Maps/B04_05/PBZ_Zhengdaodaying_WP/_Generated_/2E4RPL1KFVD5YSZ5DSGYZJBFT.4"
+            },
+            "template": null,
+            "fields": {}
+          }
+        ]
+      }
+    ]
+  }
+]

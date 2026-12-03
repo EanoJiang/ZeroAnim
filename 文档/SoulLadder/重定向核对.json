@@ -1,0 +1,114 @@
+[
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Up_L.Manny_Hun_Ladder_Up_L",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_Up_L.YuYao_Hun_Ladder_Up_L",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Up_R.Manny_Hun_Ladder_Up_R",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_Up_R.YuYao_Hun_Ladder_Up_R",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Down_L.Manny_Hun_Ladder_Down_L",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_Down_L.YuYao_Hun_Ladder_Down_L",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Down_R.Manny_Hun_Ladder_Down_R",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_Down_R.YuYao_Hun_Ladder_Down_R",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 0.5483871102333069,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_StartClimb_1.Manny_Hun_Ladder_StartClimb_1",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 1.399999976158142,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_StartClimb_1.YuYao_Hun_Ladder_StartClimb_1",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 1.399999976158142,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_StartClimb_2_Top.Manny_Hun_Ladder_StartClimb_2_Top",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 1.850000023841858,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_StartClimb_2_Top.YuYao_Hun_Ladder_StartClimb_2_Top",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 1.850000023841858,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_StopClimb_1.Manny_Hun_Ladder_StopClimb_1",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 3.4000000953674316,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_StopClimb_1.YuYao_Hun_Ladder_StopClimb_1",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 3.4000000953674316,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_StopClimb_3.Manny_Hun_Ladder_StopClimb_3",
+    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "seconds": 3.1666667461395264,
+    "maxBoneLengthErrorCm": 0,
+    "maxScaleError": 0
+  },
+  {
+    "clip": "/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_StopClimb_3.YuYao_Hun_Ladder_StopClimb_3",
+    "skeleton": "/Game/HuaShiraRecovered/Characters/EliteBoss/YuYao/YuYao_Skeleton.YuYao_Skeleton",
+    "seconds": 3.1666667461395264,
+    "maxBoneLengthErrorCm": 1.6162172684630605e-06,
+    "maxScaleError": 1.1505770081132738e-07
+  }
+]
