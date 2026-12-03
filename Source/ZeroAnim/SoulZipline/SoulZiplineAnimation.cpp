@@ -6,7 +6,6 @@
 #include "AnimationRuntime.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "TwoBoneIK.h"
-#include "UObject/ConstructorHelpers.h"
 
 namespace
 {
@@ -16,26 +15,24 @@ struct FSoulAnimationProxy final : FAnimInstanceProxy
     UAnimSequence* Current=nullptr;
     UAnimSequence* Outgoing=nullptr;
     UAnimSequence* ClosedHands=nullptr;
-    float Time=0, OldTime=0, Age=1, Duration=.2f, Grip=0;
+    float Time=0, OldTime=0, Age=1, Duration=0, Grip=0;
     FVector Goals[2]{}, Offsets[2]{};
-    bool bManny=true;
 
     void PreUpdate(UAnimInstance* Instance,float Dt) override
     {
         FAnimInstanceProxy::PreUpdate(Instance,Dt);
         const auto* Anim=CastChecked<USoulZiplineAnimation>(Instance);
-        auto* Next=Anim->bTraversing ? Anim->Sequence(Anim->RequestedClip) : nullptr;
+        auto* Next=Anim->GetCurrentSequence();
         if (Next!=Current)
         {
             Outgoing=Current; OldTime=Time; Current=Next;
-            Age=0; Duration=Next ? Anim->RequestedBlend : .24f;
+            Age=0; Duration=Anim->RequestedBlend;
         }
         Age+=Dt; Time=Anim->RequestedTime;
         if (Outgoing) OldTime=FMath::Min(OldTime+Dt,Outgoing->GetPlayLength());
         if (Age>=Duration) Outgoing=nullptr;
         Grip=Anim->GripWeight;
-        bManny=!Anim->bYuYao;
-        ClosedHands=Anim->Sequence(ESoulClip::Ride);
+        ClosedHands=Anim->ClosedHandsSequence;
         const FTransform Mesh=Instance->GetSkelMeshComponent()->GetComponentTransform();
         for (int32 I=0;I<2;++I)
         {
@@ -161,51 +158,30 @@ struct FSoulAnimationProxy final : FAnimInstanceProxy
             FAnimationRuntime::BlendTwoPosesTogetherInPlace(NewData,OldData,FMath::SmoothStep(0.f,Duration,Age));
         }
         if(Grip>UE_KINDA_SMALL_NUMBER && ClosedHands) LockHands(Out);
-        if(bManny)
-        {
-            const float Alpha=FMath::SmoothStep(0.f,Duration,Age);
-            DistributeMannyRoll(Out,Current ? (Outgoing ? 1.f : Alpha) : 1.f-Alpha);
-        }
+        const float Alpha = Duration > 0.f ? FMath::SmoothStep(0.f,Duration,Age) : 1.f;
+        DistributeMannyRoll(Out,Current ? (Outgoing ? 1.f : Alpha) : 1.f-Alpha);
         return true;
     }
 };
 }
-USoulZiplineAnimation::USoulZiplineAnimation()
+void USoulZiplineAnimation::ShowAction(UAnimSequence* DisplayClip, UAnimSequence* ClosedHandsClip,
+    ESoulClip ClipId, float SourceTime, float BlendSeconds)
 {
-    for(const TCHAR* N:{TEXT("Hun_GASP_Run_Reface_Start_F_L_090_SpecialMoveTest"),TEXT("Hun_GASP_Run_Reface_Start_F_R_090_SpecialMoveTest"),
-        TEXT("Hun_RopeSliding_Start"),TEXT("Hun_RopeSliding_Loop"),TEXT("Hun_RopeSliding_End")})
-    {
-        ConstructorHelpers::FObjectFinder<UAnimSequence> S(*FString::Printf(TEXT("/Game/SoulZipline/Animations/%s"),N));
-        ConstructorHelpers::FObjectFinder<UAnimSequence> M(*FString::Printf(TEXT("/Game/SoulZipline/Animations/Manny/Manny_%s"),N));
-        ConstructorHelpers::FObjectFinder<UAnimSequence> Y(*FString::Printf(TEXT("/Game/SoulZipline/Animations/YuYao/YuYao_%s"),N));
-        SourceClips.Add(S.Object); MannyClips.Add(M.Object); YuYaoClips.Add(Y.Object);
-    }
+    bTraversing = true;
+    RequestedSequence = DisplayClip;
+    ClosedHandsSequence = ClosedHandsClip;
+    RequestedClip = ClipId;
+    RequestedTime = SourceTime;
+    RequestedBlend = BlendSeconds;
 }
-UAnimSequence* USoulZiplineAnimation::Sequence(ESoulClip Clip) const
+
+void USoulZiplineAnimation::ResumeLocomotion()
 {
-    const int32 I=int32(Clip)-1;
-    const auto& Clips=bYuYao ? YuYaoClips : MannyClips;
-    return Clips.IsValidIndex(I) ? Clips[I].Get() : nullptr;
-}
-void USoulZiplineAnimation::Show(ESoulClip Clip,float T,float Blend)
-{
-    bTraversing=true; RequestedClip=Clip; RequestedTime=T; RequestedBlend=Blend;
-}
-void USoulZiplineAnimation::ResumeLocomotion(){ bTraversing=false; GripWeight=0; }
-FVector USoulZiplineAnimation::RootTravel(ESoulClip Clip,float T) const
-{
-    const auto* Seq=SourceClips[int32(Clip)-1].Get();
-    return FRotator(0,-90,0).RotateVector(Seq->ExtractRootTrackTransform(FAnimExtractContext(double(T)),nullptr).GetTranslation()
-        -Seq->ExtractRootTrackTransform(FAnimExtractContext(0.),nullptr).GetTranslation());
-}
-FVector USoulZiplineAnimation::GripCenterLocal() const
-{
-    return bYuYao ? FVector(2.15,35.15,219.86) : FVector(2.88,32.76,206.61);
-}
-FVector USoulZiplineAnimation::PalmOffset(bool Right) const
-{
-    if(bYuYao) return Right ? FVector(-7.281,1.911,1.093) : FVector(7.622,-2.436,-.882);
-    return Right ? FVector(-7.570,.603,1.709) : FVector(7.970,-1.179,-1.734);
+    bTraversing = false;
+    RequestedBlend = LocomotionBlendOut;
+    RequestedSequence = nullptr;
+    ClosedHandsSequence = nullptr;
+    GripWeight = 0.f;
 }
 FAnimInstanceProxy* USoulZiplineAnimation::CreateAnimInstanceProxy(){return new FSoulAnimationProxy(this);}
 void USoulZiplineAnimation::DestroyAnimInstanceProxy(FAnimInstanceProxy* P){delete static_cast<FSoulAnimationProxy*>(P);}

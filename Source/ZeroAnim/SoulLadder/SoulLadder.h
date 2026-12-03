@@ -8,8 +8,7 @@
 class UPlumPoleInteractPromptWidget;
 class UInstancedStaticMeshComponent;
 
-UENUM(BlueprintType)
-enum class ELadderBand : uint8 { Ground, BottomTransfer, Rungs, TopTransfer };
+class UChooserTable;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FLadderEvent, FName, EventName);
 
@@ -34,6 +33,12 @@ public:
 
     UPROPERTY(VisibleInstanceOnly,BlueprintReadOnly,Transient,Category="Ladder") FName TimelineName;
     UPROPERTY(VisibleInstanceOnly,BlueprintReadOnly,Transient,Category="Ladder") float SourceTime=0;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ladder|Chooser") TObjectPtr<UChooserTable> PhaseChooser;
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient, Category="Ladder|Chooser") TObjectPtr<const ULadderActionAsset> ActiveAction;
+    const ULadderActionAsset* GetActiveAction() const { return ActiveAction; }
+    const FLadderTimeline* FindActiveTimeline() const;
+    const ULadderActionAsset* EvaluatePhaseChooser(const FLadderChooserContext& Context) const;
+
     UPROPERTY(EditAnywhere,Category="Ladder") TMap<FName,FLadderTimeline> Timelines;
     UPROPERTY(EditAnywhere,Category="Ladder") TMap<FName,TObjectPtr<class UForceFeedbackEffect>> Feedback;
     UPROPERTY(VisibleInstanceOnly,BlueprintReadOnly,Transient,Category="Ladder") double HeightOnLadder = 0;
@@ -46,9 +51,9 @@ public:
     UPROPERTY(EditAnywhere,Category="Ladder") TObjectPtr<UStaticMesh> TopMesh;
     UPROPERTY(EditAnywhere,Category="Ladder") TMap<FName,TObjectPtr<USoundBase>> Sounds;
     UPROPERTY(EditAnywhere,Category="Ladder") TMap<FName,TObjectPtr<UAnimSequence>> MannyClips;
-    UPROPERTY(EditAnywhere,Category="Ladder") TMap<FName,TObjectPtr<UAnimSequence>> YuYaoClips;
-    UPROPERTY(EditAnywhere,Category="Ladder") TSubclassOf<USoulLadderAnimation> MannyGraph;
-    UPROPERTY(EditAnywhere,Category="Ladder") TSubclassOf<USoulLadderAnimation> YuYaoGraph;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ladder") TSubclassOf<USoulLadderAnimation> LadderAnimGraph;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ladder") TObjectPtr<UAnimSequence> GripPose;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ladder") FLadderContactStyle ContactStyle;
     UPROPERTY(VisibleInstanceOnly,BlueprintReadOnly,Transient,Category="Ladder") TObjectPtr<ACharacter> Rider;
 
     UPROPERTY(EditAnywhere,Category="Ladder",meta=(ClampMin="350")) float LandingHeight=1704;
@@ -64,13 +69,39 @@ public:
     UPROPERTY(EditAnywhere,Category="Ladder|Camera") bool bKeepShoulderComposition=true;
     FVector Deck(bool bUpper) const;
 private:
-    UPROPERTY() TObjectPtr<UAnimSequence> MannyGrip;
-    UPROPERTY() TObjectPtr<UAnimSequence> YuYaoGrip;
     void AttachAtEnd();
     void Release();
     void Emit(FName Name, FName Sound=NAME_None);
     int32 NearbyEnd(ACharacter* Pawn) const;
-    UAnimSequence* Clip(FName Name) const;
+    struct FSelectedPhase
+    {
+        const ULadderActionAsset* Action = nullptr;
+        const FLadderTimeline* Track = nullptr;
+        UAnimSequence* DisplayClip = nullptr;
+        FName Name;
+        ELadderActionRole Role = ELadderActionRole::BottomEntry;
+        ELadderBand Band = ELadderBand::Ground;
+        bool IsValid() const { return Track && Track->Source && Track->Duration > 0.f && DisplayClip; }
+    };
+    struct FLadderLeapPlan
+    {
+        float Start, End, HintSwitchTime, LatchTime;
+        int32 HandSide, Rung;
+        double IncrementalDeltaZ;
+    };
+    FSelectedPhase SelectPhase(ELadderQueryPhase Phase, bool Down) const;
+    void BeginAction(const FSelectedPhase& Selected, float Cursor=-1.f, float Blend=-1.f, bool bResume=false);
+    void BeginTimeline(const FSelectedPhase& Selected, float Cursor, float Blend, bool bResume);
+    void StartPhase(const FSelectedPhase& Selected, float Cursor, float Blend, bool bResume);
+    ELadderActionRole GetRole() const { return ActiveAction ? ActiveAction->Role : LegacyRole; }
+    void BuildLeapPlan(const FLadderTimeline& Track, float StartTime);
+    int32 LeapHint(int32 Side, float Cursor, int32 Default) const;
+    bool IsInReverseGrabWindow(float PrevT, float CurT) const;
+    FLadderChooserContext RideContext;
+    ELadderActionRole LegacyRole = ELadderActionRole::BottomEntry;
+    UPROPERTY(Transient) TObjectPtr<UAnimSequence> ActiveClip;
+    TArray<FLadderLeapPlan> ActiveLeaps;
+    int32 HandoffRightRung = -1;
     UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Sections;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Cap;
     UPROPERTY(Transient) TObjectPtr<USkeletalMeshComponent> Body;
@@ -80,7 +111,6 @@ private:
     TWeakObjectPtr<class USpringArmComponent> TransitionArm;
     FVector PhaseOrigin, Position, SavedSocket, CachedRootStart=FVector::ZeroVector, BrakeXYDelta=FVector::ZeroVector;
     FVector RootTravel(float T) const;
-    void BeginTimeline(FName Name,ELadderBand Next,float OverrideStartCursor=-1.f,float OverrideBlendIn=-1.f);
     void StartReverseToDown();
     void StartBrakeFromDown();
     void ResumeUpFromBrake();
@@ -93,13 +123,12 @@ private:
     float SavedLagLimit=0, SavedArmLength=350.f;
     float PriorClipTime=0, PriorClipRate=1.f, BlendAge=0, ActiveBlendIn=0.25f, CachedEntryCursor=0.f;
     float CameraBaseYaw=0, LastCameraYaw=0, CameraBasePitch=0, LastCameraPitch=0, CameraYawTravel=0;
-    double LoopUpMidDeltaZ=0.0, LoopUpEndDeltaZ=0.0;
     double PrevPosZ=0.0, CurrentVelZ=0.0, InertiaVelZ=0.0;
     float InertiaAge=0.f, InertiaDuration=0.f;
     float ReverseInputAge=0.f, ReverseCooldownLeft=0.f;
     float BrakeAge=0.f, BrakeDuration=0.30f;
     float ResumeRateRampAge=1.f, ResumeRateRampDuration=0.18f;
-    int32 LatchedLeftRung=-1, LoopUpMidRung=-1, LoopUpEndRung=-1, LoopUpCycle=0;
+    int32 LatchedLeftRung=-1;
     bool bNextAlternateTop=true, bReface=false, bSavedLocationLag=false, bPromptHiddenForRide=false;
     bool bPendingUpReverse=false, bReversingToDown=false;
     const TArray<FLadderMotionKey>& MotionKeys(const FLadderTimeline& Track) const;

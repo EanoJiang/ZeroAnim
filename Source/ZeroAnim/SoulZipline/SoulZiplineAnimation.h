@@ -1,33 +1,28 @@
 #pragma once
 
 #include "Animation/AnimInstance.h"
+#include "SoulZiplineAssets.h"
 #include "SoulZiplineAnimation.generated.h"
-
-class UAnimSequence;
-UENUM(BlueprintType)
-enum class ESoulClip : uint8 { Idle, TurnLeft, TurnRight, Mount, Ride, Dismount };
 
 UCLASS(Transient,Blueprintable)
 class ZEROANIM_API USoulZiplineAnimation : public UAnimInstance
 {
     GENERATED_BODY()
 public:
-    USoulZiplineAnimation();
-    void Show(ESoulClip Clip,float SourceTime,float BlendSeconds);
+    void ShowAction(UAnimSequence* DisplayClip, UAnimSequence* ClosedHandsClip, ESoulClip ClipId, float SourceTime, float BlendSeconds);
     void ResumeLocomotion();
-    FVector RootTravel(ESoulClip Clip,float Time) const;
-    FVector GripCenterLocal() const;
-    FVector PalmOffset(bool bRight) const;
-    UAnimSequence* Sequence(ESoulClip Clip) const;
-    bool bYuYao=false, bTraversing=false;
+    UAnimSequence* GetCurrentSequence() const { return RequestedSequence; }
+    FVector GripCenterLocal() const { return GripStyle.GripCenterLocal; }
+    FVector PalmOffset(bool bRight) const { return bRight ? GripStyle.RightPalmOffset : GripStyle.LeftPalmOffset; }
+    UPROPERTY(EditDefaultsOnly, Category="Zipline") float LocomotionBlendOut = 0.24f;
+    FZiplineGripStyle GripStyle;
+    UPROPERTY(Transient) TObjectPtr<UAnimSequence> RequestedSequence;
+    UPROPERTY(Transient) TObjectPtr<UAnimSequence> ClosedHandsSequence;
+    bool bTraversing=false;
     ESoulClip RequestedClip=ESoulClip::Idle;
     float RequestedTime=0,RequestedBlend=0,GripWeight=0;
     FVector GripTargets[2]{};
 protected:
     virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
     virtual void DestroyAnimInstanceProxy(FAnimInstanceProxy* Proxy) override;
-private:
-    UPROPERTY() TArray<TObjectPtr<UAnimSequence>> SourceClips;
-    UPROPERTY() TArray<TObjectPtr<UAnimSequence>> MannyClips;
-    UPROPERTY() TArray<TObjectPtr<UAnimSequence>> YuYaoClips;
 };

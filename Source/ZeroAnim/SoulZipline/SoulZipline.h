@@ -22,6 +22,19 @@ class ZEROANIM_API ASoulZipline : public AActor
     GENERATED_BODY()
 public:
     ASoulZipline();
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Zipline|Chooser")
+    TObjectPtr<UChooserTable> PhaseChooser;
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient, Category="Zipline|Chooser")
+    TObjectPtr<const UZiplineActionAsset> ActiveAction;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Zipline|Contact")
+    FZiplineGripStyle GripStyle;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Zipline|Motion")
+    float EndDistance = 300.f;
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Zipline|Motion")
+    float MaxSlideSpeed = 2400.f;
+
+    const UZiplineActionAsset* GetActiveAction() const { return ActiveAction; }
+    const UZiplineActionAsset* EvaluatePhaseChooser(const FZiplineChooserContext& Context) const;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Zipline")
     TObjectPtr<USplineComponent> Cable;
     // Exact mesh order of the cooked instance, including the knots and terminal segments.
@@ -131,8 +144,11 @@ private:
     FRotator Heading(float Dist) const;
     FVector Landing(ACharacter* Character) const;
     FVector WarpRoot(float Time, float Begin, float End) const;
-    void Enter(ESoulClip Next);
-
+    void EnterAction(const UZiplineActionAsset* Action);
+    void ShowActiveAction();
+    UPROPERTY(Transient) TObjectPtr<UAnimSequence> ClosedHandsClip;
+    float ActiveWarpBegin = 0.f, ActiveWarpEnd = 0.f;
+    bool bCanCancel = false;
 
     void Cue(FName Name, bool bLoop = false);
     void EventsBetween(float From, float To);
@@ -178,12 +194,8 @@ public:
     virtual void InitGame(const FString& MapName,const FString& Options,FString& Error) override;
 private:
     void ConfigurePawn(AActor* Actor);
-    UPROPERTY() TSoftClassPtr<ACharacter> YuYaoVisualSource;
-    UPROPERTY() TSoftClassPtr<UAnimInstance> YuYaoGraphAsset;
-    UPROPERTY() TSubclassOf<ACharacter> YuYaoPawn;
     UPROPERTY() TObjectPtr<USkeletalMesh> MannyMesh;
     UPROPERTY() TSubclassOf<UAnimInstance> MannyGraph;
-    UPROPERTY() TSubclassOf<UAnimInstance> YuYaoGraph;
 };
 
 UCLASS()

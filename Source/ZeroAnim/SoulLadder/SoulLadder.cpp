@@ -1,4 +1,7 @@
 #include "SoulLadder.h"
+#include "SoulLadderAnimNotifies.h"
+#include "Animation/AnimNotifyQueue.h"
+#include "Engine/SkeletalMesh.h"
 #include "UObject/ConstructorHelpers.h"
 #include "../PlumPoleInteractPromptWidget.h"
 #include "../SoulZipline/SoulZiplineCamera.h"
@@ -18,7 +21,7 @@
 
 namespace
 {
-constexpr double Pitch=50.0, RungBaseZ=30.0, CaptureHeight=1704.0, BodyX=-60.0;
+constexpr double LadderRungPitch=50.0, RungBaseZ=30.0, CaptureHeight=1704.0, BodyX=-60.0;
 
 template<typename T>
 T CatmullRom(const T& P0, const T& P1, const T& P2, const T& P3, float A)
@@ -56,9 +59,10 @@ ASoulLadderGameMode::ASoulLadderGameMode(){HUDClass=AHUD::StaticClass();}
 
 ASoulLadder::ASoulLadder()
 {
-    static ConstructorHelpers::FObjectFinder<UAnimSequence> M(TEXT("/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Up_L"));
-    static ConstructorHelpers::FObjectFinder<UAnimSequence> Y(TEXT("/Game/SoulLadder/Animations/YuYao/YuYao_Hun_Ladder_Up_L"));
-    MannyGrip=M.Object; YuYaoGrip=Y.Object;
+    static ConstructorHelpers::FObjectFinder<UAnimSequence> Grip(TEXT("/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Up_L"));
+    GripPose = Grip.Object;
+    static ConstructorHelpers::FClassFinder<USoulLadderAnimation> Graph(TEXT("/Game/SoulLadder/Character/ABP_LadderManny"));
+    LadderAnimGraph = Graph.Class;
     PrimaryActorTick.bCanEverTick=true;
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("LadderOrigin")));
     Sections=CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("Wooden sections"));
@@ -70,12 +74,12 @@ void ASoulLadder::OnConstruction(const FTransform& Transform)
 {
     Super::OnConstruction(Transform);
     Sections->SetStaticMesh(SectionMesh); Sections->ClearInstances();
-    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(Pitch)));
+    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(LadderRungPitch)));
     Sections->AddInstance(FTransform(FRotator(0,90,0),FVector(0,0,-25.0)));
     for(int32 I=0;I<RungCount-1;++I)
-        Sections->AddInstance(FTransform(FRotator(0,90,0),FVector(0,0,25.0+I*Pitch)));
+        Sections->AddInstance(FTransform(FRotator(0,90,0),FVector(0,0,25.0+I*LadderRungPitch)));
     Cap->SetStaticMesh(TopMesh);
-    Cap->SetRelativeLocationAndRotation(FVector(0,0,25.0+(RungCount-1)*Pitch),FRotator(0,90,0));
+    Cap->SetRelativeLocationAndRotation(FVector(0,0,25.0+(RungCount-1)*LadderRungPitch),FRotator(0,90,0));
 }
 void ASoulLadder::BeginPlay()
 {
@@ -114,14 +118,14 @@ void ASoulLadder::UpdateCamera(float Dt)
     Arm->SocketOffset=FMath::Lerp(Arm->SocketOffset,Goal,1.-FMath::Exp(-6.*Dt));
     if(Rider)
     {
-        const auto* TP=Timelines.Find(TimelineName);
+        const auto* TP=FindActiveTimeline();
         if(!TP)
         {
             Arm->TargetArmLength=FMath::Lerp(Arm->TargetArmLength,350.f,1.f-FMath::Exp(-2.f*Dt));
             return;
         }
         const auto& T=*TP;
-        const bool TopMount=bDescending && !bExiting && Band==ELadderBand::TopTransfer;
+        const bool TopMount=GetRole() == ELadderActionRole::TopEntry;
         const bool Scripted=T.CameraEnd>T.CameraStart && SourceTime>=T.CameraStart && SourceTime<=T.CameraEnd;
         const float TargetDist=Scripted ? T.CameraDistance : 350.f;
         Arm->TargetArmLength=FMath::Lerp(Arm->TargetArmLength,TargetDist,1.f-FMath::Exp(-(Scripted?6.f:1.f)*Dt));
@@ -172,28 +176,21 @@ void ASoulLadder::AttachAtEnd()
     auto* PC=Controller.Get(); auto* Pawn=PC ? Cast<ACharacter>(PC->GetPawn()) : nullptr;
     int32 End=NearbyEnd(Pawn); if(End<0 || PC->IsMoveInputIgnored()) return;
     const FVector Approach=GetActorTransform().InverseTransformPosition(Pawn->GetActorLocation());
-    FName Entry=End ? (bNextAlternateTop ? TEXT("Start_Top_02") : TEXT("Start_Top")) : TEXT("Start_BottomFront");
-    if(!End && Approach.X>0.)
-    {
-        const bool Run=Approach.X>80. || Pawn->GetVelocity().SizeSquared2D()>FMath::Square(160.);
-        Entry=Approach.Y>=0 ? (Run?TEXT("Start_BottomBack_Left_Run"):TEXT("Start_BottomBack_Left")) :
-                             (Run?TEXT("Start_BottomBack_Right_Run"):TEXT("Start_BottomBack_Right"));
-    }
-    Body=ASoulZipline::PoseMesh(Pawn);
-    const auto& Clips=Body==Pawn->GetMesh()?MannyClips:YuYaoClips;
-    for(const FName Required:{Entry,End?FName(TEXT("Loop_Down_1")):FName(TEXT("Loop_Up_1")),End?FName(TEXT("End_Down_1")):FName(TEXT("End_Up_1"))})
-    {
-        const auto* T=Timelines.Find(Required);
-        if(!ensure(T && T->Duration>0 && T->Source && Clips.FindRef(T->Clip)))return;
-    }
-    const auto Graph=Body==Pawn->GetMesh() ? MannyGraph : YuYaoGraph;
-    if(!Graph) return;
+    Body = Pawn->GetMesh();
+    if (!Body || !Body->GetSkeletalMeshAsset() || !LadderAnimGraph) return;
+    RideContext.bAlternateVariant = bNextAlternateTop;
+    RideContext.ApproachX = Approach.X;
+    RideContext.ApproachY = Approach.Y;
+    RideContext.Speed2D = Pawn->GetVelocity().Size2D();
+    const FSelectedPhase Entry = SelectPhase(ELadderQueryPhase::Entry, End != 0);
+    if (!Entry.IsValid() || !SelectPhase(ELadderQueryPhase::Loop, End != 0).IsValid() ||
+        !SelectPhase(ELadderQueryPhase::Exit, End != 0).IsValid()) return;
     FPoseSnapshot Ground; Body->SnapshotPose(Ground);
     // Reuse existing ladder AnimInstance on repeat climbs to avoid synchronous AnimInstance rebuild hitches.
     auto* ExistingAnim=Cast<USoulLadderAnimation>(Body->GetAnimInstance());
-    if(!ExistingAnim || ExistingAnim->GetClass()!=Graph)
+    if(!ExistingAnim || ExistingAnim->GetClass()!=LadderAnimGraph)
     {
-        Body->SetAnimInstanceClass(Graph);
+        Body->SetAnimInstanceClass(LadderAnimGraph);
         ExistingAnim=Cast<USoulLadderAnimation>(Body->GetAnimInstance());
     }
     Anim=ExistingAnim;
@@ -203,8 +200,8 @@ void ASoulLadder::AttachAtEnd()
     if(End)bNextAlternateTop=!bNextAlternateTop;
     Rider=Pawn; bDescending=End==1; bExiting=bAtBoundary=bCanCancel=bPromptHiddenForRide=false;
     bBrakingFromDown=bPendingUpReverse=bReversingToDown=false;
-    LatchedLeftRung=LoopUpMidRung=LoopUpEndRung=-1; LoopUpCycle=0; PriorClipRate=1.f; ActiveBlendIn=0.25f; CachedEntryCursor=0.f;
-    LoopUpMidDeltaZ=LoopUpEndDeltaZ=0.0; InertiaAge=InertiaDuration=0.f; InertiaVelZ=0.0;
+    LatchedLeftRung=HandoffRightRung=-1; ActiveLeaps.Reset(); PriorClipRate=1.f; ActiveBlendIn=0.25f; CachedEntryCursor=0.f;
+    InertiaAge=InertiaDuration=0.f; InertiaVelZ=0.0;
     ReverseInputAge=ReverseCooldownLeft=BrakeAge=0.f;
     ResumeRateRampAge=1.f;
     Position=Pawn->GetActorLocation();
@@ -235,7 +232,7 @@ void ASoulLadder::AttachAtEnd()
         Arm->CameraLagMaxDistance=300.f;
         Arm->AddTickPrerequisiteActor(this);
     }
-    Emit(TEXT("Attach")); BeginTimeline(Entry,End ? ELadderBand::TopTransfer : ELadderBand::BottomTransfer);
+    Emit(TEXT("Attach")); BeginAction(Entry);
     EvaluatePosition(); EvaluateRoutePose(); SetHandAndFootContacts();
 }
 void ASoulLadder::ReadClimbInput()
@@ -256,13 +253,73 @@ void ASoulLadder::ReadClimbInput()
         if(Movement && FMath::Abs(Foot-Deck(!bDescending).Z)<5.)bAtBoundary=true;
     }
 }
-UAnimSequence* ASoulLadder::Clip(FName Name) const
+const FLadderTimeline* ASoulLadder::FindActiveTimeline() const
 {
-    return (Body==Rider->GetMesh() ? MannyClips : YuYaoClips).FindRef(Name);
+    return ActiveAction ? &ActiveAction->Timeline : (PhaseChooser ? nullptr : Timelines.Find(TimelineName));
 }
+
+const ULadderActionAsset* ASoulLadder::EvaluatePhaseChooser(const FLadderChooserContext& Context) const
+{
+    return ULadderActionAsset::Choose(PhaseChooser, Context);
+}
+
+ASoulLadder::FSelectedPhase ASoulLadder::SelectPhase(ELadderQueryPhase Phase, bool Down) const
+{
+    FSelectedPhase Result;
+    if (PhaseChooser)
+    {
+        FLadderChooserContext Context = RideContext;
+        Context.QueryPhase = Phase;
+        Context.bDescending = Down;
+        Result.Action = EvaluatePhaseChooser(Context);
+        if (!Result.Action) return Result;
+        Result.Track = &Result.Action->Timeline;
+        Result.Name = Result.Action->ActionId;
+        Result.Role = Result.Action->Role;
+        Result.Band = Result.Action->Band;
+        Result.DisplayClip = Result.Action->Clip;
+        return Result;
+    }
+
+    // Unmigrated levels still store phases and Manny display clips on the actor.
+    if (Phase != ELadderQueryPhase::Entry)
+    {
+        struct FLegacyPhase { FName Name; ELadderActionRole Role; ELadderBand Band; };
+        static const FLegacyPhase Loops[] = {
+            {TEXT("Loop_Up_1"), ELadderActionRole::UpLoop, ELadderBand::Rungs},
+            {TEXT("Loop_Down_1"), ELadderActionRole::DownLoop, ELadderBand::Rungs}
+        };
+        static const FLegacyPhase Exits[] = {
+            {TEXT("End_Up_1"), ELadderActionRole::TopExit, ELadderBand::TopTransfer},
+            {TEXT("End_Down_1"), ELadderActionRole::BottomExit, ELadderBand::BottomTransfer}
+        };
+        const FLegacyPhase& Legacy = Phase == ELadderQueryPhase::Loop ? Loops[Down] : Exits[Down];
+        Result.Name = Legacy.Name;
+        Result.Role = Legacy.Role;
+        Result.Band = Legacy.Band;
+    }
+    else
+    {
+        Result.Role = Down ? ELadderActionRole::TopEntry : ELadderActionRole::BottomEntry;
+        Result.Band = Down ? ELadderBand::TopTransfer : ELadderBand::BottomTransfer;
+        if (Down) Result.Name = RideContext.bAlternateVariant ? TEXT("Start_Top_02") : TEXT("Start_Top");
+        else if (RideContext.ApproachX <= 0.f) Result.Name = TEXT("Start_BottomFront");
+        else
+        {
+            const bool Run = RideContext.ApproachX > 80.f || RideContext.Speed2D > 160.f;
+            Result.Name = RideContext.ApproachY >= 0.f
+                ? (Run ? TEXT("Start_BottomBack_Left_Run") : TEXT("Start_BottomBack_Left"))
+                : (Run ? TEXT("Start_BottomBack_Right_Run") : TEXT("Start_BottomBack_Right"));
+        }
+    }
+    Result.Track = Timelines.Find(Result.Name);
+    if (Result.Track) Result.DisplayClip = MannyClips.FindRef(Result.Track->Clip);
+    return Result;
+}
+
 FVector ASoulLadder::RootTravel(float T) const
 {
-    const auto& Track=Timelines.FindChecked(TimelineName);
+    const auto& Track=*FindActiveTimeline();
     const auto* Source=Track.Source.Get();
     const FVector Root=Source->ExtractRootTrackTransform(FAnimExtractContext(double(T)),nullptr).GetLocation();
     return GetActorTransform().TransformVectorNoScale(FRotator(0,-90,0).RotateVector(Root-CachedRootStart));
@@ -276,10 +333,8 @@ void ASoulLadder::StopSlide()
 
 void ASoulLadder::DispatchEvents(float From,float To)
 {
-    for(const auto& Event:Timelines.FindChecked(TimelineName).Events)
+    const auto Dispatch = [this](FName Name)
     {
-        if(Event.Time<=From || Event.Time>To)continue;
-        const FName Name=Event.Name;
         if(Name==TEXT("CharacterState.SpecialMove.Interrupt.Cancel"))bCanCancel=true;
         if(Name==TEXT("SFX_Footsteps_Hun_Slide_Stair_Stop"))StopSlide();
         if(Name==TEXT("SFX_Footsteps_Hun_Slide_Stair"))
@@ -297,7 +352,15 @@ void ASoulLadder::DispatchEvents(float From,float To)
         }
         if(Name==TEXT("Collision.Block"))Rider->GetCapsuleComponent()->SetCollisionEnabled(SavedCollision);
         if(Name==TEXT("EndAbility"))bAtBoundary=true;
-    }
+    };
+    const FLadderTimeline& Track = *FindActiveTimeline();
+    for (const auto& Event : Track.Events)
+        if (Event.Time > From && Event.Time <= To) Dispatch(Event.Name);
+    FAnimNotifyContext Context;
+    Track.Source->GetAnimNotifiesFromDeltaPositions(From, To, Context);
+    for (const auto& Ref : Context.ActiveNotifies)
+        if (const FAnimNotifyEvent* Event = Ref.GetNotify())
+            if (const auto* Notify = Cast<UAnimNotify_LadderEvent>(Event->Notify)) Dispatch(Notify->EventName);
 }
 
 const TArray<FLadderMotionKey>& ASoulLadder::MotionKeys(const FLadderTimeline& Track) const
@@ -305,15 +368,34 @@ const TArray<FLadderMotionKey>& ASoulLadder::MotionKeys(const FLadderTimeline& T
     return bReface && !Track.RefaceMotion.IsEmpty() ? Track.RefaceMotion : Track.Motion;
 }
 
-void ASoulLadder::BeginTimeline(FName Name,ELadderBand Next,float OverrideStartCursor,float OverrideBlendIn)
+void ASoulLadder::BeginAction(const FSelectedPhase& Selected, float Cursor, float Blend, bool bResume)
 {
-    if(SlideAudio && (Next!=ELadderBand::Rungs || !bDescending || Name!=TEXT("Loop_Down_1"))) StopSlide();
+    if (!PhaseChooser)
+    {
+        BeginTimeline(Selected, Cursor, Blend, bResume);
+        return;
+    }
+    check(Selected.Action);
+    StartPhase(Selected, Cursor, Blend, bResume);
+}
+
+void ASoulLadder::BeginTimeline(const FSelectedPhase& Selected, float Cursor, float Blend, bool bResume)
+{
+    check(!PhaseChooser);
+    StartPhase(Selected, Cursor, Blend, bResume);
+}
+
+void ASoulLadder::StartPhase(const FSelectedPhase& Selected, float OverrideStartCursor, float OverrideBlendIn, bool bResume)
+{
+    const FName Name = Selected.Name;
+    const ELadderBand Next = Selected.Band;
+    if(SlideAudio && (Next!=ELadderBand::Rungs || !bDescending || Selected.Role != ELadderActionRole::DownLoop)) StopSlide();
     const bool Repeat=Band==ELadderBand::Rungs && Next==Band && TimelineName==Name && OverrideStartCursor<0.f;
     if(!Repeat && !TimelineName.IsNone())
     {
         if(bBrakingFromDown)
             PriorClipRate=0.01f;
-        else if(const auto* PrevTrack=Timelines.Find(TimelineName))
+        else if(const auto* PrevTrack=FindActiveTimeline())
             PriorClipRate=FMath::Max(.01f,PrevTrack->Rate.GetRichCurveConst()->Eval(SourceTime,1.f));
         else
             PriorClipRate=1.f;
@@ -321,7 +403,10 @@ void ASoulLadder::BeginTimeline(FName Name,ELadderBand Next,float OverrideStartC
     PriorClip=Repeat ? nullptr : Anim->Primary.Get(); PriorClipTime=Anim->PrimaryTime;
     PhaseOrigin=Position;
     GroundRotation=Rider->GetActorQuat();
-    const auto& Track=Timelines.FindChecked(Name);
+    ActiveAction = Selected.Action;
+    LegacyRole = Selected.Role;
+    ActiveClip = Selected.DisplayClip;
+    const auto& Track = *Selected.Track;
     const float StartTime=(OverrideStartCursor>=0.f) ? OverrideStartCursor : Track.StartCursor;
     CachedEntryCursor=StartTime;
     CachedRootStart=Track.Source ? Track.Source->ExtractRootTrackTransform(FAnimExtractContext(double(StartTime)),nullptr).GetLocation() : FVector::ZeroVector;
@@ -341,77 +426,42 @@ void ASoulLadder::BeginTimeline(FName Name,ELadderBand Next,float OverrideStartC
     else
     {
         InertiaDuration=0.f; InertiaAge=0.f; InertiaVelZ=0.0;
-        if(Name!=TEXT("Loop_Down_1")) bReversingToDown=false;
+        if(Selected.Role != ELadderActionRole::DownLoop) bReversingToDown=false;
         bBrakingFromDown=false;
         BrakeXYDelta=FVector::ZeroVector;
         ResumeRateRampAge=1.f;
     }
-    LoopUpMidDeltaZ=LoopUpEndDeltaZ=0.0;
-    LoopUpMidRung=LoopUpEndRung=-1;
-    if(Name==TEXT("Loop_Up_1")) LoopUpCycle=Repeat?(LoopUpCycle+1):0;
-    else
-    {
-        LoopUpCycle=0;
-        if(Next!=ELadderBand::BottomTransfer && !bReversingToDown) LatchedLeftRung=-1;
-    }
+    ActiveLeaps.Reset();
+    if (Selected.Role != ELadderActionRole::UpLoop && Next != ELadderBand::BottomTransfer && !bReversingToDown)
+        LatchedLeftRung = -1;
     bReface=!Track.RefaceMotion.IsEmpty() && FMath::Abs(FMath::FindDeltaAngleDegrees(GetActorRotation().Yaw,GroundRotation.Rotator().Yaw))<90.;
     ActiveBlendIn=(OverrideBlendIn>=0.f) ? OverrideBlendIn : Track.BlendIn;
     Band=Next; TimelineName=Name; SourceTime=StartTime; BlendAge=Repeat?ActiveBlendIn:0.f;
 
-    // Rung-aligned leap micro-warp for Loop_Up_1 and deterministic receiving-rung hint for BottomTransfer:
-    // Up_Fast_2 jumps +361.6 cm (7.23 rungs) per leap, so raw hands drift +/-25 cm from 50 cm rungs.
-    // Gently distributing <= +/-25 cm (< 7% speed variance) across each airborne leap brings each raw
-    // catching palm cradle within ~2 cm of its physical wooden rung, completely eliminating any "IK drag" feel.
-    if(!bDescending && Rider && Body)
+    if (Selected.Role == ELadderActionRole::BottomEntry)
     {
-        const bool Yuu=Body!=Rider->GetMesh();
-        const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(Pitch)));
-        const int32 MaxRung=RungCount-1;
-        const double PalmTargetZOff=Yuu ? 2.0 : 2.3;
-        const double MeshRelZ=Rider->GetMesh()->GetRelativeLocation().Z;
-        const double MidPalmOff=(Yuu ? 157.5 : 150.5)+MeshRelZ;
-        const double EndPalmOff=(Yuu ? 158.5 : 151.0)+MeshRelZ;
-        if(Next==ELadderBand::BottomTransfer)
+        const int32 MaxRung = FMath::Max(4, FMath::RoundToInt((LandingHeight-25.f)/float(LadderRungPitch))) - 1;
+        const double MeshRelZ = Rider->GetMesh()->GetRelativeLocation().Z;
+        const double EndPalmOff = ContactStyle.EndPalmZOffset + MeshRelZ;
+        const double PalmTargetZOff = ContactStyle.PalmTargetZOff;
+        const auto& EntryKeys=MotionKeys(Track);
+        if(EntryKeys.Num()>=2)
         {
-            const auto& EntryKeys=MotionKeys(Track);
-            if(EntryKeys.Num()>=2)
-            {
-                const float Half=Rider->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-                const double StiltLift=FMath::Max(0.0,(double(Half)+MeshRelZ)-1.0);
-                const double EntryAlignZ=(FMath::RoundToDouble(StiltLift/Pitch)*Pitch-StiltLift)*FMath::SmoothStep(15.0,80.0,double(EntryKeys.Last().Center.Z));
-                const double EndCapZ=EntryKeys.Last().Center.Z+Half+2.0+EntryAlignZ;
-                LatchedLeftRung=FMath::Clamp(FMath::RoundToInt((EndCapZ+EndPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-            }
+            const float Half=Rider->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+            const double StiltLift=FMath::Max(0.0,(double(Half)+MeshRelZ)-1.0);
+            const double EntryAlignZ=(FMath::RoundToDouble(StiltLift/LadderRungPitch)*LadderRungPitch-StiltLift)*FMath::SmoothStep(15.0,80.0,double(EntryKeys.Last().Center.Z));
+            const double EndCapZ=EntryKeys.Last().Center.Z+Half+2.0+EntryAlignZ;
+            LatchedLeftRung=FMath::Clamp(FMath::RoundToInt((EndCapZ+EndPalmOff-(RungBaseZ+PalmTargetZOff))/LadderRungPitch),0,MaxRung);
         }
-        else if(Name==TEXT("Loop_Up_1"))
-        {
-            const double CapStartZ=GetActorTransform().InverseTransformPosition(PhaseOrigin).Z;
-
-            if(StartTime<0.50f)
-            {
-                const double RawMidZ=CapStartZ+GetActorTransform().InverseTransformVectorNoScale(RootTravel(.60f)).Z;
-                LoopUpMidRung=FMath::Clamp(FMath::RoundToInt((RawMidZ+MidPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-                const double DesiredMidCapZ=RungBaseZ+LoopUpMidRung*Pitch+PalmTargetZOff-MidPalmOff;
-                LoopUpMidDeltaZ=FMath::Clamp(DesiredMidCapZ-RawMidZ,-25.0,25.0);
-            }
-            else
-            {
-                LoopUpMidRung=FMath::Clamp(FMath::RoundToInt((CapStartZ+MidPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-                LoopUpMidDeltaZ=0.0;
-            }
-            if(StartTime<1.15f)
-            {
-                const double RawEndZ=CapStartZ+GetActorTransform().InverseTransformVectorNoScale(RootTravel(1.25f)).Z;
-                LoopUpEndRung=FMath::Clamp(FMath::RoundToInt((RawEndZ+EndPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-                const double DesiredEndCapZ=RungBaseZ+LoopUpEndRung*Pitch+PalmTargetZOff-EndPalmOff;
-                LoopUpEndDeltaZ=FMath::Clamp(DesiredEndCapZ-RawEndZ,-25.0,25.0);
-            }
-            else
-            {
-                LoopUpEndRung=FMath::Clamp(FMath::RoundToInt((CapStartZ+EndPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-                LoopUpEndDeltaZ=0.0;
-            }
-        }
+    }
+    if (Selected.Role == ELadderActionRole::UpLoop) BuildLeapPlan(Track, StartTime);
+    if (bResume)
+    {
+        PriorClip = nullptr;
+        BlendAge = ActiveBlendIn;
+        ResumeRateRampAge = 0.f;
+        ResumeRateRampDuration = 0.18f;
+        return;
     }
 
     const FRotator View=Controller->GetControlRotation();
@@ -420,11 +470,77 @@ void ASoulLadder::BeginTimeline(FName Name,ELadderBand Next,float OverrideStartC
     Emit(Name); DispatchEvents(-1,0);
 }
 
+void ASoulLadder::BuildLeapPlan(const FLadderTimeline& Track, float StartTime)
+{
+    const double CapsuleStart = GetActorTransform().InverseTransformPosition(PhaseOrigin).Z;
+    const double MeshZ = Rider->GetMesh()->GetRelativeLocation().Z;
+    const double FirstTarget = RungBaseZ + ContactStyle.PalmTargetZOff;
+    const int32 MaxRung = FMath::Max(4, FMath::RoundToInt((LandingHeight-25.f)/float(LadderRungPitch))) - 1;
+    double CumulativeDeltaZ = 0.;
+    bool HasPriorCatch[2]{};
+    // Notifies are serialized in start-time order. Each warp adds only the correction
+    // still needed after earlier landings, measured against the unwarped root track.
+    for (const FAnimNotifyEvent& Event : Track.Source->Notifies)
+    {
+        const auto* Warp = Cast<UAnimNotifyState_LadderLeapWarp>(Event.NotifyStateClass);
+        if (!Warp || (Warp->HandSide != 0 && Warp->HandSide != 1)) continue;
+        const bool Upcoming = StartTime < Warp->EntryCutoffTime;
+        const double PalmOffset = MeshZ + (Warp->bUseMidPalmOffset ? ContactStyle.MidPalmZOffset : ContactStyle.EndPalmZOffset);
+        const double RawZ = CapsuleStart + (Upcoming ?
+            GetActorTransform().InverseTransformVectorNoScale(RootTravel(Warp->CatchSampleTime)).Z : 0.);
+        const int32 Rung = FMath::Clamp(FMath::RoundToInt((RawZ + PalmOffset - FirstTarget)/LadderRungPitch), 0, MaxRung);
+        const double Limit = FMath::Max(0.f, Warp->MaxWarpCm);
+        const double TotalTargetDeltaZ = Upcoming ?
+            FMath::Clamp(FirstTarget + Rung*LadderRungPitch - PalmOffset - RawZ, -Limit, Limit) : CumulativeDeltaZ;
+        // Without an explicit switch, keep the previous same-hand target until the new leap starts.
+        const float SwitchTime = Warp->HintSwitchTime >= 0.f || !HasPriorCatch[Warp->HandSide]
+            ? Warp->HintSwitchTime : Event.GetTime();
+        HasPriorCatch[Warp->HandSide] = true;
+        ActiveLeaps.Add({Event.GetTime(), Event.EndLink.GetTime(), SwitchTime, Warp->LatchTime,
+            Warp->HandSide, Rung, TotalTargetDeltaZ - CumulativeDeltaZ});
+        CumulativeDeltaZ = TotalTargetDeltaZ;
+    }
+}
+
+int32 ASoulLadder::LeapHint(int32 Side, float Cursor, int32 Default) const
+{
+    for (const FLadderLeapPlan& Leap : ActiveLeaps)
+        if (Leap.HandSide == Side && Cursor >= Leap.HintSwitchTime) Default = Leap.Rung;
+    return Default;
+}
+
+bool ASoulLadder::IsInReverseGrabWindow(float PrevT, float CurT) const
+{
+    const UAnimSequence* Source = FindActiveTimeline()->Source;
+    bool HasWindows = false;
+    for (const FAnimNotifyEvent& Event : Source->Notifies)
+    {
+        if (const auto* Window = Cast<UAnimNotifyState_LadderAllowReverse>(Event.NotifyStateClass))
+        {
+            HasWindows = true;
+            if ((CurT >= Event.GetTime() && CurT <= Event.EndLink.GetTime()) ||
+                (Window->TriggerTime >= 0.f && PrevT < Window->TriggerTime && CurT >= Window->TriggerTime)) return true;
+        }
+    }
+    if (HasWindows) return false;
+    bool HasCurves = false;
+    for (const FName Curve : {FName(TEXT("IK_Hand_L")), FName(TEXT("IK_Hand_R"))})
+    {
+        if (!Source->HasCurveData(Curve, false)) continue;
+        HasCurves = true;
+        if (Source->EvaluateCurveData(Curve, FAnimExtractContext(double(CurT))) >= 0.95f) return true;
+    }
+    return !HasCurves;
+}
+
 void ASoulLadder::StartReverseToDown()
 {
-    if(!Rider || !Timelines.Contains(TEXT("Loop_Down_1")) || !Timelines.Contains(TEXT("End_Down_1"))) return;
+    if (!Rider) return;
+    const auto Loop = SelectPhase(ELadderQueryPhase::Loop, true);
+    const auto Exit = SelectPhase(ELadderQueryPhase::Exit, true);
+    if (!Loop.IsValid() || !Exit.IsValid()) return;
     const double StartVelZ=CurrentVelZ;
-    const int32 SavedLeft=LatchedLeftRung, SavedMid=LoopUpMidRung;
+    const int32 SavedLeft=LatchedLeftRung, SavedMid=LeapHint(1, SourceTime, -1);
     bBrakingFromDown=false; bPendingUpReverse=false;
     ReverseInputAge=0.f;
     ReverseCooldownLeft=ReverseCooldown;
@@ -435,13 +551,13 @@ void ASoulLadder::StartReverseToDown()
     {
         bExiting=true;
         bReversingToDown=false;
-        BeginTimeline(TEXT("End_Down_1"),ELadderBand::BottomTransfer,-1.f,0.25f);
+        BeginAction(Exit,-1.f,0.25f);
         return;
     }
 
     // Compute Down_Fast's initial vertical velocity so our C2 inertia layer starts smoothly at StartVelZ.
     double DownVel0=-700.0;
-    const auto& DownTrack=Timelines.FindChecked(TEXT("Loop_Down_1"));
+    const auto& DownTrack=*Loop.Track;
     if(DownTrack.Source)
     {
         const FVector R0=DownTrack.Source->ExtractRootTrackTransform(FAnimExtractContext(0.0),nullptr).GetLocation();
@@ -450,15 +566,18 @@ void ASoulLadder::StartReverseToDown()
         DownVel0=(R1.Z-R0.Z)/0.05*double(Rate0);
     }
     bReversingToDown=true;
-    BeginTimeline(TEXT("Loop_Down_1"),ELadderBand::Rungs,0.f,0.28f);
-    LatchedLeftRung=SavedLeft; LoopUpMidRung=SavedMid;
+    BeginAction(Loop,0.f,0.28f);
+    LatchedLeftRung=SavedLeft; HandoffRightRung=SavedMid;
     InertiaDuration=0.24f; InertiaAge=0.f;
     InertiaVelZ=StartVelZ-DownVel0;
 }
 
 void ASoulLadder::StartBrakeFromDown()
 {
-    if(!Rider || !Timelines.Contains(TEXT("Loop_Up_1")) || !Timelines.Contains(TEXT("End_Up_1"))) return;
+    if (!Rider) return;
+    const auto Loop = SelectPhase(ELadderQueryPhase::Loop, false);
+    const auto Exit = SelectPhase(ELadderQueryPhase::Exit, false);
+    if (!Loop.IsValid() || !Exit.IsValid()) return;
     StopSlide();
     Emit(TEXT("SFX_Footsteps_Hun_Slide_Stair_Stop"),TEXT("SFX_Footsteps_Hun_Slide_Stair_Stop"));
 
@@ -471,7 +590,7 @@ void ASoulLadder::StartBrakeFromDown()
         bDescending=false; bExiting=true; bReversingToDown=false;
         bBrakingFromDown=false; BrakeXYDelta=FVector::ZeroVector;
         ReverseInputAge=0.f; ReverseCooldownLeft=ReverseCooldown;
-        BeginTimeline(TEXT("End_Up_1"),ELadderBand::TopTransfer,-1.f,0.24f);
+        BeginAction(Exit,-1.f,0.24f);
         return;
     }
 
@@ -485,13 +604,12 @@ void ASoulLadder::StartBrakeFromDown()
     const float BrakeT=FMath::Clamp(float(FMath::Min(double(DownBrakeDuration),MaxSafeBrakeT)),0.20f,DownBrakeDuration);
     const double EstStopCapZ=FMath::Clamp(CapStartZ+0.5*StartVelZ*double(BrakeT),MinSafeCapZ,MaxSafeCapZ);
 
-    const bool Yuu=Body!=Rider->GetMesh();
-    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(Pitch)));
-    const double PalmTargetZOff=Yuu ? 2.0 : 2.3;
+    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(LadderRungPitch)));
+    const double PalmTargetZOff=ContactStyle.PalmTargetZOff;
     const double MeshRelZ=Rider->GetMesh()->GetRelativeLocation().Z;
-    const double MidPalmOff=(Yuu ? 157.5 : 150.5)+MeshRelZ;
-    const int32 BrakeRung=FMath::Clamp(FMath::RoundToInt((EstStopCapZ+MidPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),2,RungCount-2);
-    const double DesiredStopCapZ=FMath::Clamp(RungBaseZ+BrakeRung*Pitch+PalmTargetZOff-MidPalmOff,MinSafeCapZ,MaxSafeCapZ);
+    const double MidPalmOff=ContactStyle.MidPalmZOffset+MeshRelZ;
+    const int32 BrakeRung=FMath::Clamp(FMath::RoundToInt((EstStopCapZ+MidPalmOff-(RungBaseZ+PalmTargetZOff))/LadderRungPitch),2,RungCount-2);
+    const double DesiredStopCapZ=FMath::Clamp(RungBaseZ+BrakeRung*LadderRungPitch+PalmTargetZOff-MidPalmOff,MinSafeCapZ,MaxSafeCapZ);
     const double DeltaCapZ=DesiredStopCapZ-CapStartZ;
     const FVector LocalStart=GetActorTransform().InverseTransformPosition(Position);
     const FVector LocalXYFix(BodyX-LocalStart.X,-2.0-LocalStart.Y,0.0);
@@ -499,18 +617,23 @@ void ASoulLadder::StartBrakeFromDown()
 
     EvaluateRoutePose();
     bDescending=false; bReversingToDown=false;
-    BeginTimeline(TEXT("Loop_Up_1"),ELadderBand::Rungs,0.60f,BrakeT);
+    const FAnimSyncMarker* Catch = Loop.Track->Source->AuthoredSyncMarkers.FindByPredicate(
+        [](const FAnimSyncMarker& Marker) { return Marker.MarkerName == TEXT("Ladder_BrakeCatch"); });
+    BeginAction(Loop, Catch ? Catch->Time : 0.60f, BrakeT);
     bBrakingFromDown=true;
     BrakeAge=0.f; BrakeDuration=BrakeT;
     BrakeXYDelta=WorldXYFix;
-    LoopUpMidRung=BrakeRung; LoopUpMidDeltaZ=0.0; LoopUpEndDeltaZ=0.0;
+    HandoffRightRung=BrakeRung;
     InertiaDuration=BrakeT; InertiaAge=0.f;
     InertiaVelZ=2.0*DeltaCapZ/double(BrakeT);
 }
 
 void ASoulLadder::ResumeUpFromBrake()
 {
-    if(!Rider || !Timelines.Contains(TEXT("Loop_Up_1")) || !Timelines.Contains(TEXT("End_Up_1"))) return;
+    if (!Rider) return;
+    const auto Loop = SelectPhase(ELadderQueryPhase::Loop, false);
+    const auto Exit = SelectPhase(ELadderQueryPhase::Exit, false);
+    if (!Loop.IsValid() || !Exit.IsValid()) return;
     bBrakingFromDown=false; bPendingUpReverse=false;
     InertiaDuration=0.f; InertiaAge=0.f; InertiaVelZ=0.0;
 
@@ -520,51 +643,20 @@ void ASoulLadder::ResumeUpFromBrake()
     {
         EvaluateRoutePose();
         bDescending=false; bExiting=true;
-        BeginTimeline(TEXT("End_Up_1"),ELadderBand::TopTransfer,-1.f,0.24f);
+        BeginAction(Exit,-1.f,0.24f);
         return;
     }
 
-    const auto& Track=Timelines.FindChecked(TEXT("Loop_Up_1"));
-    // Continue directly from the exact current SourceTime (zero pose jump) with a smooth acceleration ramp.
-    const float ResumeTime=FMath::Clamp(SourceTime,0.0f,Track.Duration-0.02f);
-    PhaseOrigin=Position;
-    SourceTime=ResumeTime; CachedEntryCursor=ResumeTime;
-    CachedRootStart=Track.Source ? Track.Source->ExtractRootTrackTransform(FAnimExtractContext(double(ResumeTime)),nullptr).GetLocation() : FVector::ZeroVector;
-    PriorClip=nullptr; BlendAge=ActiveBlendIn;
-    ResumeRateRampAge=0.f; ResumeRateRampDuration=0.18f;
-
-    if(Body)
+    const float ResumeTime = FMath::Clamp(SourceTime, 0.f, FMath::Max(0.f, Loop.Track->Duration-0.02f));
+    BeginAction(Loop, ResumeTime, -1.f, true);
+    // Keep the braking hand on the actual caught rung when the root origin moves to the stop.
+    for (int32 Index = ActiveLeaps.Num() - 1; Index >= 0; --Index)
     {
-        const bool Yuu=Body!=Rider->GetMesh();
-        const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(Pitch)));
-        const int32 MaxRung=RungCount-1;
-        const double PalmTargetZOff=Yuu ? 2.0 : 2.3;
-        const double MeshRelZ=Rider->GetMesh()->GetRelativeLocation().Z;
-        const double MidPalmOff=(Yuu ? 157.5 : 150.5)+MeshRelZ;
-        const double EndPalmOff=(Yuu ? 158.5 : 151.0)+MeshRelZ;
-        const double CapStartZ=GetActorTransform().InverseTransformPosition(PhaseOrigin).Z;
-
-        if(ResumeTime<0.50f)
+        auto& Leap = ActiveLeaps[Index];
+        if (Leap.HandSide == 1 && Leap.HintSwitchTime <= ResumeTime)
         {
-            const double RawMidZ=CapStartZ+GetActorTransform().InverseTransformVectorNoScale(RootTravel(.60f)).Z;
-            LoopUpMidRung=FMath::Clamp(FMath::RoundToInt((RawMidZ+MidPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-            const double DesiredMidCapZ=RungBaseZ+LoopUpMidRung*Pitch+PalmTargetZOff-MidPalmOff;
-            LoopUpMidDeltaZ=FMath::Clamp(DesiredMidCapZ-RawMidZ,-25.0,25.0);
-        }
-        else
-        {
-            LoopUpMidDeltaZ=0.0;
-        }
-        if(ResumeTime<1.15f)
-        {
-            const double RawEndZ=CapStartZ+GetActorTransform().InverseTransformVectorNoScale(RootTravel(1.25f)).Z;
-            LoopUpEndRung=FMath::Clamp(FMath::RoundToInt((RawEndZ+EndPalmOff-(RungBaseZ+PalmTargetZOff))/Pitch),0,MaxRung);
-            const double DesiredEndCapZ=RungBaseZ+LoopUpEndRung*Pitch+PalmTargetZOff-EndPalmOff;
-            LoopUpEndDeltaZ=FMath::Clamp(DesiredEndCapZ-RawEndZ,-25.0,25.0);
-        }
-        else
-        {
-            LoopUpEndDeltaZ=0.0;
+            Leap.Rung = HandoffRightRung;
+            break;
         }
     }
     Emit(TEXT("LadderResumeUp"));
@@ -572,16 +664,16 @@ void ASoulLadder::ResumeUpFromBrake()
 
 void ASoulLadder::EvaluatePosition()
 {
-    const auto& Track=Timelines.FindChecked(TimelineName);
+    const auto& Track=*FindActiveTimeline();
     const auto& Keys=MotionKeys(Track);
     if(Keys.Num()>=2)
     {
         const auto Key=SampleMotion(Keys,SourceTime);
         const float Half=Rider->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
         const double StiltLift=FMath::Max(0.0,(double(Half)+Rider->GetMesh()->GetRelativeLocation().Z)-1.0);
-        const bool bTopExit=(bExiting && !bDescending);
-        const bool bBottomEntry=(!bExiting && !bDescending && Band==ELadderBand::BottomTransfer);
-        const double BottomEntryPhaseZ=bBottomEntry ? (FMath::RoundToDouble(StiltLift/Pitch)*Pitch-StiltLift) : 0.0;
+        const bool bTopExit=GetRole() == ELadderActionRole::TopExit;
+        const bool bBottomEntry=GetRole() == ELadderActionRole::BottomEntry;
+        const double BottomEntryPhaseZ=bBottomEntry ? (FMath::RoundToDouble(StiltLift/LadderRungPitch)*LadderRungPitch-StiltLift) : 0.0;
         const auto ToWorld=[&](FVector P)
         {
             const double EntryAlignZ=bBottomEntry ? BottomEntryPhaseZ*FMath::SmoothStep(15.0,80.0,double(P.Z)) : 0.0;
@@ -611,12 +703,11 @@ void ASoulLadder::EvaluatePosition()
         else
         {
             Position=PhaseOrigin+RootTravel(SourceTime);
-            if(!bDescending && Band==ELadderBand::Rungs)
+            if(GetRole() == ELadderActionRole::UpLoop)
             {
-                // Strictly confine rung-alignment micro-warp to free airborne intervals between IK_Hand_L/R contact windows.
-                const double Leap1=(CachedEntryCursor<0.50f) ? FMath::SmoothStep(0.13f,0.43f,SourceTime) : 0.0;
-                const double Leap2=(CachedEntryCursor<1.15f) ? FMath::SmoothStep(0.79f,1.13f,SourceTime) : 0.0;
-                const double MicroZ=LoopUpMidDeltaZ*Leap1+(LoopUpEndDeltaZ-LoopUpMidDeltaZ)*Leap2;
+                double MicroZ = 0.;
+                for (const auto& Leap : ActiveLeaps)
+                    MicroZ += Leap.IncrementalDeltaZ * FMath::SmoothStep(Leap.Start, Leap.End, SourceTime);
                 Position+=GetActorUpVector()*MicroZ;
             }
         }
@@ -673,13 +764,15 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
         if(bBrakingFromDown)
         {
             BrakeAge+=Dt; BlendAge+=Dt; InertiaAge+=Dt;
-            SourceTime=0.60f;
+            SourceTime=CachedEntryCursor;
             EvaluatePosition();
             if(HeightOnLadder<=DistanceToEnd-45.0)
             {
                 EvaluateRoutePose();
                 bDescending=true; bExiting=true; bBrakingFromDown=false;
-                BeginTimeline(TEXT("End_Down_1"),ELadderBand::BottomTransfer,-1.f,0.22f);
+                const auto Selected = SelectPhase(ELadderQueryPhase::Exit, true);
+                if (!Selected.IsValid()) { Release(); return; }
+                BeginAction(Selected,-1.f,0.22f);
                 UpdateVelocity(); return;
             }
             if(BrakeAge>=BrakeDuration)
@@ -733,17 +826,9 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
         }
     }
 
-    auto InUpRungGrabWindow=[](float PrevT, float CurT) -> bool
-    {
-        if(CurT<=0.085f) return true;
-        if((PrevT<0.58f && CurT>=0.58f) || (CurT>=0.55f && CurT<=0.72f)) return true;
-        if((PrevT<1.24f && CurT>=1.24f) || CurT>=1.21f) return true;
-        return false;
-    };
-
     if(bAllowMidClimbReverse && !bExiting && Band==ELadderBand::Rungs && !bDescending && bPendingUpReverse)
     {
-        if(InUpRungGrabWindow(SourceTime,SourceTime))
+        if(IsInReverseGrabWindow(SourceTime,SourceTime))
         {
             StartReverseToDown(); UpdateVelocity(); return;
         }
@@ -752,7 +837,7 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
     // Step cleanly using variable rate accuracy without unnecessary 240Hz redundant EvaluatePosition calls.
     while(Dt>UE_SMALL_NUMBER && !bAtBoundary)
     {
-        const auto& Track=Timelines.FindChecked(TimelineName);
+        const auto& Track=*FindActiveTimeline();
         const auto* RateCurve=Track.Rate.GetRichCurveConst();
         float Rate=FMath::Max(.01f,RateCurve->Eval(SourceTime,1.f));
         if(ResumeRateRampAge<ResumeRateRampDuration && !bDescending && Band==ELadderBand::Rungs)
@@ -795,13 +880,15 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
         {
             EvaluateRoutePose();
             bExiting=true;
-            BeginTimeline(bDescending?TEXT("End_Down_1"):TEXT("End_Up_1"),bDescending?ELadderBand::BottomTransfer:ELadderBand::TopTransfer);
+            const auto Selected = SelectPhase(ELadderQueryPhase::Exit, bDescending);
+            if (!Selected.IsValid()) { Release(); return; }
+            BeginAction(Selected);
         }
         else
         {
             if(bAllowMidClimbReverse && !bExiting && Band==ELadderBand::Rungs && !bDescending && bPendingUpReverse)
             {
-                if(InUpRungGrabWindow(Old,SourceTime))
+                if(IsInReverseGrabWindow(Old,SourceTime))
                 {
                     StartReverseToDown();
                     break;
@@ -811,13 +898,16 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
             {
                 if(bExiting){bAtBoundary=true;break;}
                 EvaluateRoutePose();
-                BeginTimeline(bDescending?TEXT("Loop_Down_1"):TEXT("Loop_Up_1"),ELadderBand::Rungs);
+                const auto Selected = SelectPhase(ELadderQueryPhase::Loop, bDescending);
+                if (!Selected.IsValid()) { Release(); return; }
+                BeginAction(Selected);
                 // If reverse input was pre-buffered during BottomTransfer / TopTransfer, evaluate cleanly on Rungs entry.
                 if(bAllowMidClimbReverse && ReverseInputAge>=ReverseDebounceTime && ReverseCooldownLeft<=0.f)
                 {
                     if(!bDescending && Axis<-ReverseInputThreshold)
                     {
-                        StartReverseToDown(); break;
+                        bPendingUpReverse = true;
+                        if (IsInReverseGrabWindow(SourceTime, SourceTime)) { StartReverseToDown(); break; }
                     }
                     if(bDescending && Axis>ReverseInputThreshold && HeightOnLadder>DistanceToEnd-40.0)
                     {
@@ -833,8 +923,8 @@ void ASoulLadder::AdvanceClimbDistance(float Dt)
 void ASoulLadder::EvaluateRoutePose()
 {
     if(!Rider)return;
-    const auto& Track=Timelines.FindChecked(TimelineName);
-    Anim->Primary=Clip(Track.Clip); Anim->PrimaryTime=SourceTime;
+    const auto& Track=*FindActiveTimeline();
+    Anim->Primary=ActiveClip; Anim->PrimaryTime=SourceTime;
     Anim->Secondary=PriorClip;
     Anim->SecondaryTime=PriorClip ? FMath::Min(PriorClipTime+BlendAge*PriorClipRate,PriorClip->GetPlayLength()) : 0.f;
     const float Incoming=ActiveBlendIn>0 ? FAlphaBlend::AlphaToBlendOption(FMath::Clamp(BlendAge/ActiveBlendIn,0.f,1.f),Track.InShape,nullptr) : 1.f;
@@ -861,21 +951,19 @@ void ASoulLadder::EvaluateRoutePose()
         const double Alpha=FMath::SmoothStep(0.f,FMath::Max(.12f,Track.WarpEnd),SourceTime);
         Rotation=FRotator(0,GroundRotation.Rotator().Yaw+Heading(SourceTime)-First+Alpha*Align,0).Quaternion();
     }
-    // Use ETeleportType::None during continuous climbing so TSR/TAA motion vectors, Chaos cloth,
-    // and YuYao's 4 Groom hair solvers remain continuous instead of resetting every frame.
+    // Preserve motion vectors and cloth continuity during continuous climbing.
     Rider->SetActorLocationAndRotation(Position,Rotation,false,nullptr,ETeleportType::None);
 }
 
 void ASoulLadder::SetHandAndFootContacts()
 {
     if(!Rider)return;
-    const bool Yuu=Body!=Rider->GetMesh();
-    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(Pitch)));
+    const int32 RungCount=FMath::Max(4,FMath::RoundToInt((LandingHeight-25.f)/float(LadderRungPitch)));
 
     Anim->LadderFrame=GetActorTransform();
-    Anim->bYuYaoHands=Yuu;
-    Anim->GripPose=Yuu?YuYaoGrip:MannyGrip;
-    Anim->RungPitch=float(Pitch);
+    Anim->ContactStyle = ContactStyle;
+    Anim->GripPose = GripPose;
+    Anim->RungPitch=float(LadderRungPitch);
     Anim->RungBaseZ=float(RungBaseZ);
     Anim->LastRung=RungCount-1;
     Anim->CapsuleZ=GetActorTransform().InverseTransformPosition(Position).Z;
@@ -884,7 +972,7 @@ void ASoulLadder::SetHandAndFootContacts()
     Anim->bUpCycle=false;
     Anim->bCurveHandIK=false;
     Anim->bTopVaultGrab=false;
-    Anim->bSideRailRight=false;
+    Anim->bCurveSideRailRight=false; Anim->bSideRailRight=false;
     Anim->SideRailWeight=0.f;
     Anim->HintRung[0]=-1; Anim->HintRung[1]=-1;
     Anim->HandIKScale[0]=1.f; Anim->HandIKScale[1]=1.f;
@@ -897,7 +985,7 @@ void ASoulLadder::SetHandAndFootContacts()
         if(Ball!=INDEX_NONE)Anim->ContactOffset[I]=Skel.GetRefBonePose()[Ball].GetTranslation();
     }
 
-    if(bDescending && Band==ELadderBand::Rungs)
+    if(GetRole() == ELadderActionRole::DownLoop)
     {
         // Loop_Down_1: authentic PBZ one-handed right vertical side-rail slide. Left arm stays outstretched in mid-air.
         Anim->bSliding=true;
@@ -911,7 +999,7 @@ void ASoulLadder::SetHandAndFootContacts()
             Anim->HandIKScale[0]=1.f-FMath::SmoothStep(0.0f,0.50f,T);
             Anim->HandIKScale[1]=1.f-FMath::SmoothStep(0.0f,0.65f,T);
             Anim->HintRung[0]=LatchedLeftRung;
-            Anim->HintRung[1]=LoopUpMidRung;
+            Anim->HintRung[1]=HandoffRightRung;
         }
         else
         {
@@ -920,21 +1008,16 @@ void ASoulLadder::SetHandAndFootContacts()
         Anim->ContactWeight[2]=1.f;
         Anim->ContactWeight[3]=1.f;
     }
-    else if(bDescending && !bExiting && Band==ELadderBand::TopTransfer)
+    else if(GetRole() == ELadderActionRole::TopEntry)
     {
-        // Start_Top / Start_Top_02: hands free during deck approach & 180° flip; catch right side rail at t >= 1.45.
-        if(SourceTime>=1.45f)
-        {
-            Anim->bSideRailRight=true;
-            Anim->SideRailWeight=FMath::SmoothStep(1.45f,1.66f,SourceTime);
-        }
+        Anim->bCurveSideRailRight = true;
     }
-    else if(!bDescending)
+    else if(GetRole() != ELadderActionRole::BottomExit)
     {
         // ALL climb-up phases (Start_Bottom*, Loop_Up_1, End_Up_1) are driven by the authored 0-1
         // AnimSequence curves IK_Hand_L and IK_Hand_R so ONLY the grabbing hand enables IK on every rung hold.
         Anim->bCurveHandIK=true;
-        if(Band==ELadderBand::Rungs)
+        if(GetRole() == ELadderActionRole::UpLoop)
         {
             Anim->bUpCycle=true;
             Anim->ContactWeight[2]=1.f;
@@ -948,22 +1031,24 @@ void ASoulLadder::SetHandAndFootContacts()
                 Anim->HandIKScale[0]=0.f;
                 Anim->HandIKScale[1]=FMath::SmoothStep(0.28f,0.90f,T);
                 Anim->HintRung[0]=-1;
-                Anim->HintRung[1]=LoopUpMidRung;
+                Anim->HintRung[1]=HandoffRightRung;
             }
             else
             {
-                if(SourceTime>=.90f && LoopUpEndRung>=0) LatchedLeftRung=LoopUpEndRung;
-                Anim->HintRung[0]=(SourceTime<.50f) ? LatchedLeftRung : LoopUpEndRung;
-                Anim->HintRung[1]=LoopUpMidRung;
+                for (const auto& Leap : ActiveLeaps)
+                    if (Leap.HandSide == 0 && Leap.LatchTime >= 0.f && SourceTime >= Leap.LatchTime)
+                        LatchedLeftRung = Leap.Rung;
+                Anim->HintRung[0] = LeapHint(0, SourceTime, LatchedLeftRung);
+                Anim->HintRung[1] = LeapHint(1, SourceTime, -1);
             }
         }
-        else if(Band==ELadderBand::BottomTransfer && !bExiting)
+        else if(GetRole() == ELadderActionRole::BottomEntry)
         {
             Anim->HintRung[0]=LatchedLeftRung;
-            // Let Start_BottomFront's right hand latch its true nearest rung (adapts cleanly for both Manny and YuYao's 135cm blade-stilt capsule).
+            // Let Start_BottomFront's right hand latch its true nearest rung.
             Anim->HintRung[1]=-1;
         }
-        else if(bExiting)
+        else if(GetRole() == ELadderActionRole::TopExit)
         {
             // End_Up_1 (StopClimb_2): both hands lock onto the top rung (Z = 1680) while IK_Hand_L / IK_Hand_R == 1.
             Anim->bTopVaultGrab=true;
@@ -1001,9 +1086,9 @@ void ASoulLadder::Release()
     Rider->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
     if(auto* Camera=Rider->FindComponentByClass<USoulZiplineCamera>()) Camera->SetComponentTickEnabled(bCameraWasTicking);
     Body->RemoveTickPrerequisiteActor(this);
-    const auto* ExitTrack=Timelines.Find(TimelineName);
+    const auto* ExitTrack=FindActiveTimeline();
     Anim->Secondary=nullptr;Anim->SecondaryWeight=0;
-    Anim->bSliding=false;Anim->bUpCycle=false;Anim->bCurveHandIK=false;Anim->bTopVaultGrab=false;Anim->bSideRailRight=false;Anim->SideRailWeight=0.f;
+    Anim->bSliding=false;Anim->bUpCycle=false;Anim->bCurveHandIK=false;Anim->bTopVaultGrab=false;Anim->bCurveSideRailRight=false; Anim->bSideRailRight=false;Anim->SideRailWeight=0.f;
     Anim->HintRung[0]=-1;Anim->HintRung[1]=-1;
     Anim->HandIKScale[0]=1.f;Anim->HandIKScale[1]=1.f;
     for(float& W:Anim->ContactWeight)W=0;
@@ -1013,9 +1098,10 @@ void ASoulLadder::Release()
         Anim->ReturnRate=ExitTrack->Rate.GetRichCurveConst()->Eval(SourceTime,1.f);
     }
     else {Anim->Primary=nullptr;Anim->PoseWeight=0;Anim->ReturnDuration=0;}
+    ActiveAction=nullptr; ActiveClip=nullptr;
     Anim=nullptr; Body=nullptr; Rider=nullptr; PriorClip=nullptr; TimelineName=NAME_None;
-    LatchedLeftRung=LoopUpMidRung=LoopUpEndRung=-1; LoopUpCycle=0; PriorClipRate=1.f; ActiveBlendIn=0.25f; CachedEntryCursor=0.f;
-    LoopUpMidDeltaZ=LoopUpEndDeltaZ=0.0; PrevPosZ=0.0; CurrentVelZ=0.0; InertiaVelZ=0.0; InertiaAge=InertiaDuration=0.f;
+    LatchedLeftRung=HandoffRightRung=-1; ActiveLeaps.Reset(); PriorClipRate=1.f; ActiveBlendIn=0.25f; CachedEntryCursor=0.f;
+    PrevPosZ=0.0; CurrentVelZ=0.0; InertiaVelZ=0.0; InertiaAge=InertiaDuration=0.f;
     ReverseInputAge=ReverseCooldownLeft=BrakeAge=0.f;
     ResumeRateRampAge=1.f;
     bBrakingFromDown=bPendingUpReverse=bReversingToDown=false;

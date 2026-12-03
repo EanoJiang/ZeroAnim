@@ -1,9 +1,7 @@
 #include "SoulZipline.h"
 #include "SoulZiplineTrail.h"
-#include "../HoloCharacterStand.h"
-#include "GroomComponent.h"
-#include "GroomAsset.h"
-#include "GroomBindingAsset.h"
+#include "SoulZiplineAnimNotifies.h"
+#include "Animation/AnimSequence.h"
 #include "../PlumPoleInteractPromptWidget.h"
 #include "Framework/Application/IInputProcessor.h"
 #include "Framework/Application/SlateApplication.h"
@@ -35,109 +33,42 @@
 
 namespace
 {
-constexpr float TurnLength = .6f, MountToRide = 1.6666666f, LoopLength = 5.6666665f, EndLength = 2.35f;
-constexpr float MountWarpBegin = .40604663f, MountWarpEnd = 1.097084f;
-constexpr float EndWarpBegin = .10207611f, EndWarpEnd = .80761003f;
-constexpr float EndDistance = 300.f, MaxSlideSpeed = 2400.f;
 const FName FeedbackTag(TEXT("SoulZipline"));
-float PhaseRate(ESoulClip Phase, float Time)
+
+bool IsPlayable(const UZiplineActionAsset* Action)
 {
-    if (Phase == ESoulClip::Mount) return 1.f + .15f * FMath::SmoothStep(.2796726f, .51360387f, Time);
-    if (Phase == ESoulClip::Dismount)
-        return 1.f + .1f * (FMath::SmoothStep(.3f,.6f,Time) - FMath::SmoothStep(.6f,1.5f,Time));
-    return Phase == ESoulClip::Ride ? 1.4f : 1.f;
+    return Action && Action->Source && Action->Clip && Action->Duration > 0.f;
 }
 }
 
 ASoulZiplineGameMode::ASoulZiplineGameMode()
 {
     static ConstructorHelpers::FClassFinder<ACharacter> Manny(TEXT("/Game/SoulZipline/Character/BP_ZiplineManny"));
-    static ConstructorHelpers::FClassFinder<ACharacter> Yuu(TEXT("/Game/SoulZipline/Character/BP_ZiplineYuYao"));
     static ConstructorHelpers::FClassFinder<APlayerController> PC(TEXT("/Game/ThirdPerson/Blueprints/BP_ThirdPersonPlayerController"));
     static ConstructorHelpers::FObjectFinder<USkeletalMesh> Mesh(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple"));
     static ConstructorHelpers::FClassFinder<UAnimInstance> M(TEXT("/Game/SoulZipline/Character/ABP_ZiplineManny"));
-    YuYaoGraphAsset=TSoftClassPtr<UAnimInstance>(FSoftObjectPath(TEXT("/Game/SoulZipline/Character/ABP_ZiplineYuYaoRetarget.ABP_ZiplineYuYaoRetarget_C")));
-    YuYaoVisualSource=TSoftClassPtr<ACharacter>(FSoftObjectPath(TEXT("/Game/Characters/YuYao/PlumPoleTest/BP_YuYao_PlumPole.BP_YuYao_PlumPole_C")));
-    DefaultPawnClass=Manny.Class; YuYaoPawn=Yuu.Class; MannyMesh=Mesh.Object;
+    DefaultPawnClass=Manny.Class; MannyMesh=Mesh.Object;
     MannyGraph=M.Class; PlayerControllerClass=PC.Class; HUDClass=ASoulZiplineHUD::StaticClass();
 }
 void ASoulZiplineGameMode::InitGame(const FString& MapName,const FString& Options,FString& Error)
 {
     Super::InitGame(MapName,Options,Error);
-    // The source graph needs the registered IKRig node types, after plugin startup.
-    YuYaoGraph=YuYaoGraphAsset.LoadSynchronous();
     GetWorld()->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateUObject(this,&ASoulZiplineGameMode::ConfigurePawn));
 }
 void ASoulZiplineGameMode::ConfigurePawn(AActor* Actor)
 {
     ACharacter* Character=Cast<ACharacter>(Actor);
-    if (!Character || (Character->GetClass()!=DefaultPawnClass && Character->GetClass()!=YuYaoPawn)) return;
-    auto* Driver=Character->GetMesh();
-    if(Character->GetClass()!=YuYaoPawn) Driver->SetSkeletalMeshAsset(MannyMesh);
-    Driver->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
-    if (Character->GetClass()==YuYaoPawn)
-    {
-        // The same model parts as the showcase, with the template locomotion graph driving the hidden Manny.
-        for(TActorIterator<AHoloCharacterStand> It(GetWorld());It;++It)
-        {
-            if(It->TargetCharacterClass!=YuYaoPawn) continue;
-            TArray<const USkeletalMeshComponent*> References;
-            AActor::GetActorClassDefaultComponents(YuYaoVisualSource.LoadSynchronous(),References);
-            USkeletalMeshComponent* Head=nullptr;
-            USkeletalMeshComponent* Leader=nullptr;
-            for(const auto& Part:It->PreviewParts)
-            {
-                if(Part.bHiddenPoseDriver || !Part.Mesh) continue;
-                const auto* Found=References.FindByPredicate([&](const USkeletalMeshComponent* Ref){return Ref->GetSkeletalMeshAsset()==Part.Mesh;});
-                auto* Template=Found ? const_cast<USkeletalMeshComponent*>(*Found) : nullptr;
-                auto* Skin=NewObject<USkeletalMeshComponent>(Character,USkeletalMeshComponent::StaticClass(),NAME_None,RF_Transient,Template);
-                Skin->SetupAttachment(Leader ? Leader : Driver);
-                Skin->SetSkeletalMeshAsset(Part.Mesh);
-                Skin->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-                Skin->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
-                if(!Leader)
-                {
-                    Skin->SetAnimInstanceClass(YuYaoGraph);
-                    Skin->ComponentTags.Add(TEXT("ZiplinePose"));
-                    Skin->AddTickPrerequisiteComponent(Driver);
-                    Leader=Skin;
-                }
-                else if(Part.Mesh->GetFName()==TEXT("Yuu_Head"))
-                {
-                    Head=Skin;
-                    Skin->SetLeaderPoseComponent(Leader);
-                }
-                else if(!Template || !Template->GetAnimClass()) Skin->SetLeaderPoseComponent(Leader);
-                else Skin->AddTickPrerequisiteComponent(Leader);
-                Skin->RegisterComponent();
-            }
-            if(Head)
-            {
-                TArray<const UGroomComponent*> Grooms;
-                AActor::GetActorClassDefaultComponents(YuYaoVisualSource.LoadSynchronous(),Grooms);
-                for(const UGroomComponent* Original:Grooms)
-                {
-                    if(!Original->GroomAsset || !Original->BindingAsset) continue;
-                    auto* Groom=NewObject<UGroomComponent>(Character,Original->GetClass(),NAME_None,RF_Transient,const_cast<UGroomComponent*>(Original));
-                    Groom->SetupAttachment(Head,Original->GetAttachSocketName());
-                    Groom->SetRelativeTransform(Original->GetRelativeTransform());
-                    Groom->AddTickPrerequisiteComponent(Head);
-                    Groom->RegisterComponent();
-                }
-            }
-            Driver->SetVisibility(false,false);
-            break;
-        }
-    }
-    else Driver->SetAnimInstanceClass(MannyGraph);
+    if (!Character || !Character->IsA(DefaultPawnClass)) return;
+    auto* Driver = Character->GetMesh();
+    Driver->SetSkeletalMeshAsset(MannyMesh);
+    Driver->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+    Driver->SetAnimInstanceClass(MannyGraph);
     auto* Camera=NewObject<USoulZiplineCamera>(Character);
     Camera->RegisterComponent(); Camera->Configure(Character);
 }
 USkeletalMeshComponent* ASoulZipline::PoseMesh(ACharacter* Character)
 {
-    if(!Character) return nullptr;
-    auto* Skin=Character->FindComponentByTag(USkeletalMeshComponent::StaticClass(),TEXT("ZiplinePose"));
-    return Skin ? CastChecked<USkeletalMeshComponent>(Skin) : Character->GetMesh();
+    return Character ? Character->GetMesh() : nullptr;
 }
 
 ASoulZipline::ASoulZipline()
@@ -287,14 +218,25 @@ bool ASoulZipline::CanUse(const ACharacter* Character) const
 bool ASoulZipline::Interact(ACharacter* Character)
 {
     if (!CanUse(Character)) return false;
-    Body=PoseMesh(Character);
-    Anim=Cast<USoulZiplineAnimation>(Body->GetAnimInstance());
-    if(!Anim) return false;
-    Anim->bYuYao=Body!=Character->GetMesh();
-    if(!Anim->Sequence(ESoulClip::Ride)) return false;
+    const auto* Mount = EvaluatePhaseChooser({EZiplineQueryPhase::Mount});
+    const auto* Ride = EvaluatePhaseChooser({EZiplineQueryPhase::Ride});
+    const auto* Dismount = EvaluatePhaseChooser({EZiplineQueryPhase::Dismount});
+    float Begin, End;
+    if (!IsPlayable(Mount) || Mount->Phase != ESoulClip::Mount || !Mount->FindWarpWindow(Begin, End) ||
+        !IsPlayable(Ride) || Ride->Phase != ESoulClip::Ride ||
+        !IsPlayable(Dismount) || Dismount->Phase != ESoulClip::Dismount || !Dismount->FindWarpWindow(Begin, End))
+        return false;
+
+    auto* Mesh = Character->GetMesh();
+    auto* Instance = Mesh ? Cast<USoulZiplineAnimation>(Mesh->GetAnimInstance()) : nullptr;
+    if (!Instance) return false;
     Rider = Character;
+    Body = Mesh;
+    Anim = Instance;
+    Anim->GripStyle = GripStyle;
+    ClosedHandsClip = Ride->Clip;
     StartTraversal();
-    return true;
+    return IsBusy();
 }
 
 void ASoulZipline::StartTraversal_Implementation()
@@ -330,7 +272,7 @@ void ASoulZipline::SelectEntryPhase()
     EntryHeading = Rider->GetActorRotation();
     const float YawDelta = FMath::FindDeltaAngleDegrees(EntryHeading.Yaw, Heading(0).Yaw);
     Speed = 0;
-    Enter(FMath::Abs(YawDelta)<45.f ? ESoulClip::Mount : (YawDelta<0 ? ESoulClip::TurnLeft : ESoulClip::TurnRight));
+    EnterAction(EvaluatePhaseChooser({EZiplineQueryPhase::Entry, YawDelta}));
 }
 FVector ASoulZipline::Landing(ACharacter* Character) const
 {
@@ -343,22 +285,43 @@ FVector ASoulZipline::Landing(ACharacter* Character) const
     const float HalfHeight = Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
     return (Ground ? Hit.ImpactPoint : End-FVector::UpVector*210) + FVector::UpVector*(HalfHeight+2.f);
 }
-void ASoulZipline::Enter(ESoulClip Next)
+const UZiplineActionAsset* ASoulZipline::EvaluatePhaseChooser(const FZiplineChooserContext& Context) const
 {
-    Phase = Next;
+    return UZiplineActionAsset::Choose(PhaseChooser, Context);
+}
+
+void ASoulZipline::ShowActiveAction()
+{
+    Anim->ShowAction(ActiveAction->Clip, ClosedHandsClip, Phase, Clock, ActiveAction->BlendIn);
+}
+
+void ASoulZipline::EnterAction(const UZiplineActionAsset* Action)
+{
+    if (!IsPlayable(Action) || Action->Phase == ESoulClip::Idle)
+    {
+        Release(false);
+        return;
+    }
+    const bool bHasWarp = Action->FindWarpWindow(ActiveWarpBegin, ActiveWarpEnd);
+    if ((Action->Phase == ESoulClip::Mount || Action->Phase == ESoulClip::Dismount) && !bHasWarp)
+    {
+        Release(false);
+        return;
+    }
+    ActiveAction = Action;
+    Phase = Action->Phase;
+    bCanCancel = false;
     Clock = 0;
     PhaseOrigin = Rider->GetActorLocation();
-    PhaseHeading = Heading(Next==ESoulClip::Dismount ? Cable->GetSplineLength() : 0);
-    float Blend = .20f;
-    if (Next == ESoulClip::Mount)
+    PhaseHeading = Heading(Phase==ESoulClip::Dismount ? Cable->GetSplineLength() : 0);
+    if (Phase == ESoulClip::Mount)
     {
         Target=HangingOrigin();
         Rider->SetActorRotation(PhaseHeading);
     }
-    else if (Next == ESoulClip::Ride)
+    else if (Phase == ESoulClip::Ride)
     {
         ContactTrail->Start(Trolley);
-        Blend = .50f;
 
         if (LockedController.IsValid() && SlideFeedback)
         {
@@ -366,27 +329,26 @@ void ASoulZipline::Enter(ESoulClip Next)
             LockedController->ClientPlayForceFeedback(SlideFeedback,Params);
         }
     }
-    else if (Next == ESoulClip::Dismount)
+    else if (Phase == ESoulClip::Dismount)
     {
         ContactTrail->Stop();
         Target = Landing(Rider);
         ExitSpeed=Speed; ExitTravel=Distance;
         if (Friction) Friction->FadeOut(.5f,0);
         if (LockedController.IsValid()) LockedController->ClientStopForceFeedback(nullptr,FeedbackTag);
-        Blend = .25f;
     }
-    Anim->Show(Next,0,Blend);
-    UE_LOG(LogTemp,Display,TEXT("SoulZipline phase=%d distance=%.1f"),int32(Next),Distance);
+    Anim->GripWeight = Action->EvalGripWeight(Clock);
+    ShowActiveAction();
+    UE_LOG(LogTemp,Display,TEXT("SoulZipline phase=%d distance=%.1f"),int32(Phase),Distance);
 }
 FVector ASoulZipline::WarpRoot(float Time,float Begin,float End) const
 {
-    const FVector Travel = PhaseHeading.RotateVector(Anim->RootTravel(Phase,Time));
-    const FVector RawEnd = PhaseHeading.RotateVector(Anim->RootTravel(Phase,End));
-    // Preserve the sequence's take-off and landing arcs; distribute the target correction
-    // only inside the montage notify window, according to source forward displacement.
-    const double A = Anim->RootTravel(Phase,Begin).X, B = Anim->RootTravel(Phase,End).X;
-    const double Alpha = FMath::Clamp((Anim->RootTravel(Phase,Time).X-A)/FMath::Max(B-A,1.0),0.,1.);
-    return PhaseOrigin + Travel + Alpha*(Target-PhaseOrigin-RawEnd);
+    const FVector Travel = ActiveAction->RootTravel(Time);
+    const FVector RawEnd = ActiveAction->RootTravel(End);
+    // Distribute the world-space correction according to forward travel during the authored window.
+    const double StartX = ActiveAction->RootTravel(Begin).X;
+    const double Alpha = FMath::Clamp((Travel.X - StartX) / FMath::Max(RawEnd.X - StartX, 1.0), 0., 1.);
+    return PhaseOrigin + PhaseHeading.RotateVector(Travel) + Alpha * (Target - PhaseOrigin - PhaseHeading.RotateVector(RawEnd));
 }
 void ASoulZipline::Cue(FName Name,bool bLoop)
 {
@@ -401,39 +363,41 @@ void ASoulZipline::Cue(FName Name,bool bLoop)
 }
 void ASoulZipline::EventsBetween(float From,float To)
 {
-    const auto At = [From,To](float T){return From<=T && To>T;};
-    if (Phase == ESoulClip::Mount)
+    for (const FAnimNotifyEvent& Event : ActiveAction->Source->Notifies)
     {
-        if (At(.07162204f)) Cue(TEXT("Roll_CartWheel_Single"));
-        if (At(.175637f) && LockedController.IsValid() && MountFeedback)
+        const float Time = Event.GetTime();
+        if (Time < From || Time >= To) continue;
+        const auto* Notify = Cast<UAnimNotify_ZiplineEvent>(Event.Notify);
+        if (!Notify) continue;
+        if (Notify->bEnableCancelWindow) bCanCancel = true;
+        switch (Notify->Kind)
         {
-            FForceFeedbackParameters P; P.Tag=FeedbackTag;
-            LockedController->ClientPlayForceFeedback(MountFeedback,P);
-        }
-        if (At(.8334647f)) Cue(TEXT("Rope_Touch_S_03"));
-    }
-    else if (Phase == ESoulClip::Ride)
-    {
-        if (At(.048745763f)) Cue(TEXT("Rope_Rub_L_02"),true);
-        if (At(5.597508f) && Friction) Friction->FadeOut(.5f,0);
-    }
-    else if (Phase == ESoulClip::Dismount)
-    {
-        if (At(.072908f)) Cue(TEXT("Common_Leg"));
-        if (At(.074444f)) Cue(TEXT("Jump_Ladder_Light"));
-        if (At(.090709f)) Cue(TEXT("Roll_LeftRight"));
-        if (At(.153589f)) Cue(TEXT("Sword_PickUp_M_02"));
-        if (At(.4072963f)) OnTimelineMarker.Broadcast(Rider,TEXT("GameplayEvent.SpecialMove.Interact.EndInteract"));
-        if (At(.49829566f))
-        {
-            Rider->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic,SavedDynamic);
+        case EZiplineEventKind::Cue: Cue(Notify->EventName); break;
+        case EZiplineEventKind::CueLoop: Cue(Notify->EventName, true); break;
+        case EZiplineEventKind::FadeOutFriction:
+            if (Friction) Friction->FadeOut(Notify->FadeOutDuration, 0.f);
+            break;
+        case EZiplineEventKind::MountFeedback:
+            if (LockedController.IsValid() && MountFeedback)
+            {
+                FForceFeedbackParameters Params;
+                Params.Tag = FeedbackTag;
+                LockedController->ClientPlayForceFeedback(MountFeedback, Params);
+            }
+            break;
+        case EZiplineEventKind::Marker:
+            OnTimelineMarker.Broadcast(Rider, Notify->EventName);
+            if (!ActiveAction) return;
+            break;
+        case EZiplineEventKind::RestoreCollision:
+            Rider->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldDynamic, SavedDynamic);
             bRestoredCollision = true;
+            break;
+        case EZiplineEventKind::EnterFalling:
+            Rider->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+            break;
         }
-        if (At(.7393864f)) Cue(TEXT("Land_Heavy"));
-        if (At(.7571428f)) OnTimelineMarker.Broadcast(Rider,TEXT("CharacterState.SpecialMove.Interrupt.Combo"));
-        if (At(.97021943f)) OnTimelineMarker.Broadcast(Rider,TEXT("CharacterState.SpecialMove.Interrupt.Cancel"));
     }
-    else if (At(Phase==ESoulClip::TurnLeft ? .06942533f : .08932704f)) Cue(TEXT("Walk_cloth_movement"));
 }
 void ASoulZipline::Step_Implementation(float DeltaSeconds)
 {
@@ -452,41 +416,46 @@ void ASoulZipline::Step_Implementation(float DeltaSeconds)
 ESoulClip ASoulZipline::AdvancePhaseClock(float Dt, float& Previous)
 {
     Previous = Clock;
-    Clock += Dt*PhaseRate(Phase,Clock);
+    if (!ActiveAction) return ESoulClip::Idle;
+    Clock += Dt * ActiveAction->EvalRate(Clock);
     EventsBetween(Previous, Clock);
     return Phase;
 }
 
 void ASoulZipline::UpdateEntryTurn()
 {
-    const float Alpha = FMath::SmoothStep(0.f,TurnLength*.5f,Clock);
-    const FVector Travel = EntryHeading.RotateVector(Anim->RootTravel(Phase,FMath::Min(Clock,TurnLength)));
+    const float Alpha = FMath::SmoothStep(0.f,ActiveAction->Duration*.5f,Clock);
+    const FVector Travel = EntryHeading.RotateVector(ActiveAction->RootTravel(FMath::Min(Clock,ActiveAction->Duration)));
     Rider->SetActorLocationAndRotation(PhaseOrigin+Travel,FQuat::Slerp(EntryHeading.Quaternion(),PhaseHeading.Quaternion(),Alpha));
-    Anim->Show(Phase,Clock,.2f);
-    if (Clock>=TurnLength) Enter(ESoulClip::Mount);
+    ShowActiveAction();
+    if (Clock>=ActiveAction->Duration) EnterAction(EvaluatePhaseChooser({EZiplineQueryPhase::Mount}));
 }
 
 void ASoulZipline::UpdateMount(float Dt)
 {
-    Anim->GripWeight=FMath::SmoothStep(.81f,MountWarpEnd,Clock);
-    if(Clock>=MountWarpEnd) DriveTrolley(Dt);
+    Anim->GripWeight = ActiveAction->EvalGripWeight(Clock);
+    if(Clock>=ActiveWarpEnd) DriveTrolley(Dt);
     Target=HangingOrigin();
-    const FVector Root=WarpRoot(FMath::Min(Clock,MountWarpEnd),MountWarpBegin,MountWarpEnd);
+    const FVector Root=WarpRoot(FMath::Min(Clock,ActiveWarpEnd),ActiveWarpBegin,ActiveWarpEnd);
     Rider->SetActorLocation(Root);
-    Anim->Show(Phase,Clock,.20f);
-    if (Clock>=MountToRide) Enter(ESoulClip::Ride);
+    ShowActiveAction();
+    if (Clock>=ActiveAction->Duration) EnterAction(EvaluatePhaseChooser({EZiplineQueryPhase::Ride}));
 }
 
 void ASoulZipline::UpdateRide(float Dt, float Previous)
 {
     DriveTrolley(Dt);
-    Clock=FMath::Fmod(Clock,LoopLength);
-    if(Clock<Previous) EventsBetween(0,Clock);
+    if (ActiveAction->bLooping && Clock >= ActiveAction->Duration)
+    {
+        Clock = FMath::Fmod(Clock, ActiveAction->Duration);
+        EventsBetween(0.f, Clock);
+        if (!ActiveAction) return;
+    }
     Rider->SetActorRotation(Heading(Distance));
     Rider->SetActorLocation(HangingOrigin());
-    Anim->GripWeight=1;
-    Anim->Show(Phase,Clock,.50f);
-    if (Distance>=Cable->GetSplineLength()-EndDistance) Enter(ESoulClip::Dismount);
+    Anim->GripWeight = ActiveAction->EvalGripWeight(Clock);
+    ShowActiveAction();
+    if (Distance>=Cable->GetSplineLength()-EndDistance) EnterAction(EvaluatePhaseChooser({EZiplineQueryPhase::Dismount}));
 }
 
 void ASoulZipline::UpdateDismount(float Previous)
@@ -495,19 +464,18 @@ void ASoulZipline::UpdateDismount(float Previous)
     const float BrakeTime=2*StopDistance/FMath::Max(1.f,ExitSpeed);
     const float Brake=FMath::Min(Clock,BrakeTime);
     Distance=ExitTravel+ExitSpeed*Brake*(1-.5f*Brake/BrakeTime);
-    Anim->GripWeight=1-FMath::SmoothStep(.025f,.16f,Clock);
-    FVector Position=WarpRoot(FMath::Min(Clock,EndLength),EndWarpBegin,EndWarpEnd);
+    Anim->GripWeight = ActiveAction->EvalGripWeight(Clock);
+    FVector Position=WarpRoot(FMath::Min(Clock,ActiveAction->Duration),ActiveWarpBegin,ActiveWarpEnd);
     // Match the outgoing trolley velocity at release and decay that correction to zero at foot contact.
-    const FVector SourceVelocity=PhaseHeading.RotateVector(Anim->RootTravel(Phase,1.f/60)*60);
+    const FVector SourceVelocity=PhaseHeading.RotateVector(ActiveAction->RootTravel(1.f/60)*60);
     const FVector Tangent=(Rail(ExitTravel+1)-Rail(ExitTravel-1)).GetSafeNormal();
-    const float Remaining=1-FMath::Clamp(Clock/EndWarpEnd,0.f,1.f);
+    const float Remaining=1-FMath::Clamp(Clock/ActiveWarpEnd,0.f,1.f);
     Position+=(Tangent*ExitSpeed-SourceVelocity)*Clock*Remaining*Remaining;
-    if (Clock>=EndWarpEnd) Position.Z = Target.Z;
+    if (Clock>=ActiveWarpEnd) Position.Z = Target.Z;
     Rider->SetActorLocation(Position);
-    Anim->Show(Phase,Clock,.25f);
-    if (Previous < .6888256f && Clock >= .6888256f) Rider->GetCharacterMovement()->SetMovementMode(MOVE_Falling);
-    if (Previous < EndWarpEnd && Clock >= EndWarpEnd) Rider->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
-    if (Clock>=EndLength) Release(true);
+    ShowActiveAction();
+    if (Previous < ActiveWarpEnd && Clock >= ActiveWarpEnd) Rider->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    if (Clock>=ActiveAction->Duration) Release(true);
 }
 void ASoulZipline::Release_Implementation(bool bFinish)
 {
@@ -544,6 +512,9 @@ void ASoulZipline::RestoreRiderMovement(bool bFinish)
 void ASoulZipline::ClearRiderPose(bool bFinish)
 {
     if (IsValid(Anim)) Anim->ResumeLocomotion();
+    ActiveAction = nullptr;
+    ClosedHandsClip = nullptr;
+    bCanCancel = false;
     Body=nullptr; Rider=nullptr; Anim=nullptr; Phase=ESoulClip::Idle;
     UE_LOG(LogTemp,Display,TEXT("SoulZipline released finish=%d"),bFinish);
 }
@@ -624,7 +595,7 @@ bool ASoulZipline::ProcessTraversalInput()
                 InputComponent->BindKey(Key,IE_Pressed,this,&ASoulZipline::HandleUseKey).bConsumeInput=false;
         }
     }
-    if (Phase==ESoulClip::Dismount && Clock>=.97021943f)
+    if (bCanCancel)
     {
         const bool bJump = PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom);
         const bool bMove = PC->IsInputKeyDown(EKeys::W) || PC->IsInputKeyDown(EKeys::A) ||

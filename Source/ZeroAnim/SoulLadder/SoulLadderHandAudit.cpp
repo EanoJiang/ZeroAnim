@@ -186,8 +186,8 @@ void FLadderGripAudit::Measure(ASoulLadder* Ladder,USkeletalMeshComponent* Skin,
     {
         ++SlideFrames;
         MaxSlideLeftX=FMath::Max(MaxSlideLeftX,float(WristLadder[0].X));
-        const double TargetX=A->bYuYaoHands ? -11.5 : -12.5;
-        const double TargetY=A->bYuYaoHands ? 40.5 : 40.0;
+        const double TargetX=A->ContactStyle.RailX;
+        const double TargetY=A->ContactStyle.RailY;
         WorstSlideRightXErr=FMath::Max(WorstSlideRightXErr,float(FMath::Abs(WristLadder[1].X-TargetX)));
         WorstSlideRightYErr=FMath::Max(WorstSlideRightYErr,float(FMath::Abs(WristLadder[1].Y-TargetY)));
         return;
@@ -227,8 +227,8 @@ void FLadderGripAudit::Measure(ASoulLadder* Ladder,USkeletalMeshComponent* Skin,
         const FVector PalmCradle=FMath::Lerp(Mid01,Mid02,0.35);
 
         const double RungZ=double(A->RungBaseZ)+double(Held)*double(A->RungPitch);
-        const double GoalX=A->bYuYaoHands ? -7.2 : -7.0;
-        const double GoalZ=RungZ+(A->bYuYaoHands ? 2.0 : 2.3);
+        const double GoalX=A->ContactStyle.PalmX;
+        const double GoalZ=RungZ+A->ContactStyle.PalmTargetZOff;
         const double PalmErr=FVector2D::Distance(FVector2D(PalmCradle.X,PalmCradle.Z),FVector2D(GoalX,GoalZ));
         WorstUpWristDist=FMath::Max(WorstUpWristDist,float(PalmErr));
 

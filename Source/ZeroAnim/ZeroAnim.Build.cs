@@ -7,8 +7,12 @@ public class ZeroAnim : ModuleRules
     public ZeroAnim(ReadOnlyTargetRules Target) : base(Target)
     {
         PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
-        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UMG", "Slate", "SlateCore", "InputCore" });
+        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UMG", "Slate", "SlateCore", "InputCore", "Chooser" });
         PrivateDependencyModuleNames.AddRange(new[] { "EnhancedInput", "AnimationCore", "HairStrandsCore" });
+        if (Target.bBuildEditor)
+        {
+            PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "AssetRegistry" });
+        }
         if (Target.Platform == UnrealTargetPlatform.Win64 && Target.Type != TargetType.Server)
         {
             string sdk = Environment.GetEnvironmentVariable("WWISESDK") ?? @"D:\Programs\Wwise2024.1.9.8920\SDK";

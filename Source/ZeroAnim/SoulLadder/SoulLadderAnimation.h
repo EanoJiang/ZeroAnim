@@ -2,6 +2,7 @@
 
 #include "Animation/AnimInstance.h"
 #include "AlphaBlend.h"
+#include "SoulLadderAssets.h"
 #include "SoulLadderAnimation.generated.h"
 
 class UAnimSequence;
@@ -20,11 +21,13 @@ public:
     FVector ContactOffset[4]{};
     FTransform LadderFrame;
     UPROPERTY(Transient) TObjectPtr<UAnimSequence> GripPose;
-    bool bSliding=false, bUpCycle=false, bCurveHandIK=false, bTopVaultGrab=false, bYuYaoHands=false, bSideRailRight=false;
+    bool bSliding=false, bUpCycle=false, bCurveHandIK=false, bTopVaultGrab=false, bSideRailRight=false;
     int32 LastRung=0;
     float RungPitch=50.f, RungBaseZ=30.f;
     int32 HintRung[2]{-1,-1};
     float HandIKScale[2]{1.f,1.f};
+    FLadderContactStyle ContactStyle;
+    bool bCurveSideRailRight = false;
     float SideRailWeight=0.f;
     double CapsuleZ=0;
     float ContactWeight[4]{};

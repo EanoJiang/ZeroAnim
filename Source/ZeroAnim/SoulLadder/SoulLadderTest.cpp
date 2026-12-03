@@ -1,9 +1,10 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "SoulLadder.h"
+#include "SoulLadderAnimNotifies.h"
+#include "SoulLadderChooserScenarios.h"
+#include "Chooser.h"
 #include "SoulLadderHandAudit.h"
 #include "Animation/AnimSequence.h"
-#include "../HoloCharacterStand.h"
-#include "../HoloCharacterSwitchManager.h"
 #include "Camera/CameraActor.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Camera/CameraComponent.h"
@@ -16,8 +17,6 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
-#include "GroomComponent.h"
-#include "GroomBindingAsset.h"
 #include "InputKeyEventArgs.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
@@ -28,8 +27,6 @@ namespace
 {
 struct FLadderComparisonStart {int32 Route; double X,Y,Facing,ViewYaw,ViewPitch;};
 // Trips 0..9:  Manny across all PBZ front, rear-left/right idle/run, and top angles.
-// Trips 10..11: YuYao (with 4 grooms) on PBZ Route 4 (front-side) & Route 5 (Start_Top facing).
-// Trips 12..13: YuYao 360-degree stress tests (direct behind-ladder rear + off-center top deck corner).
 constexpr FLadderComparisonStart CaptureStarts[]={
         {12,-97.102,-11.516,17.256,12.006,-0.175},     // Trip 0:  Manny Front (R12)
         {13,156.389,-0.001,0.000,12.006,-0.175},       // Trip 1:  Manny Top_02 Reface (R13)
@@ -41,13 +38,8 @@ constexpr FLadderComparisonStart CaptureStarts[]={
         {9,152.483,-0.088,0.000,127.120,-24.706},      // Trip 7:  Manny Top Reface (R9)
         {10,229.583,-70.410,165.260,164.560,-10.675},  // Trip 8:  Manny BackRight Run (R10)
         {15,153.123,-0.075,0.000,154.422,-24.150},     // Trip 9:  Manny Top_02 Cancel-by-Move (R15)
-        {4,-19.739,-96.200,93.389,91.814,-5.950},      // Trip 10: YuYao Front-Side (R4)
-        {5,132.586,1.429,175.452,175.277,-53.375},     // Trip 11: YuYao Top Facing (R5)
-        {0,72.0,-12.0,175.0,175.0,-10.0},              // Trip 12: YuYao Direct-Rear Behind Ladder (360° stress)
-        {0,220.0,85.0,-135.0,-145.0,-30.0},            // Trip 13: YuYao Off-Center Top Deck Corner (360° stress)
 };
 constexpr int32 TotalTrips = UE_ARRAY_COUNT(CaptureStarts);
-constexpr int32 YuYaoSwitchTrip = 10;
 
 class FCheckOriginalLadder final : public IAutomationLatentCommand
 {
@@ -63,7 +55,7 @@ class FCheckOriginalLadder final : public IAutomationLatentCommand
 
     void Shot(const TCHAR* Label)
     {
-        if(Capture && !bFullBody && ((!Record && Trip<4) || Trip>=YuYaoSwitchTrip || Trip==6))
+        if(Capture && !bFullBody && ((!Record && Trip<4) || Trip==6))
             FScreenshotRequest::RequestScreenshot(FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("SoulLadder/RuntimeFit"),FString::Printf(TEXT("Play_%02d_%s.png"),Trip,Label)),true,false);
     }
 public:
@@ -89,7 +81,7 @@ public:
         auto* L=*Lines; const bool Down=Trip%2!=0;
         auto Key=[&](FKey K,bool On){PC->InputKey(FInputKeyEventArgs(nullptr,INPUTDEVICEID_NONE,K,On?IE_Pressed:IE_Released,On?1.f:0.f,false,FPlatformTime::Cycles64()));};
         ++Frames;
-        if(Record && (Trip<2 || (Trip>=10 && Trip<12)) && ++VideoTick%2==0)
+        if(Record && Trip<2 && ++VideoTick%2==0)
         {
             const FString File=FString::Printf(TEXT("SoulLadder/RuntimeFit/film/frame_%04d.png"),VideoFrame++);
             FScreenshotRequest::RequestScreenshot(FPaths::Combine(FPaths::ProjectSavedDir(),File),true,false);
@@ -117,16 +109,19 @@ public:
                 Test.TestTrue(TEXT("Original ladder asset threshold"),FMath::IsNearlyEqual(L->DistanceToEnd,230.f));
                 Test.TestTrue(TEXT("Placed ladder Blueprint executes the phase nodes"),L->GetClass()->IsFunctionImplementedInScript(TEXT("LadderTick")));
                 bool bHasFakeWall=false;
+                bool bHasHoloOrYuYao=false;
                 for(TActorIterator<AActor> It(W);It;++It)
+                {
                     if(It->GetName().Contains(TEXT("LowerCameraObstruction")) || It->GetActorLabel().Contains(TEXT("Lower camera obstruction")))
                         bHasFakeWall=true;
+                    const FString Name=It->GetName();
+                    const FString ClassName=It->GetClass()->GetName();
+                    if(Name.Contains(TEXT("HoloCharacter")) || ClassName.Contains(TEXT("HoloCharacter")) ||
+                       Name.Contains(TEXT("YuYao")) || ClassName.Contains(TEXT("YuYao")))
+                        bHasHoloOrYuYao=true;
+                }
                 Test.TestFalse(TEXT("No invisible fake camera blocker cube in open level"),bHasFakeWall);
-            }
-            if(Trip==YuYaoSwitchTrip)
-            {
-                TInlineComponentArray<UGroomComponent*> Grooms(Pawn);
-                Test.TestEqual(TEXT("YuYao has all four groom bindings"),Grooms.Num(),4);
-                for(const auto* G:Grooms)Test.TestTrue(TEXT("Groom visible and bound"),G->IsVisible() && G->BindingAsset && G->GroomAsset);
+                Test.TestFalse(TEXT("No holo switch stands or YuYao actors remain in ladder level"),bHasHoloOrYuYao);
             }
             Key(Down?EKeys::Gamepad_FaceButton_Bottom:EKeys::SpaceBar,true);
             UE_LOG(LogTemp,Display,TEXT("Original ladder input trip=%d speed=%.1f yaw=%.1f pos=%s"),Trip,Pawn->GetVelocity().Size2D(),Pawn->GetActorRotation().Yaw,*Pawn->GetActorLocation().ToString());
@@ -148,13 +143,16 @@ public:
                 const FName Phase=L->TimelineName;
                 if(Phase!=Last)
                 {
+                    Test.TestNotNull(TEXT("Placed ladder has a phase chooser"), L->PhaseChooser.Get());
+                    Test.TestTrue(TEXT("Placed ladder legacy timelines are empty"), L->Timelines.IsEmpty());
+                    Test.TestNotNull(TEXT("Chooser selected an action"), L->GetActiveAction());
                     Test.AddInfo(FString::Printf(TEXT("PBZ_PHASE trip=%d t=%.4f source=%.4f h=%.2f %s"),Trip,Elapsed,L->SourceTime,L->HeightOnLadder,*Phase.ToString()));
                     if(Last.IsNone())
                     {
                         const TCHAR* Expected=Down
                             ? ((Trip%4==1)?TEXT("Start_Top_02"):TEXT("Start_Top"))
                             : (Trip==2 ? TEXT("Start_BottomBack_Left")
-                            : (Trip==4 || Trip==12 ? TEXT("Start_BottomBack_Right")
+                            : (Trip==4 ? TEXT("Start_BottomBack_Right")
                             : (Trip==6 ? TEXT("Start_BottomBack_Left_Run")
                             : (Trip==8 ? TEXT("Start_BottomBack_Right_Run") : TEXT("Start_BottomFront")))));
                         Test.TestEqual(TEXT("Entry selected by end and approach"),Phase,FName(Expected));
@@ -163,13 +161,13 @@ public:
                     if(Phase==(Down?TEXT("End_Down_1"):TEXT("End_Up_1")))SawExit=true;
                 }
                 else if(L->SourceTime+0.001f<PreviousTime && L->Band!=ELadderBand::Rungs)Test.AddError(TEXT("Transfer phase ran backwards"));
-                auto* Body=ASoulZipline::PoseMesh(Pawn);
+                auto* Body=Pawn->GetMesh();
                 auto* A=Cast<USoulLadderAnimation>(Body->GetAnimInstance());
                 if(bGripAudit && A)
                 {
                     if(Last.IsNone())GripAudit.Bind(L,Body);
                     GripAudit.Measure(L,Body,Trip);
-                    if(bFullBody && Capture && (Trip==0 || Trip==1 || Trip==10 || Trip==11))
+                    if(bFullBody && Capture && (Trip==0 || Trip==1))
                     {
                         if(!InspectCamera.IsValid())
                         {
@@ -191,8 +189,9 @@ public:
                         }
                     }
                 }
-                const auto& Track=L->Timelines.FindChecked(Phase);
-                if(!A || !A->Primary || !A->Primary->GetName().EndsWith(TEXT("Hun_Ladder_")+Track.Clip.ToString())){Test.AddError(TEXT("Wrong sequence on visible body"));return true;}
+                const auto* Track=L->FindActiveTimeline();
+                if (!Test.TestNotNull(TEXT("Active phase has a timeline"), Track)) return true;
+                if(!A || !A->Primary || !A->Primary->GetName().EndsWith(TEXT("Hun_Ladder_")+Track->Clip.ToString())){Test.AddError(TEXT("Wrong sequence on visible body"));return true;}
                 const auto Local=[&](FVector V){return L->GetActorTransform().InverseTransformPosition(V);};
                 const FVector Feet=Local(Pawn->GetActorLocation())-FVector::UpVector*(Pawn->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2);
                 const auto* Cam=PC->PlayerCameraManager.Get();
@@ -254,18 +253,9 @@ public:
             }
             ++Trip;
             if(Trip==TotalTrips)return true;
-            if(Trip==YuYaoSwitchTrip)
-            {
-                for(TActorIterator<AHoloCharacterStand> S(W);S;++S)if(S->CharacterId==TEXT("YuYao"))
-                {Pawn->SetActorLocation(S->GetActorLocation()+FVector(60,0,98));Key(EKeys::F,true);break;}
-                Stage=2; Frames=0; return false;
-            }
             Stage=0; Frames=0; return false;
         }
-        Key(EKeys::F,false);
-        if(Pawn->GetClass()->GetName()!=TEXT("BP_ZiplineYuYao_C") || PC->IsMoveInputIgnored())return false;
-        for(TActorIterator<AHoloCharacterSwitchManager> S(W);S;++S)if(S->IsSwitching())return false;
-        Pawn->SetActorLocation(L->Deck(false)+FVector(0,0,Pawn->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+4.f)); Stage=0; Frames=0; return false;
+        return false;
     }
 };
 class FCheckBidirectionalReverse final : public IAutomationLatentCommand
@@ -275,8 +265,7 @@ class FCheckBidirectionalReverse final : public IAutomationLatentCommand
     //                    1: Up -> Hold S (>=0.08s) -> smooth reverse Down -> Bottom,
     //                    2: Down + brief W tap (<0.08s) + SpaceBar -> ignored (no hover/no jump-off) -> Bottom,
     //                    3: Down -> Hold W (>=0.08s) -> smooth brake & reverse Up -> Top)
-    // Flow 4: YuYao (Up -> Hold S -> Down -> Hold W -> Back Up -> Top)
-    static constexpr int32 TotalFlows = 5;
+    static constexpr int32 TotalFlows = 4;
     int32 Flow=0, Stage=0, Frames=0, Hz=60, SubStep=0;
     double Start=FPlatformTime::Seconds(), Elapsed=0, OldDt=FApp::GetFixedDeltaTime(), StepTimer=0;
     bool OldFixed=FApp::UseFixedTimeStep(), Capture=false, bGripAudit=false, bFullBody=false;
@@ -286,7 +275,7 @@ class FCheckBidirectionalReverse final : public IAutomationLatentCommand
     TWeakObjectPtr<ACameraActor> InspectCamera;
 
     bool StartsDown(int32 F) const { return F==2 || F==3; }
-    bool ExpectsTopExit(int32 F) const { return F==0 || F==3 || F==4; }
+    bool ExpectsTopExit(int32 F) const { return F==0 || F==3; }
 public:
     explicit FCheckBidirectionalReverse(FAutomationTestBase& T):Test(T)
     {
@@ -434,41 +423,8 @@ public:
                         }
                     }
                 }
-                else if(Flow==4) // YuYao double reversal: Up -> Hold S -> Down -> Hold W -> Back UP -> Top
-                {
-                    if(SubStep==0 && L->Band==ELadderBand::Rungs && Phase==TEXT("Loop_Up_1") && L->HeightOnLadder>=850.0)
-                    {
-                        Key(EKeys::S,true); SubStep=1; StepTimer=0;
-                    }
-                    else if(SubStep==1)
-                    {
-                        StepTimer+=Dt;
-                        if(StepTimer>=0.16){ Key(EKeys::S,false); SubStep=2; }
-                    }
-                    else if(SubStep==2 && Phase==TEXT("Loop_Down_1") && L->HeightOnLadder<=700.0)
-                    {
-                        SawReverseDown=true;
-                        Key(EKeys::W,true); SubStep=3; StepTimer=0;
-                    }
-                    else if(SubStep==3)
-                    {
-                        StepTimer+=Dt;
-                        if(L->bBrakingFromDown) SawBrake=true;
-                        if(StepTimer>=0.16){ Key(EKeys::W,false); SubStep=4; }
-                    }
-                    else if(SubStep==4)
-                    {
-                        if(L->bBrakingFromDown) SawBrake=true;
-                        if(Phase==TEXT("Loop_Up_1") && !L->bBrakingFromDown)
-                        {
-                            if(!SawReverseUp && bFullBody && Capture)
-                                FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("SoulLadder/FullBodyReverse/rev4_yuyao_back_up.png"),true,false);
-                            SawReverseUp=true;
-                        }
-                    }
-                }
 
-                auto* Body=ASoulZipline::PoseMesh(Pawn);
+                auto* Body=Pawn->GetMesh();
                 auto* A=Cast<USoulLadderAnimation>(Body->GetAnimInstance());
                 if(bGripAudit && A)
                 {
@@ -505,7 +461,6 @@ public:
             if(Flow==1) Test.TestTrue(TEXT("Flow 1 held S smoothly reversed climb-up into slide-down"),SawReverseDown);
             if(Flow==2) Test.TestTrue(TEXT("Flow 2 brief W tap & mid-climb SpaceBar did not brake, hover, reverse, or jump off"),!SawBrake && !SawReverseUp);
             if(Flow==3) Test.TestTrue(TEXT("Flow 3 held W braked smoothly and reversed slide-down into climb-up"),SawBrake && SawReverseUp);
-            if(Flow==4) Test.TestTrue(TEXT("Flow 4 YuYao completed Up->Down->Up double mid-climb reversal"),SawReverseDown && SawBrake && SawReverseUp);
 
             if(bGripAudit)
             {
@@ -528,18 +483,9 @@ public:
 
             ++Flow;
             if(Flow>=TotalFlows) return true;
-            if(Flow==4)
-            {
-                for(TActorIterator<AHoloCharacterStand> S(W);S;++S)if(S->CharacterId==TEXT("YuYao"))
-                {Pawn->SetActorLocation(S->GetActorLocation()+FVector(60,0,98));Key(EKeys::F,true);break;}
-                Stage=2; Frames=0; return false;
-            }
             Stage=0; Frames=0; return false;
         }
-        Key(EKeys::F,false);
-        if(Pawn->GetClass()->GetName()!=TEXT("BP_ZiplineYuYao_C") || PC->IsMoveInputIgnored())return false;
-        for(TActorIterator<AHoloCharacterSwitchManager> S(W);S;++S)if(S->IsSwitching())return false;
-        Pawn->SetActorLocation(L->Deck(false)+FVector(0,0,Pawn->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+4.f)); Stage=0; Frames=0; return false;
+        return false;
     }
 };
 }
@@ -554,5 +500,92 @@ bool FSoulLadderReverse::RunTest(const FString&)
 {
     if(!AutomationOpenMap(TEXT("/Game/SoulLadder/Lvl_SoulLadder")))return false;
     FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FCheckBidirectionalReverse>(*this)); return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSoulLadderChooserAssets, "ZeroAnim.SoulLadder.ChooserAssets",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FSoulLadderChooserAssets::RunTest(const FString&)
+{
+    const FString Root = TEXT("/Game/SoulLadder/Data/");
+    auto* Table = LoadObject<UChooserTable>(nullptr, *(Root + TEXT("CHT_SoulLadder.CHT_SoulLadder")));
+    if (!TestNotNull(TEXT("Phase chooser"), Table)) return false;
+    TestEqual(TEXT("Root chooser filters only QueryPhase"), Table->ColumnsStructs.Num(), 1);
+#if WITH_EDITORONLY_DATA
+    TestEqual(TEXT("Root chooser routes to Entry/Loop/Exit nested tables"), Table->ResultsStructs.Num(), 3);
+    TestEqual(TEXT("All 7 nested sub-choosers registered in NestedObjects"), Table->NestedObjects.Num(), 7);
+    for (const auto& Nested : Table->NestedObjects)
+    {
+        const auto* Sub = Cast<UChooserTable>(Nested.Get());
+        TestTrue(TEXT("Nested object is a valid UChooserTable bound to root"), Sub && Sub->RootChooser == Table);
+    }
+#endif
+    TSet<const ULadderActionAsset*> Actions;
+    for (const auto& Probe : SoulLadder::ChooserScenarios)
+    {
+        const auto* Action = ULadderActionAsset::Choose(Table, Probe.Context());
+        if (!TestNotNull(Probe.Expected, Action)) continue;
+        TestEqual(TEXT("Chosen action"), Action->ActionId, FName(Probe.Expected));
+        Actions.Add(Action);
+    }
+    TestEqual(TEXT("Unique actions selected by 13 rows"), Actions.Num(), 11);
+    const auto* MannyGrip = LoadObject<UAnimSequence>(nullptr,
+        TEXT("/Game/SoulLadder/Animations/Manny/Manny_Hun_Ladder_Up_L.Manny_Hun_Ladder_Up_L"));
+    if (!TestNotNull(TEXT("Manny grip pose"), MannyGrip) ||
+        !TestNotNull(TEXT("Manny skeleton"), MannyGrip->GetSkeleton())) return false;
+
+    const UClass* BlueprintClass = LoadClass<ASoulLadder>(nullptr,
+        TEXT("/Game/SoulLadder/Blueprints/BP_SoulLadder.BP_SoulLadder_C"));
+    if (!TestNotNull(TEXT("Ladder Blueprint class"), BlueprintClass)) return false;
+    const auto* Defaults = BlueprintClass->GetDefaultObject<ASoulLadder>();
+    TestTrue(TEXT("Ladder Blueprint defaults to CHT_SoulLadder"), Defaults->PhaseChooser == Table);
+    TestNotNull(TEXT("Ladder Blueprint has an animation graph"), Defaults->LadderAnimGraph.Get());
+
+    TSet<const UAnimSequence*> RailClips;
+    for (const auto* Action : Actions)
+    {
+        const auto* Clip = Action->Clip.Get();
+        if (!TestNotNull(*Action->GetPathName(), Clip)) continue;
+        TestEqual(TEXT("Manny display clip"), Clip->GetName(),
+            FString(TEXT("Manny_Hun_Ladder_")) + Action->Timeline.Clip.ToString());
+        TestTrue(TEXT("Display clip uses Manny's skeleton"), Clip->GetSkeleton() == MannyGrip->GetSkeleton());
+        if (Action->Role == ELadderActionRole::TopEntry)
+        {
+            RailClips.Add(Clip);
+            RailClips.Add(Action->Timeline.Source);
+        }
+    }
+    TestEqual(TEXT("Two top transfers on Hun and Manny"), RailClips.Num(), 4);
+    const FName Curve(TEXT("IK_SideRail_R"));
+    for (const UAnimSequence* Clip : RailClips)
+    {
+        if (!TestNotNull(TEXT("Side-rail sequence"), Clip)) continue;
+        TestTrue(*Clip->GetPathName(), Clip->HasCurveData(Curve, false));
+        for (float T : {0.f, 1.44f, 1.45f, 1.477f, 1.50f, 1.555f, 1.62f, 1.66f, Clip->GetPlayLength()})
+        {
+            const float Expected = FMath::SmoothStep(1.45f, 1.66f, T);
+            const FAnimExtractContext Context{double(T)};
+            const FString Sample = FString::Printf(TEXT("%s side rail at %.3f"), *Clip->GetName(), T);
+#if WITH_EDITOR
+            const float Raw = Clip->EvaluateCurveData(Curve, Context, true);
+            TestTrue(Sample + TEXT(" (raw)"), FMath::IsNearlyEqual(Raw, Expected, 1.e-3f));
+#endif
+            const float Compressed = Clip->EvaluateCurveData(Curve, Context, false);
+            TestTrue(Sample + TEXT(" (compressed)"), FMath::IsNearlyEqual(Compressed, Expected, 0.01f));
+        }
+    }
+    auto* Up = LoadObject<UAnimSequence>(nullptr,
+        TEXT("/Game/SoulLadder/Animations/Hun_Ladder_Up_Fast_2.Hun_Ladder_Up_Fast_2"));
+    if (!TestNotNull(TEXT("Up-loop source"), Up)) return false;
+    int32 Leaps = 0, Windows = 0;
+    for (const FAnimNotifyEvent& Event : Up->Notifies)
+    {
+        if (Cast<UAnimNotifyState_LadderLeapWarp>(Event.NotifyStateClass)) ++Leaps;
+        if (Cast<UAnimNotifyState_LadderAllowReverse>(Event.NotifyStateClass)) ++Windows;
+    }
+    TestEqual(TEXT("Authored leap warps"), Leaps, 2);
+    TestEqual(TEXT("Authored reverse windows"), Windows, 3);
+    TestTrue(TEXT("Brake catch marker at 0.60s"), Up->AuthoredSyncMarkers.ContainsByPredicate(
+        [](const FAnimSyncMarker& M) { return M.MarkerName == TEXT("Ladder_BrakeCatch") && M.Time == .60f; }));
+    return !HasAnyErrors();
 }
 #endif

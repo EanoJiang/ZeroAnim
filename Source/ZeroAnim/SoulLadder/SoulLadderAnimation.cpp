@@ -11,6 +11,8 @@ namespace
 static const FName NAME_IK_Hand_L(TEXT("IK_Hand_L"));
 static const FName NAME_IK_Hand_R(TEXT("IK_Hand_R"));
 
+static const FName NAME_IK_SideRail_R(TEXT("IK_SideRail_R"));
+
 static float Quintic(float U)
 {
     U = FMath::Clamp(U, 0.f, 1.f);
@@ -25,7 +27,8 @@ struct FLadderProxy final : FAnimInstanceProxy
     int32 HintRung[2]{-1,-1};
     float HandIKScale[2]{1.f,1.f};
     int32 LatchedRung[2]{-1,-1};
-    bool bCurveHandIK=false, bTopVaultGrab=false, bYuYao=false, bUpCycle=false, bSideRailRight=false;
+    bool bCurveHandIK=false, bTopVaultGrab=false, bCurveSideRailRight=false, bUpCycle=false, bSideRailRight=false;
+    FLadderContactStyle ContactStyle;
     double CapsuleZ=0;
     UAnimSequence* Primary = nullptr;
     UAnimSequence* Secondary = nullptr;
@@ -92,7 +95,7 @@ struct FLadderProxy final : FAnimInstanceProxy
         Blend = A->SecondaryWeight; Weight = A->PoseWeight;
         MeshToLadder=Instance->GetSkelMeshComponent()->GetComponentTransform().GetRelativeTransform(A->LadderFrame);
         bSliding=A->bSliding; bUpCycle=A->bUpCycle; bCurveHandIK=A->bCurveHandIK; bTopVaultGrab=A->bTopVaultGrab;
-        bYuYao=A->bYuYaoHands; bSideRailRight=A->bSideRailRight; SideRailWeight=A->SideRailWeight;
+        ContactStyle=A->ContactStyle; bCurveSideRailRight=A->bCurveSideRailRight; bSideRailRight=A->bSideRailRight; SideRailWeight=A->SideRailWeight;
         CapsuleZ=A->CapsuleZ; Pitch=A->RungPitch; RungBaseZ=A->RungBaseZ; LastRung=A->LastRung;
         if(!Primary || bReturnToGraph)
         {
@@ -224,7 +227,7 @@ struct FLadderProxy final : FAnimInstanceProxy
     // - The instant the authored curve drops off its hold plateau (or ladder state releases), we DO NOT keep dragging
     //   the hand back toward the old rung while the torso leaps upward; instead we latch the final small IK offset and
     //   decay that offset smoothly to zero over ~0.14 s via C2 quintic easing. Zero rubber-band tug, zero twitch/pop.
-    void SolveHand(FPoseContext& Out, FCSPose<FCompactPose>& FK, int Side, FCompactPoseBoneIndex Hand, float CurveWeight)
+    void SolveHand(FPoseContext& Out, FCSPose<FCompactPose>& FK, int Side, FCompactPoseBoneIndex Hand, float CurveWeight, float EffectiveSideRailW)
     {
         OutIKOffset[Side] = FVector::ZeroVector;
         OutAttach[Side] = 0.f;
@@ -234,7 +237,7 @@ struct FLadderProxy final : FAnimInstanceProxy
         const FTransform Original = FK.GetComponentSpaceTransform(Hand);
         const FVector Raw = MeshToLadder.TransformPosition(Original.GetLocation());
         const float EffectiveCurve = bCurveHandIK ? FMath::Clamp(CurveWeight * HandIKScale[Side], 0.f, 1.f) : 0.f;
-        const bool bWantRightRail = (bSideRailRight && Side == 1 && SideRailWeight > 0.001f);
+        const bool bWantRightRail = (Side == 1 && EffectiveSideRailW > 0.001f);
 
         // Trigger smooth Offset-Decay Release whenever a held hand begins releasing off a rung (or exits climb/hold).
         if(!bWantRightRail)
@@ -288,15 +291,15 @@ struct FLadderProxy final : FAnimInstanceProxy
         if(bPureSideRail)
         {
             LatchedRung[Side] = -1;
-            const float Attach = Quintic(SideRailWeight);
+            const float Attach = Quintic(EffectiveSideRailW);
             PrevHandEffectiveW[Side] = 0.f;
             if(Attach <= KINDA_SMALL_NUMBER)
             {
                 PrevHandOffset[Side] = FVector::ZeroVector;
                 return;
             }
-            const double RailX = bYuYao ? -11.5 : -12.5;
-            const double RailY = bYuYao ? 40.5 : 40.0;
+            const double RailX = ContactStyle.RailX;
+            const double RailY = ContactStyle.RailY;
             const FVector RawRail(RailX, RailY, Raw.Z);
             const FVector TargetOff = (RawRail - Raw).GetClampedToMaxSize(18.0) * double(Attach);
             const FVector SlewOff = (Attach < 0.98f)
@@ -313,7 +316,7 @@ struct FLadderProxy final : FAnimInstanceProxy
         if(bCurveHandIK && (EffectiveCurve > 0.001f || bWantRightRail))
         {
             // Use the authored C1 Cubic Auto AnimSequence curve directly (avoiding double-S-curve steep mid-slope).
-            const float RailW = bWantRightRail ? Quintic(SideRailWeight) : 0.f;
+            const float RailW = bWantRightRail ? Quintic(EffectiveSideRailW) : 0.f;
             const float CurveW = EffectiveCurve;
             const float Attach = bWantRightRail ? FMath::Clamp(FMath::Max(CurveW, RailW), 0.f, 1.f) : CurveW;
             PrevHandEffectiveW[Side] = EffectiveCurve;
@@ -349,7 +352,7 @@ struct FLadderProxy final : FAnimInstanceProxy
                 }
                 else
                 {
-                    const double TargetOffZ = bTopVaultGrab ? 2.8 : (bYuYao ? 2.0 : 2.3);
+                    const double TargetOffZ = bTopVaultGrab ? 2.8 : ContactStyle.PalmTargetZOff;
                     LatchedRung[Side] = FMath::Clamp(FMath::RoundToInt((RawPalm.Z - TargetOffZ - RungBaseZ) / Pitch), 0, LastRung);
                 }
             }
@@ -362,17 +365,17 @@ struct FLadderProxy final : FAnimInstanceProxy
             const bool TopVault = (bTopVaultGrab && N == LastRung);
             const double PalmX = TopVault
                 ? FMath::Clamp(RawPalm.X, -11.5, -6.5)
-                : (bYuYao ? -7.2 : -7.0);
+                : ContactStyle.PalmX;
             const double PalmY = Side ? FMath::Clamp(RawPalm.Y, 17.5, 25.5) : FMath::Clamp(RawPalm.Y, -25.5, -17.5);
-            const double PalmZ = RungZ + (TopVault ? 2.8 : (bYuYao ? 2.0 : 2.3));
+            const double PalmZ = RungZ + (TopVault ? 2.8 : ContactStyle.PalmTargetZOff);
             const FVector PalmTargetLadder(PalmX, PalmY, PalmZ);
 
             FVector RailTargetLadder = Raw;
             const float RailFrac = bWantRightRail ? (RailW / FMath::Max(0.001f, CurveW + RailW)) : 0.f;
             if(bWantRightRail)
             {
-                const double RailX = bYuYao ? -11.5 : -12.5;
-                const double RailY = bYuYao ? 40.5 : 40.0;
+                const double RailX = ContactStyle.RailX;
+                const double RailY = ContactStyle.RailY;
                 const FVector RawRail(RailX, RailY, Raw.Z);
                 RailTargetLadder = Raw + (RawRail - Raw).GetClampedToMaxSize(18.0);
             }
@@ -530,7 +533,7 @@ struct FLadderProxy final : FAnimInstanceProxy
             }
             else if(bUpCycle && Contact.X >= -18.0 && FMath::Abs(Contact.Y) <= 32.0)
             {
-                const double RungTopOffset = double(RungBaseZ) + (bYuYao ? 3.5 : 5.5);
+                const double RungTopOffset = double(RungBaseZ) + ContactStyle.FootRungTopOffset;
                 const int32 N = FMath::Clamp(FMath::RoundToInt((Contact.Z - RungTopOffset) / Pitch), 0, LastRung);
                 OnWood.X = -9.2;
                 OnWood.Z = RungTopOffset + double(N) * double(Pitch);
@@ -590,6 +593,8 @@ struct FLadderProxy final : FAnimInstanceProxy
         }
         if(bReturnToGraph || LastRung < 0) return true;
 
+        const float SideRailCurveW = bCurveSideRailRight ? Out.Curve.Get(NAME_IK_SideRail_R) : 0.f;
+        const float EffectiveSideRailW = bSideRailRight ? SideRailWeight : SideRailCurveW;
         const float CurveW[2] = {
             FMath::Clamp(Out.Curve.Get(NAME_IK_Hand_L), 0.f, 1.f),
             FMath::Clamp(Out.Curve.Get(NAME_IK_Hand_R), 0.f, 1.f)
@@ -602,7 +607,7 @@ struct FLadderProxy final : FAnimInstanceProxy
         for(int Side = 0; Side < 2; ++Side)
         {
             const auto Hand = Bones.MakeCompactPoseIndex(FMeshPoseBoneIndex(Bones.GetPoseBoneIndexForBoneName(Joints[Side])));
-            if(Hand.IsValid()) SolveHand(Out, FK, Side, Hand, CurveW[Side]);
+            if(Hand.IsValid()) SolveHand(Out, FK, Side, Hand, CurveW[Side], EffectiveSideRailW);
         }
         for(int FootSide = 0; FootSide < 2; ++FootSide)
         {

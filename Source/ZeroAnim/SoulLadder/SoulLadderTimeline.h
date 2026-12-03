@@ -4,6 +4,9 @@
 #include "AlphaBlend.h"
 #include "SoulLadderTimeline.generated.h"
 
+UENUM(BlueprintType)
+enum class ELadderBand : uint8 { Ground, BottomTransfer, Rungs, TopTransfer };
+
 class UAnimSequence;
 
 USTRUCT(BlueprintType)
